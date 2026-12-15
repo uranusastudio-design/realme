@@ -384,6 +384,41 @@ border-radius:14px;padding:14px 16px;margin-top:10px;font-size:15px;position:rel
 .id-card small{display:block;color:#a9c4b8;font-size:13px}
 .id-card .stamp{margin-left:auto;border:2px solid #f0b429;color:#f0b429;border-radius:10px;padding:8px 14px;font-weight:900;transform:rotate(-4deg);font-family:"Noto Serif TC",serif}
 
+
+/* organization / business / government accounts */
+.avatar.org{border-radius:13px}
+.verified.biz{background:var(--gold)}
+.verified.gov{background:#1d3a6b}
+.post-as{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;color:var(--muted)}
+.post-as select{border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--surface);font-weight:700;font-size:13.5px;min-height:38px;outline:none}
+.post-as select:focus{border-color:var(--pine2)}
+.type-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:760px){.type-cards{grid-template-columns:1fr}}
+.type-card{padding:20px}
+.type-card .avatar{margin-bottom:12px}
+.type-card h3{font-size:18px;margin-bottom:6px}
+.type-card p{color:var(--muted);font-size:14px}
+.type-card ul{margin:12px 0 0;padding-left:18px;font-size:13.5px;display:grid;gap:5px;color:var(--ink)}
+.type-card.current{outline:2px solid var(--pine2);outline-offset:-2px}
+.org-row{display:flex;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:flex-start;flex-wrap:wrap}
+.org-row:last-child{border-bottom:0}
+.org-row .who{flex:1;min-width:210px}
+.org-row b{font-size:16px}
+.org-row p{color:var(--muted);font-size:14px;margin-top:3px}
+.org-row small{display:block;color:var(--muted);font-size:12.5px;margin-top:5px}
+.org-state{font-size:11.5px;font-weight:900;border-radius:99px;padding:3px 10px;background:var(--teal-soft);color:var(--pine2);white-space:nowrap}
+.org-state.pending{background:var(--gold-soft);color:var(--gold)}
+.seg.flat{margin:0 0 6px}
+.reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.reg-grid{grid-template-columns:1fr}}
+.role-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:flex-start}
+.role-row:last-child{border-bottom:0}
+.role-row b{flex:none;width:86px}
+.role-row span{color:var(--muted)}
+.org-entry{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.org-entry .who{flex:1;min-width:220px}
+.org-entry p{color:var(--muted);font-size:14px;margin-top:3px}
+
 /* bottom nav (mobile) */
 .bottom-nav{display:none}
 @media(max-width:1120px){
@@ -399,7 +434,7 @@ border-radius:14px;padding:14px 16px;margin-top:10px;font-size:15px;position:rel
 .stories{gap:6px}
 .story .ring{width:56px;height:56px}
 .type-row,.resp-hint,.ai-box{margin-left:0}
-.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;
+.bottom-nav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;
 background:var(--surface);border-top:1px solid var(--line);
 padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .bottom-nav button{background:none;border:0;padding:9px 2px 10px;font-size:11.5px;font-weight:700;color:var(--muted);
@@ -470,7 +505,7 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 </div>
 <label class="searchbox">
 <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-<input id="globalSearch" type="search" placeholder="搜尋真人、貼文、社團、活動……" aria-label="搜尋">
+<input id="globalSearch" type="search" placeholder="搜尋真人、公司、機關、貼文……" aria-label="搜尋">
 </label>
 <div class="top-actions">
 <button class="icon-btn" type="button" data-goto="messages" aria-label="訊息">
@@ -504,6 +539,7 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 <nav class="panel nav" aria-label="主選單">
 <button class="nav-item active" type="button" data-goto="home"><svg class="ic"><use href="#i-home"/></svg>動態牆</button>
 <button class="nav-item" type="button" data-goto="community"><svg class="ic"><use href="#i-users"/></svg>社群<span class="tag">社團 · 活動 · 市集</span></button>
+<button class="nav-item" type="button" data-goto="orgs"><svg class="ic"><use href="#i-store"/></svg>商業與機關<span class="tag">公司 · 政府</span></button>
 <button class="nav-item" type="button" data-goto="messages"><svg class="ic"><use href="#i-mail"/></svg>訊息<span class="badge" data-badge="msg">2</span></button>
 <button class="nav-item" type="button" data-goto="notifications"><svg class="ic"><use href="#i-bell"/></svg>通知<span class="badge" data-badge="notif">3</span></button>
 <button class="nav-item" type="button" data-goto="finance"><svg class="ic"><use href="#i-wallet"/></svg>金融</button>
@@ -519,6 +555,7 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 <div class="row"><span>帳號</span><b>一人一帳號</b></div>
 <div class="row"><span>發言紀錄</span><b>可追溯</b></div>
 <div class="row"><span>即時位置</span><b id="locState">已隱藏</b></div>
+<div class="row"><span>我管理的組織</span><b>1 個商業帳號</b></div>
 </div>
 </aside>
 
@@ -530,8 +567,14 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 <div class="stories" id="stories"></div>
 
 <div class="panel composer" id="composer">
+<div class="post-as"><span>發文身分</span>
+<select id="postAs" aria-label="發文身分">
+<option value="personal">林小安（個人帳號）</option>
+<option value="studio">小安設計工作室（商業帳號 · 你是管理員）</option>
+</select>
+<span id="postAsNote">跟粉絲專頁一樣切換身分；操作者實名留痕。</span></div>
 <div class="composer-top">
-<span class="avatar" aria-hidden="true">安</span>
+<span class="avatar" id="composerAvatar" aria-hidden="true">安</span>
 <textarea id="composerText" placeholder="林小安，以你的真名說一句話……" aria-label="發言內容"></textarea>
 </div>
 <div class="type-row" role="group" aria-label="發言類型">
@@ -541,7 +584,7 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 <button class="type-btn" type="button" data-type="video" aria-pressed="false">影音</button>
 </div>
 <p class="resp-hint"><svg class="ic" style="width:15px;height:15px;margin-top:2px" aria-hidden="true"><use href="#i-shield"/></svg>
-<span>這則發言將以「林小安」的真實身分發布，受法律管束，並留存可追溯紀錄。</span></p>
+<span id="respHintText">這則發言將以「林小安」的真實身分發布，受法律管束，並留存可追溯紀錄。</span></p>
 <div class="ai-box" id="aiBox" role="status"></div>
 <div class="composer-row">
 <button class="tool-btn" type="button" data-tool="photo"><svg class="ic"><use href="#i-image"/></svg>照片</button>
@@ -570,6 +613,12 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 <!-- ===== 社群 ===== -->
 <section class="view" id="view-community" aria-label="社群">
 <div class="view-head"><div><h2>社群</h2><p>社團、活動、市集、教育——同一個身分，全部都在這裡。</p></div></div>
+<div class="panel panel-pad org-entry" style="margin-bottom:16px">
+<span class="avatar org a2" aria-hidden="true">商</span>
+<div class="who"><b>公司與政府機關，也在同一個地方</b>
+<p>商家、品牌、公司行號與政府機關單位都能註冊組織帳號，標記與個人帳號分得清清楚楚，背後操作的人一樣實名負責。</p></div>
+<button class="btn primary" type="button" data-goto="orgs">看商業與機關帳號</button>
+</div>
 <div class="grid2" id="groupGrid"></div>
 <div class="panel" style="margin-top:16px">
 <div class="panel-pad" style="padding-bottom:6px"><h3>即將舉行的活動</h3><p class="sub">報名與票券綁定實名身分，黃牛票無處轉手。</p></div>
@@ -578,6 +627,91 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 <div class="panel" style="margin-top:16px">
 <div class="panel-pad" style="padding-bottom:6px"><h3>市集精選</h3><p class="sub">賣家實名、金流可追溯，交易糾紛找得到人。</p></div>
 <div id="marketList"></div>
+</div>
+</section>
+
+
+<!-- ===== 商業與機關帳號 ===== -->
+<section class="view" id="view-orgs" aria-label="商業與機關帳號">
+<div class="view-head"><div><h2>商業與機關帳號</h2><p>除了個人使用者，公司、商家、品牌與政府機關單位也可以註冊。操作習慣跟粉絲專頁一樣——切換身分就能發文；不同的是，每一次操作背後都有實名的人負責。</p></div></div>
+
+<div class="type-cards">
+<div class="panel type-card current">
+<span class="avatar" aria-hidden="true">安</span>
+<h3>個人帳號</h3>
+<p>一般使用者。你現在用的就是這個。</p>
+<ul><li>實名驗證，一人一帳號</li><li>發言、交易、投票都算數</li><li>公民身分綁定，可參與諮詢與投票</li></ul>
+</div>
+<div class="panel type-card">
+<span class="avatar org a2" aria-hidden="true">商</span>
+<h3>商業帳號<span class="verified biz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>商業</span></h3>
+<p>公司、商家、品牌、媒體與工作室。</p>
+<ul><li>統一編號與公司／商業登記驗證</li><li>負責人實名綁定，操作者逐一實名</li><li>廣告與業配必須標示，金流走對公帳戶</li><li>沒有投票權，聲量不計入公民人數</li></ul>
+</div>
+<div class="panel type-card">
+<span class="avatar org" style="background:#1d3a6b" aria-hidden="true">政</span>
+<h3>政府機關帳號<span class="verified gov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>機關</span></h3>
+<p>中央與地方政府機關單位。</p>
+<ul><li>機關全銜與官方授權文件驗證</li><li>承辦人實名輪值，公告留存不可無痕修改</li><li>民意即時送達，已讀與回覆進度公開</li><li>不得購買推廣，不得刪除民意，只能回覆</li></ul>
+</div>
+</div>
+
+<div class="panel" style="margin-bottom:16px">
+<div class="panel-pad" style="padding-bottom:4px">
+<h3>組織帳號</h3>
+<p class="sub">方形頭像加專屬標記，一眼分清個人、商業與機關。審核中的帳號不掛驗證標記、不能發文；仿冒機關帳號直接封鎖並移送法辦。</p>
+<div class="seg flat" role="group" aria-label="組織篩選" style="margin-top:14px">
+<button type="button" class="active" data-org-filter="all" aria-pressed="true">全部</button>
+<button type="button" data-org-filter="biz" aria-pressed="false">商業帳號</button>
+<button type="button" data-org-filter="gov" aria-pressed="false">政府機關</button>
+</div>
+</div>
+<div id="orgList"></div>
+</div>
+
+<div class="grid2">
+<div class="panel panel-pad">
+<h3>註冊組織帳號</h3>
+<p class="sub">先選類型，再填登記資料。驗證通過前不能公開發文。</p>
+<div class="seg flat" role="group" aria-label="註冊類型" style="margin-top:14px">
+<button type="button" class="active" data-reg-type="biz" aria-pressed="true">商業帳號</button>
+<button type="button" data-reg-type="gov" aria-pressed="false">政府機關帳號</button>
+</div>
+<form id="regForm">
+<div class="field"><label for="regName" id="regNameLabel">公司／商家名稱</label>
+<input id="regName" type="text" placeholder="例如：河濱生活有限公司" autocomplete="organization"></div>
+<div class="reg-grid">
+<div class="field"><label for="regCode" id="regCodeLabel">統一編號</label>
+<input id="regCode" type="text" inputmode="numeric" placeholder="8 碼數字"></div>
+<div class="field"><label for="regCat">類別</label>
+<select id="regCat"></select></div>
+</div>
+<div class="field"><label for="regOwner" id="regOwnerLabel">負責人（實名綁定）</label>
+<input id="regOwner" type="text" value="林小安（實名驗證）" readonly></div>
+<p class="notice" id="regNotice">送出後核對公司／商業登記與統一編號。負責人與所有操作者都要實名，廣告必須標示。</p>
+<button class="btn seal" type="submit" style="width:100%;margin-top:16px">送出註冊申請</button>
+</form>
+</div>
+
+<div>
+<div class="panel panel-pad" style="margin-bottom:16px">
+<h3>誰在操作，誰負責</h3>
+<p class="sub">組織帳號不是匿名面具。每一位操作者都是實名個人，權限分級，離職即移除。</p>
+<div class="role-row"><b>管理員</b><span>負責人或授權主管。管理成員、權限與金流。</span></div>
+<div class="role-row"><b>編輯</b><span>以組織身分發文、回覆留言。發布紀錄記名留存。</span></div>
+<div class="role-row"><b>客服</b><span>回覆訊息與訂單問題，不能動金流。</span></div>
+<div class="role-row"><b>機關承辦</b><span>接收民意、回覆進度。已讀與回覆時間公開。</span></div>
+</div>
+<div class="panel panel-pad">
+<h3>組織帳號的界線</h3>
+<ul class="preview-list" style="margin-top:12px">
+<li>組織沒有投票權——票只屬於公民個人。</li>
+<li>商業聲量不計入「真人反映人數」，灌不了民意。</li>
+<li>機關帳號的公告與回覆永久留存，改了要留下紀錄。</li>
+<li>廣告、業配、置入，一律標示，不標示就下架。</li>
+</ul>
+</div>
+</div>
 </div>
 </section>
 
@@ -775,6 +909,13 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 </div>
 </div>
 </div>
+<div class="panel panel-pad org-entry" style="margin-bottom:16px">
+<span class="avatar org a2" aria-hidden="true">設</span>
+<div class="who"><b>小安設計工作室<span class="verified biz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>商業</span></b>
+<p>你管理的商業帳號 · 管理員 · 操作紀錄以你的實名留存。</p></div>
+<button class="btn" type="button" id="postAsStudio">以工作室身分發文</button>
+<button class="btn primary" type="button" data-goto="orgs">管理組織帳號</button>
+</div>
 <div class="feed-tabs" role="tablist" aria-label="個人檔案分頁">
 <button class="feed-tab active" type="button" id="profileMineTab">我的貼文</button>
 <button class="feed-tab" type="button" data-profile-tab="saved">收藏</button>
@@ -839,6 +980,12 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 <button class="btn primary" type="button" data-goto="civic" style="width:100%;margin-top:12px">看即時民意 · 發聲</button>
 </div>
 <div class="panel panel-pad">
+<h3>已驗證組織</h3>
+<p class="sub">公司與政府機關，標記分明。</p>
+<div id="railOrgs"></div>
+<button class="btn" type="button" data-goto="orgs" style="width:100%;margin-top:12px">註冊商業／機關帳號</button>
+</div>
+<div class="panel panel-pad">
 <h3>你可能認識的真人</h3>
 <p class="sub">全部通過實名驗證。</p>
 <div id="followList"></div>
@@ -851,6 +998,7 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 <nav class="bottom-nav" aria-label="手機導覽">
 <button type="button" data-goto="home" class="active"><svg class="ic"><use href="#i-home"/></svg>動態</button>
 <button type="button" data-goto="community"><svg class="ic"><use href="#i-users"/></svg>社群</button>
+<button type="button" data-goto="orgs"><svg class="ic"><use href="#i-store"/></svg>組織</button>
 <button type="button" id="fabPost" aria-label="發文"><span class="fab"><svg class="ic"><use href="#i-plus"/></svg></span></button>
 <button type="button" data-goto="civic"><svg class="ic"><use href="#i-vote"/></svg>公民</button>
 <button type="button" data-goto="profile"><svg class="ic"><use href="#i-user"/></svg>我</button>
@@ -933,6 +1081,11 @@ text:"清晨的河濱。城市還沒醒，河先醒了。\n只貼一次——圖
 media:mediaRiver, mediaCap:"河濱清晨 · 陳哲宇攝", likes:128, shares:9, liked:false, saved:false,
 comments:[{author:"王怡君", initial:"怡", cls:"a3", text:"好美的清晨，我也去走走。", meta:"1 小時前 · 實名"}],
 trace:"來源：陳哲宇本人發布 · 未經修改 · 轉傳 9 次皆可追溯"},
+{ id:7, author:"台北市交通局", initial:"交", cls:"", accountType:"gov", meta:"官方公告 · 12 分鐘前", kind:"short",
+text:"【官方公告】新北投站前路口號誌故障，已派員搶修，預計 18:30 恢復。民意看板上 3,842 位真人的反映我們都收到了，進度會在這裡即時更新。",
+likes:892, shares:431, liked:false, saved:false,
+comments:[{author:"陳哲宇", initial:"哲", cls:"a2", text:"收到，謝謝即時公告。尖峰時間請加派交管。", meta:"8 分鐘前 · 實名"}],
+trace:"來源：政府機關帳號發布 · 承辦人實名留存 · 公告修改留紀錄"},
 { id:2, author:"王怡君", initial:"怡", cls:"a3", meta:"新北 · 1 小時前", kind:"short",
 text:"測不到，不等於不存在。講話之前，先確認自己知道什麼、不知道什麼。",
 likes:342, shares:96, liked:false, saved:false,
@@ -954,6 +1107,10 @@ text:"社區淨灘，來了 83 位真人。名單、照片、成果都在同一�
 media:mediaStars, mediaCap:"淨灘前一晚的星空 · 張文彬攝", likes:189, shares:31, liked:false, saved:false,
 comments:[{author:"陳哲宇", initial:"哲", cls:"a2", text:"下次揪我，票券直接在活動頁領。", meta:"昨天 · 實名"}],
 trace:"來源：張文彬本人發布 · 活動頁連動"},
+{ id:8, author:"河濱書店", initial:"書", cls:"a2", accountType:"biz", meta:"台北 · 商家 · 4 小時前", kind:"photo",
+text:"【活動資訊】本週六下午，店裡辦「讀公式」分享會，免費入場、實名報名。賣書的是商家，講話的還是真人——負責人與店員都在這裡，有問題直接問。",
+media:mediaRiver, mediaCap:"河濱書店 · 活動資訊（商業帳號發布）", likes:156, shares:22, liked:false, saved:false, comments:[],
+trace:"來源：商業帳號發布 · 負責人實名綁定 · 廣告與活動資訊已標示"},
 { id:6, author:"林小安", initial:"安", cls:"", meta:"台北 · 昨天", kind:"short", mine:true,
 text:"沒有數學之前，雨沒有消失過。幾何好收斂，自然現象的物理無法收斂——因為每一場雨都不一樣。",
 likes:96, shares:17, liked:false, saved:false, comments:[],
@@ -962,7 +1119,11 @@ trace:"來源：你本人發布 · 未經修改"}
 var nextPostId = 100;
 var feedFilter = "all", searchQuery = "";
 
-function verifiedBadge(){ return '<span class="verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>實名</span>';}
+function verifiedBadge(type){
+var label = type === "gov" ? "機關" : type === "biz" ? "商業" : "實名";
+var cls = type === "gov" ? " gov" : type === "biz" ? " biz" : "";
+return '<span class="verified' + cls + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>' + label + "</span>";
+}
 
 function postHTML(p){
 var media = p.media? '<div class="post-media" role="img" aria-label="' + esc(p.mediaCap || "貼文媒體") + '">' + p.media +
@@ -975,8 +1136,8 @@ return '<div class="comment"><span class="avatar s ' + c.cls + '" aria-hidden="t
 '<div><b>' + esc(c.author) + '</b>' + esc(c.text) + '<small>' + esc(c.meta) + '</small></div></div>';
 }).join("");
 return '<article class="panel post" data-id="' + p.id + '" data-kind="' + p.kind + '">' +
-'<div class="post-head"><span class="avatar ' + p.cls + '" aria-hidden="true">' + esc(p.initial) + '</span>' +
-'<div class="who"><b>' + esc(p.author) + '</b>' + verifiedBadge() + '<small>' + esc(p.meta) + '</small></div>' +
+'<div class="post-head"><span class="avatar ' + (p.accountType ? "org " : "") + p.cls + '"' + (p.accountType === "gov" ? ' style="background:#1d3a6b"' : "") + ' aria-hidden="true">' + esc(p.initial) + '</span>' +
+'<div class="who"><b>' + esc(p.author) + '</b>' + verifiedBadge(p.accountType) + '<small>' + esc(p.meta) + '</small></div>' +
 '<span class="kind ' + p.kind + '">' + KIND[p.kind] + '</span></div>' +
 '<p class="post-text">' + text + '</p>' + media +
 '<div class="post-stats"><span><b data-stat="likes">' + fmt(p.likes) + '</b> 個讚</span>' +
@@ -1125,15 +1286,44 @@ if(hot) box.innerHTML = "<b>AI 陪伴：</b>這句話裡有比較重的字眼。
 else if(text.length < 12) box.innerHTML = "<b>AI 陪伴：</b>短句很有力。補一句脈絡，別人比較不會斷章取義——這正是短句最容易被切碎的地方。";
 else box.innerHTML = "<b>AI 陪伴：</b>語氣平穩、意思清楚，沒有傷人字眼。可以發布了——這句話會以你的真名留下來。";
 });
+var postAsOrg = null;
+function setPostAs(value){
+var sel = $("#postAs");
+if(value) sel.value = value;
+var opt = sel.options[sel.selectedIndex];
+if(sel.value === "personal"){
+postAsOrg = null;
+$("#composerAvatar").textContent = "安";
+$("#composerAvatar").className = "avatar";
+$("#composerText").placeholder = "林小安，以你的真名說一句話……";
+$("#respHintText").textContent = "這則發言將以「林小安」的真實身分發布，受法律管束，並留存可追溯紀錄。";
+} else {
+postAsOrg = { name:opt.dataset.orgName || "小安設計工作室", initial:opt.dataset.orgInitial || "設" };
+$("#composerAvatar").textContent = postAsOrg.initial;
+$("#composerAvatar").className = "avatar org a2";
+$("#composerText").placeholder = "以「" + postAsOrg.name + "」的商業帳號說一句話……";
+$("#respHintText").textContent = "這則發言將以商業帳號「" + postAsOrg.name + "」發布；操作者林小安實名留痕，廣告與業配必須標示。";
+}
+}
+$("#postAs").addEventListener("change", function(){ setPostAs(); });
+var postAsStudioBtn = $("#postAsStudio");
+if(postAsStudioBtn) postAsStudioBtn.addEventListener("click", function(){ setPostAs("studio"); focusComposer(); });
 $("#publishBtn").addEventListener("click", function(){
 var text = $("#composerText").value.trim();
 if(!text){ toast("先寫一句話再發布。"); $("#composerText").focus(); return;}
-openModal("以真名發布",
-"<p>發布前最後確認一次。這則" + KIND[composerType] + "將以你的真實身分公開：</p>" +
+var org = postAsOrg;
+openModal(org ? "以商業帳號發布" : "以真名發布",
+"<p>發布前最後確認一次。這則" + KIND[composerType] + (org ? "將以商業帳號公開：" : "將以你的真實身分公開：") + "</p>" +
 '<div class="quote">' + esc(text) + "</div>" +
-"<ul><li>發布者：林小安（實名驗證）</li><li>受法律管束，紀錄留存、可追溯</li><li>修改會留下紀錄，刪文不抹除痕跡</li></ul>",
+(org
+? "<ul><li>發布帳號：" + esc(org.name) + "（商業帳號）</li><li>操作者：林小安（實名留痕）</li><li>廣告與業配必須標示，受法律管束</li></ul>"
+: "<ul><li>發布者：林小安（實名驗證）</li><li>受法律管束，紀錄留存、可追溯</li><li>修改會留下紀錄，刪文不抹除痕跡</li></ul>"),
 "我負責，發布", function(){
-posts.unshift({ id:nextPostId++, author:ME.name, initial:ME.initial, cls:"", meta:"台北 · 剛剛",
+posts.unshift(org
+? { id:nextPostId++, author:org.name, initial:org.initial, cls:"a2", accountType:"biz", meta:"商業帳號 · 剛剛",
+kind:composerType, text:text, mine:true, likes:0, shares:0, liked:false, saved:false, comments:[],
+trace:"來源：商業帳號發布 · 操作者林小安實名留痕"}
+: { id:nextPostId++, author:ME.name, initial:ME.initial, cls:"", meta:"台北 · 剛剛",
 kind:composerType, text:text, mine:true, likes:0, shares:0, liked:false, saved:false, comments:[],
 trace:"來源：你本人發布 · 未經修改"});
 $("#composerText").value = ""; $("#charCount").textContent = "0 字";
@@ -1142,7 +1332,7 @@ $("#myPostCount").textContent = Number($("#myPostCount").textContent) + 1;
 feedFilter = "all";
 $$(".feed-tab[data-filter]").forEach(function(t){ t.classList.toggle("active", t.dataset.filter === "all");});
 renderFeed();
-toast("已以真名發布，紀錄留存。");
+toast(org ? "已以商業帳號發布，操作者實名留痕。" : "已以真名發布，紀錄留存。");
 window.scrollTo({top:0, behavior:"smooth"});
 });
 });
@@ -1223,9 +1413,9 @@ ev.joined =!ev.joined; renderEvents();
 toast(ev.joined? "已實名報名「" + ev.name + "」，票券綁定你的身分。": "已取消報名。");
 });
 var market = [
-{ icon:"i-store", name:"手工木作書架", meta:"賣家：張文彬（實名）· 台北面交", price:"NT$ 1,800"},
-{ icon:"i-ticket", name:"天文館特展票券 ×2", meta:"賣家：周子晴（實名）· 票券實名轉讓", price:"NT$ 640"},
-{ icon:"i-image", name:"河濱清晨攝影集", meta:"賣家：陳哲宇（實名）· 限量簽名版", price:"NT$ 980"}
+{ icon:"i-store", name:"手工木作書架", meta:"賣家：張文彬木作（商業帳號）· 台北面交", price:"NT$ 1,800"},
+{ icon:"i-ticket", name:"天文館特展票券 ×2", meta:"賣家：周子晴票券（商業帳號）· 票券實名轉讓", price:"NT$ 640"},
+{ icon:"i-image", name:"河濱清晨攝影集", meta:"賣家：陳哲宇攝影（商業帳號）· 限量簽名版", price:"NT$ 980"}
 ];
 $("#marketList").innerHTML = market.map(function(m, i){
 return '<div class="tx"><span class="ic-box"><svg class="ic"><use href="#' + m.icon + '"/></svg></span>' +
@@ -1238,6 +1428,156 @@ var m = market[Number(b.dataset.buy)];
 openModal("確認購買", "<p>賣家與買家皆實名，金流可追溯。交易糾紛找得到人。</p>" +
 '<div class="quote">' + esc(m.name) + " · " + esc(m.price) + "<br>" + esc(m.meta) + "</div>",
 "以錢包付款", function(){ toast("購買完成，紀錄已留存於你的錢包。");});
+});
+
+
+/* ---------- business & government accounts ---------- */
+var orgs = [
+{ name:"台北市交通局", initial:"交", cls:"", type:"gov", cat:"政府機關 · 交通", desc:"官方公告、路況與民意回覆。民意看板的交通議題即時送達這裡。", meta:"機關授權驗證 · 承辦人實名輪值 · 已讀率 96% · 平均首次回覆 1.8 小時", state:"已驗證", following:true },
+{ name:"小安設計工作室", initial:"設", cls:"a2", type:"biz", cat:"公司行號 · 設計", desc:"你管理的商業帳號。作品、接案資訊與活動都在這裡發布。", meta:"統一編號驗證 · 負責人林小安（實名）· 你是管理員", state:"你管理中", mine:true, following:true },
+{ name:"台北市工務局", initial:"工", cls:"", type:"gov", cat:"政府機關 · 市政建設", desc:"道路、公園、河濱設施的官方公告與維修進度回覆。", meta:"機關授權驗證 · 承辦人實名輪值 · 已讀率 93% · 平均首次回覆 2.6 小時", state:"已驗證", following:false },
+{ name:"河濱書店", initial:"書", cls:"a4", type:"biz", cat:"商家 · 書店", desc:"在地書店。活動資訊與新書消息，廣告一律標示。", meta:"商業登記驗證 · 負責人實名綁定 · 金流對公帳戶", state:"已驗證", following:false },
+{ name:"綠能水道科技有限公司", initial:"綠", cls:"a5", type:"biz", cat:"公司 · 綠能科技", desc:"河道藻類檢測與城市熱耗監測。公司發言，負責人實名負責。", meta:"公司登記驗證 · 統一編號核對完成 · 操作者逐一實名", state:"已驗證", following:false },
+{ name:"台北市警察局", initial:"警", cls:"", type:"gov", cat:"政府機關 · 治安", desc:"治安公告與民意回覆。緊急事件請直接撥打 110。", meta:"機關授權驗證 · 承辦人實名輪值 · 已讀率 98% · 平均首次回覆 0.9 小時", state:"已驗證", following:false }
+];
+var orgFilter = "all";
+function renderOrgs(){
+var list = orgs.filter(function(o){ return orgFilter === "all" || o.type === orgFilter; });
+$("#orgList").innerHTML = list.map(function(o){
+var i = orgs.indexOf(o);
+return '<div class="org-row"><span class="avatar org ' + o.cls + '"' + (o.type === "gov" ? ' style="background:#1d3a6b"' : "") + ' aria-hidden="true">' + esc(o.initial) + "</span>" +
+'<div class="who"><b>' + esc(o.name) + "</b>" + (o.pending ? "" : verifiedBadge(o.type)) +
+' <span class="org-state' + (o.pending ? " pending" : "") + '">' + esc(o.state) + "</span>" +
+"<p>" + esc(o.desc) + "</p><small>" + esc(o.cat) + " · " + esc(o.meta) + "</small></div>" +
+(o.pending
+? '<button class="btn" type="button" disabled>審核中 · 尚不能發文</button>'
+: o.mine
+? '<button class="btn primary" type="button" data-org-post="' + i + '">以此身分發文</button>'
+: '<button class="follow-btn' + (o.following ? " following" : "") + '" type="button" data-org-follow="' + i + '">' + (o.following ? "追蹤中" : "追蹤") + "</button>") +
+"</div>";
+}).join("") || '<div class="empty"><b>還沒有這類帳號</b>註冊第一個吧。</div>';
+$("#railOrgs").innerHTML = orgs.filter(function(o){ return !o.pending; }).slice(0, 3).map(function(o){
+var i = orgs.indexOf(o);
+return '<div class="follow-row"><span class="avatar s org ' + o.cls + '"' + (o.type === "gov" ? ' style="background:#1d3a6b"' : "") + ' aria-hidden="true">' + esc(o.initial) + "</span>" +
+'<div class="who"><b>' + esc(o.name) + "</b><small>" + esc(o.cat) + "</small></div>" +
+(o.mine
+? '<button class="follow-btn following" type="button" data-org-post="' + i + '">發文</button>'
+: '<button class="follow-btn' + (o.following ? " following" : "") + '" type="button" data-org-follow="' + i + '">' + (o.following ? "追蹤中" : "追蹤") + "</button>") +
+"</div>";
+}).join("");
+}
+renderOrgs();
+$$("[data-org-filter]").forEach(function(btn){
+btn.addEventListener("click", function(){
+$$("[data-org-filter]").forEach(function(x){
+var on = x === btn;
+x.classList.toggle("active", on);
+x.setAttribute("aria-pressed", on);
+});
+orgFilter = btn.dataset.orgFilter;
+renderOrgs();
+});
+});
+document.addEventListener("click", function(e){
+var f = e.target.closest("[data-org-follow]");
+if(f){
+var o = orgs[Number(f.dataset.orgFollow)];
+o.following = !o.following;
+renderOrgs();
+toast(o.following
+? "已追蹤「" + o.name + "」" + (o.type === "gov" ? "（政府機關帳號，公告即時通知）。" : "（商業帳號）。")
+: "已取消追蹤「" + o.name + "」。");
+return;
+}
+var post = e.target.closest("[data-org-post]");
+if(post){
+var org = orgs[Number(post.dataset.orgPost)];
+var sel = $("#postAs");
+var found = null;
+Array.prototype.forEach.call(sel.options, function(opt){ if(opt.dataset.orgName === org.name) found = opt; });
+if(!found && org.name !== "小安設計工作室"){
+found = document.createElement("option");
+found.value = "org-" + org.name;
+found.textContent = org.name + "（商業帳號 · 你是管理員）";
+found.dataset.orgName = org.name;
+found.dataset.orgInitial = org.initial;
+sel.appendChild(found);
+}
+setPostAs(found ? found.value : "studio");
+focusComposer();
+}
+});
+
+/* registration */
+var regType = "biz";
+var REG_CATS = {
+biz:["公司行號","商家／店面","品牌","媒體","工作室／自由接案"],
+gov:["中央機關","地方政府機關","國營事業單位","公立學校／醫院"]
+};
+function renderRegType(){
+$$("[data-reg-type]").forEach(function(x){
+var on = x.dataset.regType === regType;
+x.classList.toggle("active", on);
+x.setAttribute("aria-pressed", on);
+});
+$("#regCat").innerHTML = REG_CATS[regType].map(function(c){ return "<option>" + esc(c) + "</option>"; }).join("");
+if(regType === "biz"){
+$("#regNameLabel").textContent = "公司／商家名稱";
+$("#regName").placeholder = "例如：河濱生活有限公司";
+$("#regCodeLabel").textContent = "統一編號";
+$("#regCode").placeholder = "8 碼數字";
+$("#regOwnerLabel").textContent = "負責人（實名綁定）";
+$("#regNotice").textContent = "送出後核對公司／商業登記與統一編號。負責人與所有操作者都要實名，廣告必須標示。";
+} else {
+$("#regNameLabel").textContent = "機關全銜";
+$("#regName").placeholder = "例如：台北市政府交通局";
+$("#regCodeLabel").textContent = "機關代碼";
+$("#regCode").placeholder = "機關組織代碼";
+$("#regOwnerLabel").textContent = "授權承辦人（實名綁定）";
+$("#regNotice").textContent = "送出後核對機關全銜、組織代碼與官方授權文件。驗證通過前不公開，仿冒機關帳號直接封鎖並移送法辦。";
+}
+}
+$$("[data-reg-type]").forEach(function(btn){
+btn.addEventListener("click", function(){ regType = btn.dataset.regType; renderRegType(); });
+});
+renderRegType();
+$("#regForm").addEventListener("submit", function(e){
+e.preventDefault();
+var name = $("#regName").value.trim();
+var code = $("#regCode").value.trim();
+var cat = $("#regCat").value;
+if(!name){ toast(regType === "gov" ? "請填機關全銜。" : "請填公司／商家名稱。"); $("#regName").focus(); return; }
+if(!code){ toast(regType === "gov" ? "請填機關代碼。" : "請填統一編號。"); $("#regCode").focus(); return; }
+var type = regType;
+openModal(type === "gov" ? "申請政府機關帳號" : "申請商業帳號",
+"<p>送出前確認。這是組織帳號，不是匿名面具：</p>" +
+'<div class="quote">' + esc(name) + " · " + esc(cat) + "<br>" +
+(type === "gov" ? "機關代碼：" : "統一編號：") + esc(code) + "<br>" +
+(type === "gov" ? "授權承辦人：林小安（實名驗證）" : "負責人：林小安（實名驗證）") + "</div>" +
+(type === "gov"
+? "<ul><li>核對官方授權文件，通過前不公開</li><li>公告與民意回覆永久留存</li><li>不得購買推廣，不得刪除民意</li></ul>"
+: "<ul><li>核對公司／商業登記與統一編號</li><li>所有操作者逐一實名，紀錄記名</li><li>廣告與業配必須標示</li></ul>"),
+"送出申請", function(){
+orgs.unshift({
+name:name, initial:name.charAt(0), cls:"a6", type:type,
+cat:(type === "gov" ? "政府機關" : "商業帳號") + " · " + cat,
+desc:type === "gov" ? "機關帳號申請審核中，驗證通過後公開。" : "商業帳號申請審核中，驗證通過後可公開發文。",
+meta:type === "gov" ? "官方授權文件審核中 · 承辦人林小安（實名）" : "登記與統一編號審核中 · 負責人林小安（實名）",
+state:"審核中", pending:true, mine:type === "biz", following:true
+});
+orgFilter = "all";
+$$("[data-org-filter]").forEach(function(x){
+var on = x.dataset.orgFilter === "all";
+x.classList.toggle("active", on);
+x.setAttribute("aria-pressed", on);
+});
+renderOrgs();
+$("#regName").value = ""; $("#regCode").value = "";
+toast(type === "gov"
+? "機關帳號申請已送出，授權文件審核中，通過前不公開。"
+: "商業帳號申請已送出，登記審核中，通過後即可切換身分發文。");
+var firstRow = $("#orgList .org-row"); if(firstRow) firstRow.scrollIntoView({ behavior:"smooth", block:"center" });
+});
 });
 
 /* ---------- messages ---------- */
@@ -1447,7 +1787,7 @@ return '<div class="district"><b>' + esc(d.name) + '</b><span class="bar-wrap"><
 Math.round(d.n / max * 100) + '%"></i></span><span class="n">' + fmt(d.n) + " 件</span></div>";
 }).join("");
 $("#agencyList").innerHTML = agencies.map(function(a){
-return '<div class="agency-row"><div class="who"><b>' + esc(a.name) + "</b><small>待處理 " + fmt(a.pending) +
+return '<div class="agency-row"><div class="who"><b>' + esc(a.name) + "</b><small>政府機關帳號 · 待處理 " + fmt(a.pending) +
 " 件 · 已讀率 " + a.readRate + "</small></div>" +
 '<span class="gov-state">平均首次回覆 ' + a.reply + "</span></div>";
 }).join("");
