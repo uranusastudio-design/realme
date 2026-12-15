@@ -5,1510 +5,1339 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>REALME · 真人。真表達。真責任。</title>
-<meta name="description" content="REALME 新社群媒體概念：一個真實身分，整合動態、社群、金融與公民權利。發言必須負責，受法律管束；資訊不散落。" />
+<title>REALME</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef1ee; --surface:#ffffff; --surface2:#e3eae4; --ink:#10231e; --muted:#5a6d65;
-  --line:#cfd9d1; --pine:#0c2b26; --pine2:#14473d; --seal:#c23b2a; --seal-soft:#fbe9e5;
-  --gold:#b9822e; --gold-soft:#f7ecd8; --teal-soft:#e0efe9; --shadow:0 18px 44px rgba(12,43,38,.14);
-  --radius:18px; --fb:#1877f2; --fb-soft:#e7f0fe; --x:#111111; --x-soft:#ececec;
+--bg:#e9edea;--surface:#ffffff;--surface2:#eef2ef;--hover:#e3eae5;--ink:#14231e;--muted:#5d6f66;
+--line:#d7dfd9;--pine:#0c2b26;--pine2:#17604e;--seal:#c23b2a;--seal-soft:#fbe9e5;
+--gold:#a9741f;--gold-soft:#f7ecd8;--teal-soft:#e0efe9;--shadow:0 8px 28px rgba(12,43,38,.10);
+--header:60px;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0a1512;--surface:#12211c;--surface2:#1a2d26;--ink:#eaf2ec;--muted:#9db3a8;--line:#2a4037;
-  --pine:#0e2a24;--pine2:#1d5a4c;--seal:#e0654f;--seal-soft:#3a211c;--gold:#d9a856;--gold-soft:#332a18;--teal-soft:#17352c;
-  --shadow:0 18px 44px rgba(0,0,0,.45);--fb-soft:#16283f;--x-soft:#262626;}
+:root{--bg:#0a1411;--surface:#13211c;--surface2:#1a2c25;--hover:#21362d;--ink:#eaf2ec;--muted:#9db3a8;
+--line:#2a4037;--pine:#0e2a24;--pine2:#2a8a6e;--seal:#e0654f;--seal-soft:#3a211c;--gold:#d9a856;
+--gold-soft:#332a18;--teal-soft:#17352c;--shadow:0 8px 28px rgba(0,0,0,.4)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.65;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6;font-size:15.5px}
 button,input,textarea,select{font:inherit;color:inherit}
-button{min-height:40px;cursor:pointer}
-h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.25;margin:0}
+button{cursor:pointer}
+h1,h2,h3,h4{margin:0;line-height:1.3}
 p{margin:0}
-.wrap{max-width:1220px;margin:0 auto;padding:0 20px}
-a{color:var(--pine2)}
-@media (prefers-color-scheme:dark){a{color:#7fc9b2}}
+a{color:var(--pine2);text-decoration:none}
+svg.ic{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+svg.ic.fill{fill:currentColor;stroke:none}
 
-/* hero */
-.hero{background:var(--pine);color:#eef5f0;position:relative;overflow:hidden}
-.hero::after{content:"真";position:absolute;right:-30px;top:-70px;font-family:"Noto Serif TC",serif;font-weight:900;
-  font-size:340px;line-height:1;color:rgba(255,255,255,.05);pointer-events:none}
-.hero-in{padding-top:52px;padding-bottom:44px;position:relative;z-index:1}
-.brand{display:flex;align-items:center;gap:14px;margin-bottom:30px}
-.seal{width:52px;height:52px;flex:none;background:var(--seal);color:#fff;border-radius:10px;display:grid;place-items:center;
-  font-family:"Noto Serif TC",serif;font-weight:900;font-size:28px;transform:rotate(-3deg);box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.brand b{font-size:22px;letter-spacing:.22em}
-.brand span{display:block;font-size:12.5px;color:#a9c4b8;letter-spacing:.14em}
-.hero h1{font-size:clamp(34px,6vw,58px);font-weight:900;max-width:15em}
-.hero h1 em{font-style:normal;color:#f0b429}
-.hero .lede{margin-top:18px;max-width:44em;color:#c9dbd1;font-size:16.5px}
-.core-line{margin-top:26px;display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:999px;
-  padding:9px 18px;font-weight:700;font-size:15px;background:rgba(255,255,255,.06)}
-.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px;max-width:900px}
-.hero-stats div{border-top:2px solid rgba(255,255,255,.25);padding-top:10px}
-.hero-stats b{display:block;font-family:"Noto Serif TC",serif;font-size:24px}
-.hero-stats span{font-size:13px;color:#a9c4b8}
-@media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr)}.hero-in{padding-top:38px;padding-bottom:34px}}
+/* ---------- top bar (Facebook-style) ---------- */
+.topbar{position:sticky;top:0;z-index:60;height:var(--header);background:var(--surface);border-bottom:1px solid var(--line);
+display:flex;align-items:center;gap:14px;padding:0 16px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.seal{width:38px;height:38px;background:var(--seal);color:#fff;border-radius:9px;display:grid;place-items:center;
+font-family:"Noto Serif TC",serif;font-weight:900;font-size:21px;transform:rotate(-3deg)}
+.logo b{letter-spacing:.2em;font-size:17px}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;line-height:1.2}
+.searchbox{flex:0 1 360px;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid transparent;
+border-radius:999px;padding:0 14px;height:42px;color:var(--muted)}
+.searchbox:focus-within{border-color:var(--pine2);background:var(--surface)}
+.searchbox input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:14.5px}
+.top-actions{flex:none;margin-left:auto;display:flex;align-items:center;gap:8px}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:50%;border:0;background:var(--surface2);display:grid;place-items:center;color:var(--ink)}
+.icon-btn:hover{background:var(--hover)}
+.icon-btn .badge{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:99px;background:var(--seal);
+color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 5px}
+.me-chip{display:flex;align-items:center;gap:9px;border:0;background:transparent;border-radius:999px;padding:4px 12px 4px 4px}
+.me-chip:hover{background:var(--surface2)}
+.me-chip b{font-size:14.5px}
+.avatar{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;
+font-family:"Noto Serif TC",serif;font-size:17px;background:var(--pine2);position:relative}
+.avatar.s{width:36px;height:36px;font-size:15px}
+.avatar.lg{width:96px;height:96px;font-size:40px;border:4px solid var(--surface)}
+.avatar.a2{background:#7a5a21}.avatar.a3{background:#5b4a8a}.avatar.a4{background:#8a3b5b}.avatar.a5{background:#2e5f7a}.avatar.a6{background:#6b6b3a}
+.avatar .dot{position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#31a24c;border:2px solid var(--surface)}
+.verified{display:inline-flex;align-items:center;gap:3px;background:var(--pine);color:#fff;font-size:11px;font-weight:700;
+border-radius:999px;padding:2px 8px 2px 5px;vertical-align:2px;margin-left:6px;white-space:nowrap}
+.verified svg{width:11px;height:11px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme:dark){.verified{background:var(--pine2)}}
 
-section{padding:52px 0 8px}
-.sec-head{max-width:48em;margin-bottom:26px}
-.sec-head .no{font-family:"Noto Serif TC",serif;color:var(--seal);font-weight:900;font-size:15px;letter-spacing:.2em}
-.sec-head h2{font-size:clamp(26px,4vw,36px);font-weight:900;margin:6px 0 10px}
-.sec-head p{color:var(--muted)}
+/* ---------- layout ---------- */
+.layout{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:262px minmax(0,1fr) 348px;gap:22px;
+padding:20px 16px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));align-items:start}
+.col-left,.col-right{position:sticky;top:calc(var(--header) + 20px);display:grid;gap:16px;max-height:calc(100dvh - var(--header) - 40px);overflow:auto;scrollbar-width:none}
+.col-left::-webkit-scrollbar,.col-right::-webkit-scrollbar{display:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.panel-pad{padding:18px}
+.panel h3{font-size:16px;margin-bottom:4px}
+.panel .sub{color:var(--muted);font-size:13px}
+.view{display:none}
+.view.active{display:block;animation:fade 0.25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
+/* left nav (X-style) */
+.profile-card{overflow:hidden}
+.profile-cover{height:64px;background:linear-gradient(120deg,var(--pine),var(--pine2) 60%,#2e7d6b)}
+.profile-body{padding:0 18px 16px;margin-top:-26px}
+.profile-body .avatar{border:3px solid var(--surface)}
+.profile-body b.name{font-size:17px;display:block;margin-top:8px}
+.profile-body small{color:var(--muted);font-size:12.5px;display:block}
+.profile-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.profile-stats span{white-space:nowrap}
+.profile-stats b{color:var(--ink);font-size:15px}
+.nav{padding:8px}
+.nav-item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:transparent;
+padding:11px 14px;border-radius:999px;font-size:16px;font-weight:500;color:var(--ink);position:relative}
+.nav-item:hover{background:var(--surface2)}
+.nav-item.active{font-weight:900}
+.nav-item.active .ic{color:var(--seal)}
+.nav-item .badge{margin-left:auto;background:var(--seal);color:#fff;font-size:11.5px;font-weight:900;border-radius:99px;min-width:21px;height:21px;display:grid;place-items:center;padding:0 6px}
+.nav-item .tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--pine2);background:var(--teal-soft);border-radius:99px;padding:2px 9px}
+.post-cta{margin:10px 8px 6px;width:calc(100% - 16px);border:0;background:var(--seal);color:#fff;font-weight:900;
+font-size:16px;border-radius:999px;padding:13px;box-shadow:0 6px 16px rgba(194,59,42,.3)}
+.post-cta:hover{filter:brightness(1.07)}
+.identity-mini{padding:16px 18px;font-size:13.5px}
+.identity-mini .row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;color:var(--muted)}
+.identity-mini .row b{color:var(--ink)}
+.identity-mini .ok{color:var(--pine2);font-weight:900}
+@media (prefers-color-scheme:dark){.identity-mini .ok{color:#8fd3ba}}
 
-/* top nav: skeleton spine */
-.topnav{position:sticky;top:0;z-index:40;background:var(--pine);color:#eef5f0;border-bottom:1px solid rgba(255,255,255,.14)}
-.topnav-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.topnav .seal{width:32px;height:32px;font-size:17px;border-radius:7px}
-.topnav .wordmark{font-weight:900;letter-spacing:.2em;font-size:15px}
-.topnav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-.topnav nav a{color:#c9dbd1;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 10px;border-radius:999px}
-.topnav nav a:hover{background:rgba(255,255,255,.12);color:#fff}
-.topnav .stage{font-size:11.5px;font-weight:900;letter-spacing:.1em;color:#0c2b26;background:#f0b429;border-radius:999px;padding:3px 11px}
-section[id],header[id]{scroll-margin-top:64px}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.hero-cta a{text-decoration:none;font-weight:900;font-size:15px;border-radius:999px;padding:11px 22px}
-.hero-cta .go{background:var(--seal);color:#fff}
-.hero-cta .ghost{border:1px solid rgba(255,255,255,.4);color:#eef5f0}
-
-/* skeleton map */
-.skel-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
-@media(max-width:900px){.skel-grid{grid-template-columns:1fr}}
-.skel-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.skel-panel h3{font-size:18px;margin-bottom:4px}
-.skel-panel .sub{color:var(--muted);font-size:13.5px;margin-bottom:14px}
-.map-row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.map-row:last-child{border-bottom:0}
-.map-row:hover .map-name{color:var(--seal)}
-.map-no{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--seal);font-size:15px}
-.map-name{font-weight:900;font-size:15.5px}
-.map-desc{display:block;color:var(--muted);font-size:13px;font-weight:400}
-.status{font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.status.done{background:var(--teal-soft);color:var(--pine2)}
-.status.live{background:var(--seal-soft);color:var(--seal)}
-.status.todo{background:var(--gold-soft);color:var(--gold)}
-@media (prefers-color-scheme:dark){.status.done{color:#8fd3ba}}
-.wire{display:grid;gap:8px}
-.wire .wlabel{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--muted);margin-top:8px}
-.wire .wlabel:first-child{margin-top:0}
-.wbox{border:1.5px dashed var(--line);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.wbox b{color:var(--ink)}
-.wbox.solid{border-style:solid;background:var(--pine);color:#a9c4b8}
-.wbox.solid b{color:#fff}
-.wrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.wrow .wbox{justify-content:center;text-align:center}
-.wire-mobile{max-width:230px;margin:0 auto;width:100%}
-.mod-table{margin-top:22px}
-.decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
-.decision{border:1px dashed var(--gold);border-radius:var(--radius);padding:20px;background:var(--surface)}
-.decision h3{font-size:16.5px;margin-bottom:5px}
-.decision p{color:var(--muted);font-size:14px}
-.decision .q{color:var(--gold);font-weight:900;font-size:12.5px;letter-spacing:.12em}
-
-/* scenario */
-.scen-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.scen-tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14.5px}
-.scen-tab[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}
-.scen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:900px){.scen-grid{grid-template-columns:1fr}}
-.scen-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.scen-card.realme{background:var(--pine);color:#eef5f0;border-color:var(--pine)}
-.scen-card .plat{font-weight:900;font-size:13px;letter-spacing:.14em}
-.scen-card.fb .plat{color:var(--fb)} .scen-card.x .plat{color:var(--ink)} .scen-card.realme .plat{color:#f0b429}
-.scen-card h3{font-size:19px;margin:8px 0 10px}
-.scen-card ul{margin:0;padding-left:18px;display:grid;gap:7px;font-size:14.5px;color:var(--muted)}
-.scen-card.realme ul{color:#c9dbd1}
-.scen-card .result{margin-top:16px;font-weight:900;font-size:14.5px;border-top:1px solid var(--line);padding-top:12px}
-.scen-card.realme .result{border-color:rgba(255,255,255,.25);color:#f0b429}
-.scen-card.fb .result,.scen-card.x .result{color:var(--seal)}
-
-/* phones trio */
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
-@media(max-width:1080px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio .col-realme{grid-column:1/-1;max-width:470px;margin:0 auto;width:100%}}
-@media(max-width:680px){.trio{grid-template-columns:1fr}.trio>div{max-width:470px;margin:0 auto;width:100%}}
-.phone{background:var(--surface);border:1px solid var(--line);border-radius:34px;box-shadow:var(--shadow);overflow:hidden}
-.phone.realme{border:2px solid var(--seal)}
-.phone-bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.phone-bar .seal{width:34px;height:34px;font-size:18px;border-radius:8px}
-.phone-bar b{letter-spacing:.14em;font-size:15px}
-.phone-bar .demo{margin-left:auto;font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:2px 9px;text-align:right}
-.plat-badge{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px}
-.plat-badge.fb{background:var(--fb)} .plat-badge.x{background:var(--x)}
-.col-notes{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
-.col-notes h3{font-size:17px;margin-bottom:8px}
-.col-notes p{font-size:14.5px;color:var(--muted);margin-bottom:8px}
-.col-notes p:last-child{margin-bottom:0}
-.col-notes b{color:var(--ink)}
-.col-realme .col-notes{border-color:var(--seal)}
-.me{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--surface2)}
-.avatar{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;
-  font-family:"Noto Serif TC",serif;font-size:19px;background:var(--pine2)}
-.avatar.s{width:38px;height:38px;font-size:16px}
-.avatar.a2{background:#7a5a21}.avatar.a3{background:#5b4a8a}.avatar.a4{background:#8a3b5b}.avatar.anon{background:#777}
-.me b{font-size:16px}
-.verified{display:inline-flex;align-items:center;gap:4px;background:var(--pine);color:#fff;font-size:11.5px;font-weight:700;
-  border-radius:999px;padding:2px 9px 2px 6px;vertical-align:2px;margin-left:6px}
-.verified svg{width:12px;height:12px}
-.me small{display:block;color:var(--muted);font-size:12.5px}
-.screen{padding:16px 18px 20px}
-.screen[hidden]{display:none}
-
-/* shared controls */
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
-.btn:hover{border-color:var(--pine2)}
-.btn.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
-.btn.primary:hover{background:var(--pine2)}
-.btn.seal{background:var(--seal);color:#fff;border-color:var(--seal)}
-.btn.fb{background:var(--fb);color:#fff;border-color:var(--fb)}
-.btn.x{background:var(--x);color:#fff;border-color:var(--x)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
-.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--muted)}
-.chip[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}
-.search{width:100%;border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:var(--surface2);font-size:14.5px;min-height:44px}
-.shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
-.shortcut{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 4px;font-size:13px;font-weight:700;display:grid;gap:2px;justify-items:center}
-.shortcut span{font-family:"Noto Serif TC",serif;font-size:17px;font-weight:900;color:var(--pine2)}
-@media (prefers-color-scheme:dark){.shortcut span{color:#8fd3ba}}
-.fb-short .shortcut span{color:var(--fb)}
-
-/* composer / posts */
-.composer{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface);margin-top:14px}
-.composer textarea{width:100%;border:0;resize:vertical;min-height:60px;background:transparent;font-size:15.5px;outline:none}
+/* center: stories + composer + feed */
+.stories{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+.story{border:0;padding:0;background:none;text-align:center}
+.story .ring{display:block;width:64px;height:64px;margin:0 auto;border-radius:50%;padding:3px;
+background:conic-gradient(from 210deg,var(--seal),#f0b429,var(--pine2),var(--seal))}
+.story .ring .avatar{width:100%;height:100%;border:3px solid var(--surface);font-size:22px}
+.story>span:last-child{display:block;font-size:12.5px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.story.add .ring{background:var(--line)}
+.story.add .avatar{background:var(--surface2);color:var(--pine2);font-family:"Noto Sans TC",sans-serif}
+.composer{padding:16px 18px;margin-bottom:16px}
+.composer-top{display:flex;gap:12px}
+.composer textarea{flex:1;min-width:0;border:0;resize:vertical;min-height:52px;background:transparent;font-size:17px;outline:none;padding-top:8px}
 .composer textarea::placeholder{color:var(--muted)}
-.resp-hint{display:flex;gap:8px;font-size:12.5px;color:var(--seal);background:var(--seal-soft);border-radius:10px;padding:8px 11px;margin:8px 0}
-.ai-box{display:none;font-size:13.5px;background:var(--gold-soft);border-radius:10px;padding:10px 12px;margin:8px 0}
-.ai-box.show{display:block}.ai-box b{color:var(--gold)}
-.composer-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.composer-row .push{margin-left:auto}
-.type-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.type-btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;color:var(--muted);min-height:34px}
+.type-row{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px 54px}
+.type-btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;color:var(--muted);min-height:32px}
 .type-btn[aria-pressed="true"]{background:var(--teal-soft);color:var(--pine2);border-color:var(--pine2)}
 @media (prefers-color-scheme:dark){.type-btn[aria-pressed="true"]{color:#8fd3ba}}
+.resp-hint{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--seal);background:var(--seal-soft);
+border-radius:10px;padding:8px 11px;margin:0 0 10px 54px}
+.ai-box{display:none;font-size:13.5px;background:var(--gold-soft);border-radius:10px;padding:10px 12px;margin:0 0 10px 54px}
+.ai-box.show{display:block}.ai-box b{color:var(--gold)}
+.composer-row{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+.tool-btn{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--pine2);
+font-weight:700;font-size:13.5px;border-radius:999px;padding:8px 11px}
+.tool-btn:hover{background:var(--teal-soft)}
+@media (prefers-color-scheme:dark){.tool-btn{color:#8fd3ba}}
+.btn{white-space:nowrap;flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14.5px;min-height:42px}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn.primary:hover{background:var(--pine2)}
+.btn.seal{background:var(--seal);color:#fff;border-color:var(--seal);width:auto;height:auto;transform:none;font-family:inherit;font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.push{margin-left:auto}
+#publishBtn{min-width:88px;flex:0 0 auto}
 .char-count{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.post{border-bottom:1px solid var(--line);padding:16px 2px}
+.feed-tabs{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow)}
+.feed-tab{flex:1;border:0;background:transparent;padding:14px 6px;font-size:15px;font-weight:700;color:var(--muted);position:relative}
+.feed-tab:hover{background:var(--surface2)}
+.feed-tab.active{color:var(--ink);font-weight:900}
+.feed-tab.active::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:56px;height:4px;border-radius:99px;background:var(--seal)}
+
+/* post card */
+.post{padding:18px;margin-bottom:16px}
 .post[hidden]{display:none}
-.post-head{display:flex;align-items:center;gap:10px}
-.post-head b{font-size:15px}
-.post-head small{display:block;color:var(--muted);font-size:12px}
-.kind{margin-left:auto;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--teal-soft);color:var(--pine2);flex:none}
+.post-head{display:flex;align-items:center;gap:11px}
+.post-head .who{min-width:0}
+.post-head b{font-size:15.5px}
+.post-head small{display:block;color:var(--muted);font-size:12.5px}
+.kind{margin-left:auto;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 11px;background:var(--teal-soft);color:var(--pine2);flex:none}
 @media (prefers-color-scheme:dark){.kind{color:#8fd3ba}}
 .kind.short{background:var(--gold-soft);color:var(--gold)}
 .kind.long{background:var(--surface2);color:var(--muted)}
-.kind.warn{background:var(--seal-soft);color:var(--seal)}
-.post p{margin-top:10px;font-size:15px}
-.post .long-more{display:none}.post.expanded .long-more{display:inline}
+.post-text{margin-top:11px;font-size:15.5px;white-space:pre-wrap;word-break:break-word}
+.post-text .long-more{display:none}
+.post.expanded .long-more{display:inline}
 .read-more{background:none;border:0;color:var(--pine2);font-weight:700;padding:4px 0;font-size:14px}
-@media (prefers-color-scheme:dark){.read-more{color:#7fc9b2}}
-.post-img{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative}
-.post-img svg{display:block;width:100%;height:auto}
-.play-btn{position:absolute;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;border:0;background:rgba(12,43,38,.82);color:#fff;font-size:22px}
-.post-actions{display:flex;gap:2px;margin-top:10px;flex-wrap:wrap}
-.act{background:none;border:0;color:var(--muted);font-size:13px;font-weight:700;padding:6px 9px;border-radius:999px;display:inline-flex;gap:5px;align-items:center}
+.post-media{margin-top:13px;border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative}
+.post-media svg{display:block;width:100%;height:auto}
+.play-btn{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:rgba(12,43,38,.85);color:#fff;display:grid;place-items:center}
+.play-btn .ic{width:26px;height:26px;margin-left:3px}
+.media-cap{position:absolute;left:12px;bottom:12px;background:rgba(12,43,38,.8);color:#fff;font-size:12.5px;border-radius:8px;padding:4px 10px}
+.post-stats{display:flex;gap:16px;color:var(--muted);font-size:13px;margin-top:13px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.post-stats span b{color:var(--ink)}
+.post-actions{display:flex;padding-top:6px}
+.act{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;color:var(--muted);
+font-size:14px;font-weight:700;padding:9px 4px;border-radius:10px;min-height:42px}
 .act:hover{background:var(--surface2)}
-.act.on{color:var(--seal)} .act.fb-on{color:var(--fb)}
-.trace{font-size:11.5px;color:var(--muted);margin-top:6px}
-.comments{margin-top:10px;background:var(--surface2);border-radius:12px;padding:12px}
+.act .ic{width:19px;height:19px}
+.act.on{color:var(--seal)}
+.act.on .ic{fill:var(--seal);stroke:var(--seal)}
+.act.saved{color:var(--gold)}
+.trace{font-size:11.5px;color:var(--muted);margin-top:8px;display:flex;gap:6px;align-items:center}
+.trace .ic{width:13px;height:13px}
+.comments{margin-top:12px;background:var(--surface2);border-radius:14px;padding:13px 15px}
 .comments[hidden]{display:none}
-.comment{font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.comment{display:flex;gap:9px;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
 .comment:last-of-type{border-bottom:0}
 .comment b{margin-right:6px}
-.comment .flag{color:var(--seal);font-weight:700;font-size:12px}
-.comment-row{display:flex;gap:8px;margin-top:10px}
-.comment-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:var(--surface);font-size:14px;min-height:40px}
-.trend{padding:11px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.comment small{display:block;color:var(--muted);font-size:11.5px}
+.comment-row{display:flex;gap:9px;margin-top:11px;align-items:center}
+.comment-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:10px 15px;background:var(--surface);font-size:14px;min-height:42px;outline:none}
+.comment-row input:focus{border-color:var(--pine2)}
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;font-family:"Noto Serif TC",serif;font-size:19px;color:var(--ink);margin-bottom:6px}
+
+/* right rail */
+.trend{padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.trend:last-child{border-bottom:0}
+.trend:hover{background:var(--surface2)}
 .trend small{display:block;color:var(--muted);font-size:12px}
 .trend b{font-size:15px}
-.mini-note{font-size:13px;color:var(--muted);background:var(--surface2);border-radius:12px;padding:11px 14px;margin-top:14px}
-.mini-note.warn{color:var(--seal);background:var(--seal-soft)}
+.trend .real{color:var(--pine2);font-weight:700}
+@media (prefers-color-scheme:dark){.trend .real{color:#8fd3ba}}
+.follow-row{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}
+.follow-row:last-child{border-bottom:0}
+.follow-row .who{flex:1;min-width:0}
+.follow-row b{font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.follow-row small{color:var(--muted);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.follow-btn{border:0;background:var(--pine);color:#fff;font-weight:700;font-size:13.5px;border-radius:999px;padding:8px 16px;flex:none;min-height:38px}
+.follow-btn.following{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.mini-balance{background:var(--pine);color:#eef5f0;border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.mini-balance small{color:#a9c4b8;font-size:12.5px}
+.mini-balance .amt{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;margin:2px 0 4px}
+.mini-balance .row{display:flex;justify-content:space-between;font-size:13px;color:#c9dbd1;border-top:1px solid rgba(255,255,255,.2);padding-top:10px;margin-top:10px}
+.mini-balance button{margin-top:12px;width:100%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;padding:9px;font-weight:700}
+.civic-mini .deadline{color:var(--seal);font-weight:900;font-size:13px}
+.progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.progress i{display:block;height:100%;background:var(--pine2);border-radius:99px;transition:width 0.4s}
+.rail-foot{font-size:12px;color:var(--muted);padding:0 6px;line-height:1.7}
 
-/* finance / civic / identity / community */
-.balance{background:var(--pine);color:#eef5f0;border-radius:18px;padding:20px}
-.balance small{color:#a9c4b8}
-.balance .amt{font-family:"Noto Serif TC",serif;font-size:34px;font-weight:900;margin:2px 0}
-.balance .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#c9dbd1;border-top:1px solid rgba(255,255,255,.2);padding-top:10px;margin-top:10px}
-.list{margin-top:18px}
-.list h4{margin:0 0 4px;font-size:14px;letter-spacing:.08em;color:var(--muted)}
-.tx{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
-.tx .ic{width:38px;height:38px;flex:none;border-radius:12px;background:var(--teal-soft);display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;color:var(--pine2)}
-@media (prefers-color-scheme:dark){.tx .ic{color:#8fd3ba}}
+/* generic lists / cards for other views */
+.view-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.view-head h2{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900}
+.view-head p{color:var(--muted);font-size:13.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.group-card{overflow:hidden}
+.group-cover{height:92px;position:relative}
+.group-cover svg{width:100%;height:100%;display:block}
+.group-body{padding:16px 18px}
+.group-body h3{font-size:17px}
+.group-body p{color:var(--muted);font-size:14px;margin:5px 0 12px}
+.group-meta{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-bottom:13px;flex-wrap:wrap}
+.event-row{display:flex;gap:14px;padding:15px 18px;align-items:center;border-bottom:1px solid var(--line)}
+.event-row:last-child{border-bottom:0}
+.date-box{width:56px;flex:none;text-align:center;background:var(--seal-soft);color:var(--seal);border-radius:12px;padding:7px 0}
+.date-box b{display:block;font-size:20px;line-height:1.1}
+.date-box span{font-size:11.5px;font-weight:700}
+.event-row .who{flex:1;min-width:0}
+.event-row b{font-size:15.5px}
+.event-row small{display:block;color:var(--muted);font-size:13px}
+.balance-card{background:var(--pine);color:#eef5f0;border-radius:20px;padding:24px;box-shadow:var(--shadow);margin-bottom:16px}
+.balance-card small{color:#a9c4b8}
+.balance-card .amt{font-family:"Noto Serif TC",serif;font-size:40px;font-weight:900;margin:2px 0}
+.balance-card .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:#c9dbd1;border-top:1px solid rgba(255,255,255,.2);padding-top:12px;margin-top:12px}
+.tx{display:flex;align-items:center;gap:13px;padding:13px 18px;border-bottom:1px solid var(--line);font-size:14.5px}
+.tx:last-child{border-bottom:0}
+.tx .ic-box{width:40px;height:40px;flex:none;border-radius:12px;background:var(--teal-soft);display:grid;place-items:center;color:var(--pine2)}
+@media (prefers-color-scheme:dark){.tx .ic-box{color:#8fd3ba}}
 .tx small{display:block;color:var(--muted);font-size:12px}
 .tx .v{margin-left:auto;font-weight:900;font-variant-numeric:tabular-nums;flex:none}
 .tx .v.out{color:var(--seal)}
-.tx .btn{margin-left:auto;flex:none}
 .field{margin-top:14px}
 .field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:5px}
-.field input,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);font-size:15px;min-height:44px}
-.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
-.card h3{font-size:16.5px;margin-bottom:4px}
-.card p{font-size:14px;color:var(--muted)}
-.card .meta{font-size:12.5px;color:var(--gold);font-weight:700;margin-top:8px}
-.progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:10px}
-.progress i{display:block;height:100%;background:var(--pine2);border-radius:99px;transition:width .4s}
-.toggle-row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.field input,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);font-size:15px;min-height:46px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--pine2)}
+.vote-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);
+border-radius:14px;padding:14px 16px;margin-top:10px;font-size:15px;position:relative;overflow:hidden}
+.vote-opt:hover{border-color:var(--pine2)}
+.vote-opt .bar{position:absolute;inset:0;background:var(--teal-soft);width:0;transition:width 0.5s}
+.vote-opt>*{position:relative}
+.vote-opt .pct{margin-left:auto;font-weight:900;font-variant-numeric:tabular-nums}
+.vote-opt.picked{border-color:var(--seal)}
+.vote-opt.picked .check{color:var(--seal);font-weight:900}
+.notice{font-size:13.5px;background:var(--surface2);border-radius:12px;padding:12px 15px;margin-top:14px;color:var(--muted)}
+.notice b{color:var(--ink)}
+.notice.warn{background:var(--seal-soft);color:var(--seal)}
+.notif{display:flex;gap:13px;padding:15px 18px;border-bottom:1px solid var(--line);align-items:flex-start;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.notif:last-child{border-bottom:0}
+.notif:hover{background:var(--surface2)}
+.notif small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.notif .unread{margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--seal);flex:none;margin-top:8px}
+.chat-layout{display:grid;grid-template-columns:280px minmax(0,1fr);overflow:hidden}
+@media(max-width:700px){.chat-layout{grid-template-columns:1fr}.chat-layout .chat-main{display:none}.chat-layout.open .chat-list{display:none}.chat-layout.open .chat-main{display:flex}}
+.chat-list{border-right:1px solid var(--line)}
+.chat-item{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 16px}
+.chat-item:hover,.chat-item.active{background:var(--surface2)}
+.chat-item .who{flex:1;min-width:0}
+.chat-item b{font-size:14.5px;display:block}
+.chat-item small{color:var(--muted);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-main{display:flex;flex-direction:column;min-height:520px}
+.chat-head{display:flex;align-items:center;gap:11px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.chat-head b{font-size:15.5px}
+.chat-head small{display:block;color:var(--muted);font-size:12px}
+.chat-back{display:none}
+@media(max-width:700px){.chat-back{display:grid}}
+.chat-body{flex:1;padding:16px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.bubble{max-width:78%;background:var(--surface2);border-radius:16px 16px 16px 4px;padding:9px 14px;font-size:14.5px;align-self:flex-start}
+.bubble.mine{align-self:flex-end;background:var(--pine);color:#fff;border-radius:16px 16px 4px 16px}
+.bubble small{display:block;font-size:11px;opacity:.65;margin-top:3px}
+.chat-input{display:flex;gap:9px;padding:13px 16px;border-top:1px solid var(--line)}
+.chat-input input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 16px;background:var(--surface2);outline:none;min-height:44px}
+.chat-input input:focus{border-color:var(--pine2);background:var(--surface)}
+.send-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--seal);color:#fff;display:grid;place-items:center;flex:none}
+.profile-hero{overflow:hidden;margin-bottom:16px}
+.profile-hero .cover{height:170px}
+.profile-hero .cover svg{width:100%;height:100%;display:block}
+.profile-hero .body{padding:0 22px 20px;margin-top:-48px}
+.profile-hero .name-row{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.profile-hero h2{font-size:24px;font-weight:900}
+.profile-hero .handle{color:var(--muted);font-size:14px}
+.profile-hero .bio{margin-top:12px;font-size:15px;max-width:36em}
+.profile-hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:13.5px}
+.profile-hero .meta b{color:var(--ink)}
+.toggle-row{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.toggle-row:last-child{border-bottom:0}
 .toggle-row div{flex:1}
 .toggle-row b{font-size:15px}
 .toggle-row small{display:block;color:var(--muted);font-size:12.5px}
-.switch{width:52px;height:32px;flex:none;border-radius:99px;border:1px solid var(--line);background:var(--surface2);position:relative;padding:0;min-height:32px}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .2s}
+.switch{width:52px;height:32px;flex:none;border-radius:99px;border:1px solid var(--line);background:var(--surface2);position:relative;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left 0.2s}
 .switch[aria-checked="true"]{background:var(--pine2)}
 .switch[aria-checked="true"]::after{left:23px}
-.preview{background:var(--surface2);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14px}
-.preview h4{margin:0 0 6px;font-size:13px;letter-spacing:.08em;color:var(--muted)}
-.preview ul{margin:0;padding-left:18px}.preview li{margin:3px 0}
-.qr{width:118px;height:118px;margin:14px auto 4px;border:2px solid var(--ink);border-radius:10px;padding:10px;
-  background:repeating-conic-gradient(var(--ink) 0% 25%,transparent 0% 50%) 0 0/22px 22px;background-clip:content-box}
-.chat-box{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
-.chat-box[hidden]{display:none}
-.bubble{max-width:85%;background:var(--surface2);border-radius:14px;padding:9px 13px;font-size:14px;margin:8px 0}
-.bubble.mine{margin-left:auto;background:var(--pine);color:#fff}
-.tabbar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--surface);
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.tab{background:none;border:0;padding:10px 2px 12px;font-size:12.5px;font-weight:700;color:var(--muted);display:grid;gap:2px;justify-items:center;min-height:56px}
-.tab svg{width:21px;height:21px}
-.tab[aria-selected="true"]{color:var(--seal)}
+.switch:disabled{opacity:.6;cursor:not-allowed}
+.preview-list{margin:0;padding-left:19px;display:grid;gap:5px;font-size:14.5px}
+.id-card{display:flex;gap:16px;align-items:center;background:var(--pine);color:#eef5f0;border-radius:18px;padding:20px;margin-bottom:16px;flex-wrap:wrap}
+.id-card .avatar{border:3px solid rgba(255,255,255,.35)}
+.id-card b{font-size:19px}
+.id-card small{display:block;color:#a9c4b8;font-size:13px}
+.id-card .stamp{margin-left:auto;border:2px solid #f0b429;color:#f0b429;border-radius:10px;padding:8px 14px;font-weight:900;transform:rotate(-4deg);font-family:"Noto Serif TC",serif}
 
-/* matrix */
-.matrix{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
-.mrow{display:grid;grid-template-columns:1.15fr 1fr 1fr 1.25fr;border-bottom:1px solid var(--line)}
-.mrow:last-child{border-bottom:0}
-.mrow>div{padding:13px 16px;font-size:14px}
-.mrow.head{background:var(--pine);color:#fff;font-weight:900}
-.mrow.head>div{font-size:14.5px}
-.mrow .feat{font-weight:900;font-family:"Noto Serif TC",serif;font-size:15px}
-.mrow .realme-cell{background:var(--teal-soft);font-weight:700}
-.mark{font-weight:900;margin-right:6px}
-.mark.y{color:var(--pine2)} .mark.p{color:var(--gold)} .mark.n{color:var(--seal)}
-@media (prefers-color-scheme:dark){.mark.y{color:#8fd3ba}}
-@media(max-width:760px){
-  .mrow{grid-template-columns:1fr}
-  .mrow.head{display:none}
-  .mrow>div{padding:8px 16px}
-  .mrow .feat{padding-top:14px;font-size:16px}
-  .mrow .cell::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:900;letter-spacing:.12em;color:var(--muted);margin-bottom:2px}
-  .mrow .realme-cell{margin:6px 12px 14px;border-radius:12px}
+/* bottom nav (mobile) */
+.bottom-nav{display:none}
+@media(max-width:1120px){
+.layout{grid-template-columns:240px minmax(0,1fr)}
+.col-right{display:none}
 }
-.matrix-note{font-size:13px;color:var(--muted);margin-top:12px}
-
-/* voting */
-.vote-box{background:var(--pine);color:#eef5f0;border-radius:26px;padding:34px}
-.vote-box h3{font-size:24px;margin-bottom:8px}
-.vote-box>p{color:#b9d2c6;max-width:46em;font-size:15px}
-.vote-steps{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:24px 0}
-.vstep{flex:1 1 150px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:16px}
-.vstep b{display:block;font-family:"Noto Serif TC",serif;font-size:16.5px;margin-bottom:4px}
-.vstep span{font-size:13px;color:#a9c4b8}
-.vstep .n{color:#f0b429;font-weight:900;font-size:13px;letter-spacing:.15em}
-.vote-eq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:680px){.vote-eq{grid-template-columns:1fr}.vote-box{padding:24px}}
-.vote-eq div{border:1px dashed rgba(240,180,41,.55);border-radius:16px;padding:16px 18px;font-size:15px;color:#f3e3bd}
-.vote-eq b{color:#f0b429;font-family:"Noto Serif TC",serif;font-size:17px}
-
-/* outline */
-.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.principle{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.principle .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;color:var(--seal)}
-.principle h3{font-size:18px;margin:8px 0 6px}
-.principle p{color:var(--muted);font-size:14.5px}
-.arch{background:var(--pine);color:#eef5f0;border-radius:26px;padding:34px}
-.arch h3{font-size:22px;margin-bottom:6px}
-.arch>p{color:#b9d2c6;max-width:44em;font-size:15px}
-.arch-core{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:18px 20px;margin:24px 0 14px}
-.arch-core b{font-family:"Noto Serif TC",serif;font-size:19px}
-.arch-core small{display:block;color:#a9c4b8;font-size:13px}
-.arch-mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.arch-mods div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
-.arch-mods b{display:block;font-size:16px;margin-bottom:4px}
-.arch-mods span{font-size:13px;color:#a9c4b8}
-.arch-ai{margin-top:14px;border:1px dashed rgba(240,180,41,.55);border-radius:16px;padding:16px 20px;font-size:14.5px;color:#f3e3bd}
-.arch-ai b{color:#f0b429}
-.risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.risk{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--surface)}
-.risk h3{font-size:17px;margin-bottom:6px}
-.risk p{color:var(--muted);font-size:14.5px}
-.risk .ans{margin-top:12px;font-size:14px;background:var(--teal-soft);border-radius:10px;padding:10px 12px}
-.risk .ans b{color:var(--pine2)}
-@media (prefers-color-scheme:dark){.risk .ans b{color:#8fd3ba}}
-.road{display:grid;gap:0}
-.phase{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 4px;border-bottom:1px solid var(--line)}
-.phase:last-child{border-bottom:0}
-.phase .when{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--seal);font-size:16px;padding-top:2px}
-.phase h3{font-size:17.5px;margin-bottom:4px}
-.phase p{color:var(--muted);font-size:14.5px;max-width:46em}
-@media(max-width:560px){.phase{grid-template-columns:1fr;gap:4px}}
-
-/* written content */
-.prose{max-width:46em;display:grid;gap:14px;color:var(--muted);font-size:16px}
-.prose b{color:var(--ink)}
-.prose .lead{font-family:"Noto Serif TC",serif;font-size:20px;color:var(--ink);font-weight:700;line-height:1.5}
-.pull{border-left:4px solid var(--seal);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;
-  padding:20px 24px;font-family:"Noto Serif TC",serif;font-size:19px;font-weight:700;line-height:1.55;max-width:44em}
-.pull small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--muted);font-weight:400;margin-top:8px}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-@media(max-width:820px){.two-col{grid-template-columns:1fr}}
-.problems{display:grid;gap:12px}
-.problem{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
-.problem h3{font-size:17px;margin-bottom:4px}
-.problem h3 span{color:var(--seal);margin-right:8px}
-.problem p{color:var(--muted);font-size:14.5px}
-.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.module{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.module .no{font-family:"Noto Serif TC",serif;color:var(--seal);font-weight:900;font-size:13px;letter-spacing:.18em}
-.module h3{font-size:19px;margin:6px 0 8px}
-.module p{color:var(--muted);font-size:14.5px}
-.module .how{margin-top:12px;font-size:13.5px;background:var(--teal-soft);border-radius:10px;padding:10px 12px}
-.module .how b{color:var(--pine2)}
-@media (prefers-color-scheme:dark){.module .how b{color:#8fd3ba}}
-.cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:18px}
-.cond div{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 16px;font-size:14px}
-.cond b{display:block;font-family:"Noto Serif TC",serif;font-size:15.5px;margin-bottom:3px}
-.cond span{color:var(--muted);font-size:13px}
-.join{background:var(--pine);color:#eef5f0;border-radius:26px;padding:34px}
-.join h3{font-size:24px;margin-bottom:10px}
-.join p{color:#b9d2c6;max-width:46em;font-size:15.5px}
-.join .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.join .row a{text-decoration:none;font-weight:900;border-radius:999px;padding:11px 22px;font-size:15px}
-.join .go{background:var(--seal);color:#fff}
-.join .ghost{border:1px solid rgba(255,255,255,.4);color:#eef5f0}
-@media(max-width:680px){.join{padding:24px}}
-footer{margin-top:64px;background:var(--pine);color:#c9dbd1;padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-footer .big{font-family:"Noto Serif TC",serif;font-size:clamp(22px,3.6vw,32px);font-weight:900;color:#fff;max-width:22em;line-height:1.4}
-footer p{margin-top:14px;font-size:14px;max-width:46em}
+@media(max-width:780px){
+.layout{grid-template-columns:minmax(0,1fr);padding:14px 12px calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.col-left{display:none}
+.logo small{display:none}
+.me-chip b{display:none}
+.searchbox{flex:1}
+.stories{gap:6px}
+.story .ring{width:56px;height:56px}
+.type-row,.resp-hint,.ai-box{margin-left:0}
+.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;
+background:var(--surface);border-top:1px solid var(--line);
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav button{background:none;border:0;padding:9px 2px 10px;font-size:11.5px;font-weight:700;color:var(--muted);
+display:grid;gap:2px;justify-items:center;position:relative;min-height:56px}
+.bottom-nav button.active{color:var(--seal)}
+.bottom-nav .badge{position:absolute;top:5px;right:calc(50% - 20px);background:var(--seal);color:#fff;font-size:10.5px;
+font-weight:900;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
+.bottom-nav .fab{width:46px;height:46px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;
+margin-top:-16px;box-shadow:0 6px 16px rgba(194,59,42,.4)}
+}
 
 /* modal / toast */
-.overlay{position:fixed;inset:0;background:rgba(8,20,16,.55);display:none;place-items:center;padding:20px;z-index:50}
+.overlay{position:fixed;inset:0;background:rgba(8,20,16,.55);display:none;place-items:center;padding:18px;z-index:80}
 .overlay.show{display:grid}
-.modal{background:var(--surface);border-radius:22px;max-width:420px;width:100%;padding:26px;box-shadow:var(--shadow)}
+.modal{background:var(--surface);border-radius:22px;max-width:440px;width:100%;padding:26px;box-shadow:var(--shadow);max-height:90dvh;overflow:auto}
 .modal .seal{width:44px;height:44px;font-size:23px;margin-bottom:14px}
-.modal h3{font-size:20px;margin-bottom:8px}
+.modal h3{font-size:20px;margin-bottom:8px;font-family:"Noto Serif TC",serif}
 .modal p{color:var(--muted);font-size:14.5px}
-.modal .quote{background:var(--surface2);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px;color:var(--ink);word-break:break-word}
-.modal ul{margin:10px 0;padding-left:19px;color:var(--muted);font-size:14px}
+.modal .quote{background:var(--surface2);border-radius:12px;padding:13px 15px;margin:14px 0;font-size:15px;word-break:break-word;white-space:pre-wrap}
+.modal ul{margin:10px 0;padding-left:19px;color:var(--muted);font-size:14px;display:grid;gap:4px}
 .modal .row{display:flex;gap:10px;margin-top:20px}
-.modal .row .btn{flex:1;padding:11px}
-.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  transform:translate(-50%,80px);background:var(--pine);color:#fff;border-radius:999px;padding:12px 22px;font-weight:700;
-  font-size:14.5px;box-shadow:var(--shadow);transition:transform .35s,opacity .35s;z-index:60;max-width:92vw;text-align:center;
-  opacity:0;pointer-events:none}
+.modal .row .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+transform:translate(-50%,90px);background:var(--pine);color:#fff;border-radius:999px;padding:12px 22px;font-weight:700;
+font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.35s;z-index:90;max-width:92vw;text-align:center;opacity:0;pointer-events:none}
+@media(max-width:780px){.toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 .toast.show{transform:translate(-50%,0);opacity:1}
 </style>
 </head>
 <body>
 
-<div class="topnav">
-  <div class="wrap topnav-in">
-    <div class="seal" aria-hidden="true">真</div>
-    <span class="wordmark">REALME</span>
-    <span class="stage">概念專頁 · 內容版</span>
-    <nav aria-label="專頁導覽">
-      <a href="#why">為什麼</a>
-      <a href="#modules">七大模組</a>
-      <a href="#scenarios">情境對照</a>
-      <a href="#phones">示範機</a>
-      <a href="#matrix">功能對照</a>
-      <a href="#voting">實名投票</a>
-      <a href="#outline">原則與架構</a>
-      <a href="#risks">風險</a>
-      <a href="#roadmap">路線圖</a>
-    </nav>
-  </div>
-</div>
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0.8,-3.4 3.4,-5 6.5,-5s5.7,1.6 6.5,5"/><path d="M15.5 5.4a3.5,3.5 0 0 1 0,5.6"/><path d="M17.6 15.4c2,0.7 3.3,2.2 3.9,4.6"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16.5 15h.01"/></symbol>
+<symbol id="i-vote" viewBox="0 0 24 24"><path d="M4 21h16M6 21v-9M10 21v-9M14 21v-9M18 21v-9"/><path d="m12 3 9 5H3z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c1-4 4-6 7.5-6s6.5 2 7.5 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.8-4.8"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5C6 16.5 3 13.3 3 9.6 3 6.9 5 5 7.6 5c1.7 0 3.4 1 4.4 2.5C13 6 14.7 5 16.4 5 19 5 21 6.9 21 9.6c0 3.7-3 6.9-9 10.9z"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M13 5.5 20 12l-7 6.5v-4C7 14.5 4.5 16.5 3 19c0-6 3.5-10 10-10.5z"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11V21L12 16.8 6.5 21z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.8"/><path d="m4 18 5-5 3.5 3.5L16 13l4 4"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m13.5 6.5 3 3"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 6.5 4.5 3h15L21 6.5c0 1.9-1.6 3.5-3.5 3.5S14 8.4 14 6.5c0 1.9-1.6 3.5-3.5 3.5S7 8.4 7 6.5C7 8.4 5.4 10 3.5 10 1.6 10 3 8.4 3 6.5z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 6.5"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M14 6v2M14 11v2M14 16v2"/></symbol>
+</svg>
 
-<header class="hero" id="top">
-  <div class="wrap hero-in">
-    <div class="brand">
-      <div class="seal" aria-hidden="true">真</div>
-      <div><b>REALME</b><span>新社群媒體概念</span></div>
-    </div>
-    <h1>真人。真表達。<em>真責任。</em></h1>
-    <p class="lede">REALME 是 IG、臉書、脆的綜合體，但不分散、做整合：一個真實身分，串起動態、社群、金融與公民權利；發言必須負責，受法律管束，好處是資訊不會散落。臉書功能最全、X 對話最快，可是兩邊都能躲——假帳號、匿名跟風、詐騙私訊，講完不用負責。這一頁把問題、設計與代價，一層一層講清楚。</p>
-    <p class="core-line">科技、網路越發達，越要讓使用者負起自己的責任。</p>
-    <div class="hero-cta">
-      <a class="go" href="#why">從問題開始讀</a>
-      <a class="ghost" href="#phones">直接操作示範機</a>
-    </div>
-    <div class="hero-stats">
-      <div><b>1 個</b><span>真實身分，一人一帳號</span></div>
-      <div><b>7 大模組</b><span>身分 · 動態 · 責任 · 金融 · 公民 · AI · 追溯</span></div>
-      <div><b>5 大分頁</b><span>動態 · 社群 · 金融 · 公民 · 身分</span></div>
-      <div><b>0 個</b><span>假帳號的生存空間（設計目標）</span></div>
-    </div>
-  </div>
+<!-- ===================== top bar ===================== -->
+<header class="topbar">
+<div class="logo">
+<div class="seal" aria-hidden="true">真</div>
+<div><b>REALME</b><small>真人 · 真表達 · 真責任</small></div>
+</div>
+<label class="searchbox">
+<svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+<input id="globalSearch" type="search" placeholder="搜尋真人、貼文、社團、活動……" aria-label="搜尋">
+</label>
+<div class="top-actions">
+<button class="icon-btn" type="button" data-goto="messages" aria-label="訊息">
+<svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="badge" id="msgBadge">2</span>
+</button>
+<button class="icon-btn" type="button" data-goto="notifications" aria-label="通知">
+<svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">3</span>
+</button>
+<button class="me-chip" type="button" data-goto="profile" aria-label="我的個人檔案">
+<span class="avatar s" aria-hidden="true">安</span><b>林小安</b>
+</button>
+</div>
 </header>
 
-<main class="wrap">
+<div class="layout">
 
+<!-- ===================== left rail ===================== -->
+<aside class="col-left">
+<div class="panel profile-card">
+<div class="profile-cover" aria-hidden="true"></div>
+<div class="profile-body">
+<span class="avatar" aria-hidden="true">安</span>
+<b class="name">林小安<span class="verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>實名驗證</span></b>
+<small>@xiaoan · 台北 · 公民身分已綁定</small>
+<div class="profile-stats">
+<span><b>486</b> 好友</span><span><b>1,204</b> 追蹤者</span><span><b id="myPostCount">128</b> 貼文</span>
+</div>
+</div>
+</div>
 
-  <!-- ===== 為什麼 ===== -->
-  <section id="why">
-    <div class="sec-head">
-      <p class="no">一 · 為什麼</p>
-      <h2>現在的網路，人被切碎，話不用負責</h2>
-    </div>
-    <div class="two-col">
-      <div class="prose">
-        <p class="lead">同一個人，活在五個平台裡；同一句話，貼五次還沒人負責。</p>
-        <p>今天的社群是分散的：照片在 IG、長文在臉書、短句在脆或 X、錢在銀行 App、公民權利在政府網站。資訊散落、重複、遺失；身分也跟著散落——每個平台一個帳號，每個帳號都可以不是真人。</p>
-        <p>於是成本倒過來了：<b>說真話的人有名有姓，傷人的人無名無姓。</b>假帳號的成本是零，圍攻的成本也是零；詐騙私訊刪了再開一個，假聲量買得到，灌水灌得出「民意」。語言有時是隱形的刀，害了不少人，跟風也是——而拿刀的人，往往不存在。</p>
-        <p>REALME 的回答不是再多一個平台，而是把順序倒回來：<b>先有真人，再有發言；先有身分，再有功能。</b>一個真實身分托起全部模組，講的話算數，錢的流向查得到，公民的聲音灌不了水。隱私不靠匿名換——位置可以隱藏，身分不能造假。</p>
-      </div>
-      <div class="problems">
-        <article class="problem"><h3><span>散</span>資訊散落</h3><p>圖文、長文、短句、影音、社群、金融、公民權利各在一個地方，同一個人被切成好幾份，紀錄彼此不通。</p></article>
-        <article class="problem"><h3><span>假</span>假帳號與假聲量</h3><p>帳號數量不等於人類數量，社群聲量不等於真實民意。熱度可以買，趨勢可以灌，信任被假聲量騙走。</p></article>
-        <article class="problem"><h3><span>傷</span>霸凌與跟風</h3><p>匿名圍攻成本是零。受害者承受全部，揮刀的人講完就走，檢舉等平台審核，刪了再開一個。</p></article>
-        <article class="problem"><h3><span>騙</span>詐騙無處追</h3><p>假名人、假投資、假私訊，金流跳到外部就斷線。騙得到錢，跑得掉人，受害者求償無門。</p></article>
-        <article class="problem"><h3><span>碎</span>脈絡被切碎</h3><p>短句最快，也最容易斷章取義。想法被切成碎片，長文與圖文的脈絡在轉推裡遺失。</p></article>
-      </div>
-    </div>
-    <p class="pull" style="margin-top:26px">語言有時是隱形的刀。REALME 不沒收刀——它讓拿刀的人有名有姓，揮之前會先想一想。<small>這不是審查，是責任。言論自由與言論責任，本來就是同一枚硬幣的兩面。</small></p>
-  </section>
+<nav class="panel nav" aria-label="主選單">
+<button class="nav-item active" type="button" data-goto="home"><svg class="ic"><use href="#i-home"/></svg>動態牆</button>
+<button class="nav-item" type="button" data-goto="community"><svg class="ic"><use href="#i-users"/></svg>社群<span class="tag">社團 · 活動 · 市集</span></button>
+<button class="nav-item" type="button" data-goto="messages"><svg class="ic"><use href="#i-mail"/></svg>訊息<span class="badge" data-badge="msg">2</span></button>
+<button class="nav-item" type="button" data-goto="notifications"><svg class="ic"><use href="#i-bell"/></svg>通知<span class="badge" data-badge="notif">3</span></button>
+<button class="nav-item" type="button" data-goto="finance"><svg class="ic"><use href="#i-wallet"/></svg>金融</button>
+<button class="nav-item" type="button" data-goto="civic"><svg class="ic"><use href="#i-vote"/></svg>公民<span class="tag">諮詢進行中</span></button>
+<button class="nav-item" type="button" data-goto="profile"><svg class="ic"><use href="#i-user"/></svg>個人檔案</button>
+<button class="nav-item" type="button" data-goto="identity"><svg class="ic"><use href="#i-shield"/></svg>身分與隱私</button>
+<button class="post-cta" type="button" id="ctaPost">發文</button>
+</nav>
 
-  <!-- ===== 七大模組 ===== -->
-  <section id="modules">
-    <div class="sec-head">
-      <p class="no">二 · 七大模組</p>
-      <h2>一個身分，七個模組</h2>
-      <p>七個模組共用同一個實名身分與同一份可追溯紀錄。下面逐一寫：它解決什麼、怎麼做、邊界在哪。示範機裡每個模組都有對應分頁，可以直接操作。</p>
-    </div>
-    <div class="modules">
-      <article class="module"><p class="no">模一</p><h3>真實身分</h3>
-        <p>公民身分驗證，一人一帳號。假帳號在註冊那一關就活不下去，發言、金流、公民參與記在同一個名下。</p>
-        <p class="how"><b>邊界：</b>位置可隱藏、資料最小揭露；身分驗證與日常使用資料分離。實名的是「你是真人」，不是把生活攤開。</p></article>
-      <article class="module"><p class="no">模二</p><h3>整合動態</h3>
-        <p>圖文、長文、短句、影音同一條牆；社團、活動、市集、訊息、票務、教育同一個空間。貼一次，全部都在。</p>
-        <p class="how"><b>對照：</b>臉書的完整 + X 的速度，收進同一個身分，不用在五個平台重複證明你是你。</p></article>
-      <article class="module"><p class="no">模三</p><h3>發言責任</h3>
-        <p>發言以真名發布、受法律管束、紀錄留存。發布前有責任提示，檢舉證據完整、申訴進度可查。</p>
-        <p class="how"><b>邊界：</b>平台不做思想審查，責任回歸法律本身；規則透明、申訴有門。</p></article>
-      <article class="module"><p class="no">模四</p><h3>實名金融</h3>
-        <p>錢包、轉帳、繳費、票券綁定真實身分，每一筆金流可追溯。收款人是真人，異常金流即時警示。</p>
-        <p class="how"><b>效果：</b>詐騙帳號躲不掉——騙得到錢，跑不掉人。此模組涉及受監管領域，須法遵與合作機構。</p></article>
-      <article class="module"><p class="no">模五</p><h3>公民權利</h3>
-        <p>公共諮詢、投票資格、陳情追蹤、權利查詢，與公民身分對得起來。意見計入正式紀錄，不被假帳號灌水。</p>
-        <p class="how"><b>原則：</b>一人一票，身分與選票分離，秘密投票不受影響（見下方投票專節）。</p></article>
-      <article class="module"><p class="no">模六</p><h3>AI 陪伴</h3>
-        <p>個人 AI 跨設備持續存在：發布前陪你看語氣、提醒風險，幫你整理與陪讀。陪伴你成為真正的自己。</p>
-        <p class="how"><b>邊界：</b>AI 永遠不代替本人發言、不冒充本人。改不改，由你決定；話，還是你說的。</p></article>
-      <article class="module"><p class="no">模七</p><h3>資訊追溯</h3>
-        <p>每則資訊的來源、修改、傳播都有紀錄：誰發的、何時改的、經誰轉傳。刪文不抹除痕跡，假資訊問得到責。</p>
-        <p class="how"><b>效果：</b>資訊殘餘被追蹤、被清理，而不是散落在五個平台各自腐爛；斷章取義查得回原文。</p></article>
-      <article class="module"><p class="no">貫穿</p><h3>隱私分層</h3>
-        <p>別人看見什麼，由你決定：姓名實名、城市可藏、即時位置預設關閉。隱私靠分層，不靠造假。</p>
-        <p class="how"><b>一句話：</b>位置可以隱藏，身分不能造假。在示範機「身分」分頁可以自己開關看看。</p></article>
-    </div>
-  </section>
+<div class="panel identity-mini">
+<h3>我的身分狀態</h3>
+<div class="row"><span>實名驗證</span><b class="ok">已完成</b></div>
+<div class="row"><span>帳號</span><b>一人一帳號</b></div>
+<div class="row"><span>發言紀錄</span><b>可追溯</b></div>
+<div class="row"><span>即時位置</span><b id="locState">已隱藏</b></div>
+</div>
+</aside>
 
-  <!-- ===== 情境對照 ===== -->
-  <section id="scenarios">
-    <div class="sec-head">
-      <p class="no">三 · 情境對照</p>
-      <h2>同一件事，三種命運</h2>
-      <p>同一個人、同一件事，放在三個平台會發生什麼？點下面的情境切換。臉書與 X 為一般使用情境的概括示範，REALME 為設計目標。</p>
-    </div>
-    <div class="scen-tabs" role="group" aria-label="情境切換">
-      <button class="scen-tab" type="button" data-scen="0" aria-pressed="true">發表一個想法</button>
-      <button class="scen-tab" type="button" data-scen="1" aria-pressed="false">遭遇霸凌圍攻</button>
-      <button class="scen-tab" type="button" data-scen="2" aria-pressed="false">收到詐騙訊息</button>
-      <button class="scen-tab" type="button" data-scen="3" aria-pressed="false">公共投票與諮詢</button>
-    </div>
-    <div class="scen-grid" id="scenGrid"></div>
-  </section>
+<!-- ===================== center ===================== -->
+<main id="center">
 
-  <!-- ===== 三方示範機 ===== -->
-  <section id="phones">
-    <div class="sec-head">
-      <p class="no">四 · 三方示範機</p>
-      <h2>臉書、X、REALME，並排點一點</h2>
-      <p>三支手機都可以操作：按讚、留言、發文、轉帳、投票。臉書與 X 的畫面是概念示範重現、非官方介面；所有人名與金額皆為示範資料。</p>
-    </div>
+<!-- ===== 動態牆 ===== -->
+<section class="view active" id="view-home" aria-label="動態牆">
+<div class="stories" id="stories"></div>
 
-    <div class="trio">
+<div class="panel composer" id="composer">
+<div class="composer-top">
+<span class="avatar" aria-hidden="true">安</span>
+<textarea id="composerText" placeholder="林小安，以你的真名說一句話……" aria-label="發言內容"></textarea>
+</div>
+<div class="type-row" role="group" aria-label="發言類型">
+<button class="type-btn" type="button" data-type="short" aria-pressed="true">短句</button>
+<button class="type-btn" type="button" data-type="photo" aria-pressed="false">圖文</button>
+<button class="type-btn" type="button" data-type="long" aria-pressed="false">長文</button>
+<button class="type-btn" type="button" data-type="video" aria-pressed="false">影音</button>
+</div>
+<p class="resp-hint"><svg class="ic" style="width:15px;height:15px;margin-top:2px" aria-hidden="true"><use href="#i-shield"/></svg>
+<span>這則發言將以「林小安」的真實身分發布，受法律管束，並留存可追溯紀錄。</span></p>
+<div class="ai-box" id="aiBox" role="status"></div>
+<div class="composer-row">
+<button class="tool-btn" type="button" data-tool="photo"><svg class="ic"><use href="#i-image"/></svg>照片</button>
+<button class="tool-btn" type="button" data-tool="video"><svg class="ic"><use href="#i-video"/></svg>影音</button>
+<button class="tool-btn" type="button" data-tool="event"><svg class="ic"><use href="#i-calendar"/></svg>活動</button>
+<button class="tool-btn" type="button" id="aiCheck"><svg class="ic"><use href="#i-spark"/></svg>AI 陪我看語氣</button>
+<span class="char-count push" id="charCount">0 字</span>
+<button class="btn seal" type="button" id="publishBtn">發布</button>
+</div>
+</div>
 
-      <!-- ===== 臉書示範 ===== -->
-      <div>
-        <div class="phone" aria-label="臉書示範">
-          <div class="phone-bar">
-            <div class="plat-badge fb" aria-hidden="true">f</div><b>臉書示範</b>
-            <span class="demo">現況示範重現</span>
-          </div>
-          <div class="me">
-            <div class="avatar" style="background:var(--fb)" aria-hidden="true">安</div>
-            <div><b>林小安</b><small>個人檔案 · 好友 486 人（示範）</small></div>
-          </div>
-          <div class="screen">
-            <input class="search" type="search" placeholder="搜尋好友、社團、貼文……" aria-label="臉書示範搜尋">
-            <div class="shortcuts fb-short">
-              <button class="shortcut fb-short-btn" type="button" data-note="社團：同好聚集的地方，但跟個人動態、粉專各貼一次，資訊散落。"><span>團</span>社團</button>
-              <button class="shortcut fb-short-btn" type="button" data-note="活動：可以揪人辦活動，但票務與付款要跳到外部。"><span>活</span>活動</button>
-              <button class="shortcut fb-short-btn" type="button" data-note="市集：可以買賣，但交易身分與金流不在同一個責任鏈裡。"><span>市</span>市集</button>
-              <button class="shortcut fb-short-btn" type="button" data-note="影音：有影片與直播，但跟其他平台的內容彼此不通。"><span>影</span>影音</button>
-            </div>
-            <p class="mini-note" id="fbNote">臉書功能最全：動態、社團、活動、市集、影音、好友都有。點上面的入口看它的缺口。</p>
+<div class="feed-tabs" role="tablist" aria-label="動態篩選">
+<button class="feed-tab active" type="button" data-filter="all">為你推薦</button>
+<button class="feed-tab" type="button" data-filter="photo">圖文</button>
+<button class="feed-tab" type="button" data-filter="long">長文</button>
+<button class="feed-tab" type="button" data-filter="short">短句</button>
+<button class="feed-tab" type="button" data-filter="video">影音</button>
+</div>
 
-            <article class="post" id="fbPost">
-              <div class="post-head"><div class="avatar s a2" aria-hidden="true">哲</div>
-                <div><b>陳哲宇</b><small>台北 · 2 小時前 · 公開</small></div>
-                <span class="kind" style="background:var(--fb-soft);color:var(--fb)">貼文</span></div>
-              <p>清晨的河濱。城市還沒醒，河先醒了。這則我等一下還要去社團貼一次、IG 再貼一次。</p>
-              <div class="post-img" role="img" aria-label="示範圖文：河濱清晨的插畫">
-                <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#dcebe2"/><circle cx="316" cy="50" r="25" fill="#f0b429"/><path d="M0 112 Q90 74 190 104 T400 92 V200 H0 Z" fill="#14473d"/><path d="M0 146 Q120 118 240 142 T400 134 V200 H0 Z" fill="#0c2b26"/></svg>
-              </div>
-              <div class="post-actions">
-                <button class="act fb-like" type="button">讚 <span>128</span></button>
-                <button class="act fb-comment-btn" type="button">留言 <span>2</span></button>
-                <button class="act fb-share" type="button">分享 <span>9</span></button>
-              </div>
-              <div class="comments" id="fbComments">
-                <p class="comment"><b>王怡君</b>好美的清晨。</p>
-                <p class="comment"><b>投資老師888</b>私訊我，保證獲利！<span class="flag">← 假帳號，刪了再開一個</span></p>
-                <div class="comment-row">
-                  <input id="fbCommentInput" type="text" placeholder="以林小安留言……" aria-label="臉書示範留言">
-                  <button class="btn fb" id="fbCommentSend" type="button">送出</button>
-                </div>
-              </div>
-            </article>
-            <p class="mini-note warn">缺口：功能全，但人生被切成好幾份；假帳號與詐騙留言刪不完，講完不用負責。</p>
-          </div>
-        </div>
-        <div class="col-notes">
-          <h3>臉書：功能最全，責任最散</h3>
-          <p><b>強項：</b>動態、社團、活動、市集、影音、好友，一應俱全，是示範「完整功能」最好的對照。</p>
-          <p><b>缺口：</b>同一個人散落在個人檔案、社團、粉專；假帳號、詐騙廣告、圍攻留言追責困難，資訊重複貼、到處散落。</p>
-        </div>
-      </div>
+<div id="feed"></div>
+<div class="panel empty" id="feedEmpty" hidden>
+<b>找不到符合的貼文</b>換個關鍵字，或清除搜尋看看全部動態。
+</div>
+</section>
 
-      <!-- ===== X 示範 ===== -->
-      <div>
-        <div class="phone" aria-label="X 示範">
-          <div class="phone-bar">
-            <div class="plat-badge x" aria-hidden="true">X</div><b>X 示範</b>
-            <span class="demo">現況示範重現</span>
-          </div>
-          <div class="me">
-            <div class="avatar" style="background:var(--x)" aria-hidden="true">安</div>
-            <div><b>林小安</b><small>@xiaoan_demo · 追蹤中 312 · 跟隨者 1,204（示範）</small></div>
-          </div>
-          <div class="screen">
-            <div class="composer" style="margin-top:0">
-              <textarea id="xText" maxlength="280" placeholder="有什麼新鮮事？" aria-label="X 示範發文"></textarea>
-              <div class="composer-row">
-                <span class="char-count" id="xCount">0 / 280</span>
-                <button class="btn x push" id="xPost" type="button">發文</button>
-              </div>
-            </div>
-            <div id="xFeed">
-              <article class="post">
-                <div class="post-head"><div class="avatar s a3" aria-hidden="true">怡</div>
-                  <div><b>王怡君</b><small>@yijun_demo · 1 小時</small></div>
-                  <span class="kind" style="background:var(--x-soft);color:var(--ink)">短句</span></div>
-                <p>測不到，不等於不存在。講話之前，先確認自己知道什麼、不知道什麼。</p>
-                <div class="post-actions">
-                  <button class="act x-reply" type="button">回覆 <span>41</span></button>
-                  <button class="act x-repost" type="button">轉推 <span>96</span></button>
-                  <button class="act x-like" type="button">♥ <span>342</span></button>
-                </div>
-              </article>
-              <article class="post">
-                <div class="post-head"><div class="avatar s anon" aria-hidden="true">?</div>
-                  <div><b>匿名帳號</b><small>@no_name_000 · 32 分鐘</small></div>
-                  <span class="kind warn">無法追責</span></div>
-                <p>跟風留言一句，講完就走。反正沒人知道我是誰。</p>
-                <div class="post-actions">
-                  <button class="act x-reply" type="button">回覆 <span>18</span></button>
-                  <button class="act x-repost" type="button">轉推 <span>57</span></button>
-                  <button class="act x-like" type="button">♥ <span>203</span></button>
-                </div>
-              </article>
-            </div>
-            <div class="list">
-              <h4>趨勢（示範）</h4>
-              <div class="trend"><small>熱門話題</small><b>#讀公式</b><small>12,400 則貼文——但裡面有多少是真人？</small></div>
-              <div class="trend"><small>熱門話題</small><b>#河濱清晨</b><small>3,102 則貼文</small></div>
-            </div>
-            <p class="mini-note warn">缺口：對話最快、適合跟同行敲門；但短句易斷章取義，匿名跟風成本是零，聲量不等於真實民意。</p>
-          </div>
-        </div>
-        <div class="col-notes">
-          <h3>X：對話最快，脈絡最碎</h3>
-          <p><b>強項：</b>短句即時對話、趨勢與轉推擴散快，是跟同行、跟世界敲門的地方。</p>
-          <p><b>缺口：</b>想法被切成碎片，長文與圖文脈絡弱；匿名與多帳號讓圍攻、灌水、假聲量難以追責。</p>
-        </div>
-      </div>
+<!-- ===== 社群 ===== -->
+<section class="view" id="view-community" aria-label="社群">
+<div class="view-head"><div><h2>社群</h2><p>社團、活動、市集、教育——同一個身分，全部都在這裡。</p></div></div>
+<div class="grid2" id="groupGrid"></div>
+<div class="panel" style="margin-top:16px">
+<div class="panel-pad" style="padding-bottom:6px"><h3>即將舉行的活動</h3><p class="sub">報名與票券綁定實名身分，黃牛票無處轉手。</p></div>
+<div id="eventList"></div>
+</div>
+<div class="panel" style="margin-top:16px">
+<div class="panel-pad" style="padding-bottom:6px"><h3>市集精選</h3><p class="sub">賣家實名、金流可追溯，交易糾紛找得到人。</p></div>
+<div id="marketList"></div>
+</div>
+</section>
 
-      <!-- ===== REALME 整合版 ===== -->
-      <div class="col-realme">
-        <div class="phone realme" aria-label="REALME 整合版原型">
-          <div class="phone-bar">
-            <div class="seal" aria-hidden="true">真</div><b>REALME 整合版</b>
-            <span class="demo">原型 · 示範資料</span>
-          </div>
-          <div class="me">
-            <div class="avatar" aria-hidden="true">安</div>
-            <div>
-              <b>林小安</b><span class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>實名驗證</span>
-              <small>公民身分已綁定 · 一人一帳號 · 五大分頁全整合</small>
-            </div>
-          </div>
+<!-- ===== 訊息 ===== -->
+<section class="view" id="view-messages" aria-label="訊息">
+<div class="view-head"><div><h2>訊息</h2><p>每一位聯絡人都是實名真人——假名人、假投資私訊，在這裡活不下去。</p></div></div>
+<div class="panel chat-layout" id="chatLayout">
+<div class="chat-list" id="chatList"></div>
+<div class="chat-main">
+<div class="chat-head">
+<button class="icon-btn chat-back" type="button" id="chatBack" aria-label="返回對話列表"><svg class="ic"><use href="#i-back"/></svg></button>
+<span class="avatar s" id="chatAvatar" aria-hidden="true">哲</span>
+<div><b id="chatName">陳哲宇</b><small id="chatMeta">實名驗證 · 線上</small></div>
+</div>
+<div class="chat-body" id="chatBody"></div>
+<form class="chat-input" id="chatForm">
+<input id="chatText" type="text" placeholder="傳送訊息給陳哲宇……" aria-label="訊息內容" autocomplete="off">
+<button class="send-btn" type="submit" aria-label="送出"><svg class="ic"><use href="#i-send"/></svg></button>
+</form>
+</div>
+</div>
+</section>
 
-          <!-- 動態 -->
-          <div class="screen" id="screen-feed" role="tabpanel">
-            <input class="search" id="feedSearch" type="search" placeholder="搜尋真人、貼文、社團、活動……" aria-label="REALME 搜尋">
-            <div class="shortcuts">
-              <button class="shortcut goto" type="button" data-goto="community"><span>社</span>社群</button>
-              <button class="shortcut goto" type="button" data-goto="community"><span>訊</span>訊息</button>
-              <button class="shortcut goto" type="button" data-goto="finance"><span>金</span>金融</button>
-              <button class="shortcut goto" type="button" data-goto="civic"><span>公</span>公民</button>
-            </div>
+<!-- ===== 通知 ===== -->
+<section class="view" id="view-notifications" aria-label="通知">
+<div class="view-head">
+<div><h2>通知</h2><p>誰回應了你、誰提到了你，全部有名有姓。</p></div>
+<button class="btn push" type="button" id="markAllRead">全部標為已讀</button>
+</div>
+<div class="panel" id="notifList"></div>
+</section>
 
-            <div class="composer">
-              <div class="type-row" role="group" aria-label="發言類型">
-                <button class="type-btn" type="button" data-type="short" aria-pressed="true">短句</button>
-                <button class="type-btn" type="button" data-type="photo" aria-pressed="false">圖文</button>
-                <button class="type-btn" type="button" data-type="long" aria-pressed="false">長文</button>
-                <button class="type-btn" type="button" data-type="video" aria-pressed="false">影音</button>
-              </div>
-              <textarea id="composerText" placeholder="以你的真名，說一句話……" aria-label="發言內容"></textarea>
-              <p class="resp-hint">⚠ 這則發言將以「林小安」的真實身分發布，受法律管束，並留存可追溯紀錄。</p>
-              <div class="ai-box" id="aiBox" role="status"></div>
-              <div class="composer-row">
-                <button class="btn" id="aiCheck" type="button">AI 陪我看語氣</button>
-                <button class="btn primary push" id="publishBtn" type="button">發布</button>
-              </div>
-            </div>
+<!-- ===== 金融 ===== -->
+<section class="view" id="view-finance" aria-label="金融">
+<div class="view-head"><div><h2>金融</h2><p>錢包、轉帳、繳費、票券綁定真實身分，每一筆金流可追溯。</p></div></div>
+<div class="balance-card">
+<small>REALME 錢包餘額（新台幣）</small>
+<p class="amt" id="balanceAmt">NT$ 24,860</p>
+<small>戶名：林小安 · 實名綁定 · 異常金流即時警示</small>
+<div class="row"><span>本月支出 NT$ 6,420</span><span>本月收入 NT$ 38,000</span><span>票券 2 張</span></div>
+</div>
+<div class="grid2">
+<div class="panel panel-pad">
+<h3>轉帳給真人</h3>
+<p class="sub">收款人即時顯示實名，轉錯人、被詐騙的機會大幅降低。</p>
+<div class="field"><label for="payee">收款人（實名）</label>
+<select id="payee">
+<option value="陳哲宇">陳哲宇（實名驗證）</option>
+<option value="王怡君">王怡君（實名驗證）</option>
+<option value="高志豪">高志豪（實名驗證）</option>
+<option value="劉美玲">劉美玲（實名驗證）</option>
+</select></div>
+<div class="field"><label for="payAmount">金額（NT$）</label>
+<input id="payAmount" type="number" min="1" inputmode="numeric" placeholder="例如 500"></div>
+<div class="field"><label for="payNote">備註</label>
+<input id="payNote" type="text" placeholder="例如：河濱野餐分攤"></div>
+<button class="btn seal" type="button" id="payBtn" style="width:100%;margin-top:18px">確認轉帳</button>
+<p class="notice">轉帳前會再次顯示收款人實名與金額。金流紀錄留存，爭議時查得到。</p>
+</div>
+<div class="panel">
+<div class="panel-pad" style="padding-bottom:6px"><h3>最近交易</h3><p class="sub">每一筆都有對象、有時間、有紀錄。</p></div>
+<div id="txList"></div>
+</div>
+</div>
+</section>
 
-            <div class="chips" role="group" aria-label="動態類型篩選">
-              <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
-              <button class="chip" type="button" data-filter="photo" aria-pressed="false">圖文</button>
-              <button class="chip" type="button" data-filter="long" aria-pressed="false">長文</button>
-              <button class="chip" type="button" data-filter="short" aria-pressed="false">短句</button>
-              <button class="chip" type="button" data-filter="video" aria-pressed="false">影音</button>
-            </div>
+<!-- ===== 公民 ===== -->
+<section class="view" id="view-civic" aria-label="公民">
+<div class="view-head"><div><h2>公民</h2><p>公共諮詢、投票資格、陳情追蹤——意見計入正式紀錄，不被假帳號灌水。</p></div></div>
+<div class="panel panel-pad" style="margin-bottom:16px">
+<p class="sub" style="color:var(--seal);font-weight:900">公共諮詢進行中 · 剩 6 天</p>
+<h3 style="font-size:19px;margin:6px 0">河濱公園夜間照明與生態平衡，你支持哪個方案？</h3>
+<p class="sub">一人一票，身分驗證與選票內容分離：系統確認「你是公民」，但不記錄「你選了什麼」。</p>
+<div id="voteBox"></div>
+<p class="notice" id="voteNotice">尚未投票。投下後即計入正式諮詢紀錄，可更改一次。</p>
+</div>
+<div class="grid2">
+<div class="panel panel-pad">
+<h3>我的公民狀態</h3>
+<div class="toggle-row"><div><b>投票資格</b><small>公民身分驗證完成，可參與諮詢與投票</small></div><span class="verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>有效</span></div>
+<div class="toggle-row"><div><b>選區</b><small>台北市 · 依戶籍自動對應</small></div></div>
+<div class="toggle-row"><div><b>秘密投票</b><small>身分與選票分離，代理人不得替公民投票</small></div></div>
+<p class="notice"><b>維持社會運作的人，不應因維持社會運作而承受不必要的參政障礙。</b>實體與數位雙軌，工作日也能投票。</p>
+</div>
+<div class="panel">
+<div class="panel-pad" style="padding-bottom:6px"><h3>陳情與追蹤</h3><p class="sub">送出後有編號、有進度、有回覆。</p></div>
+<div id="petitionList"></div>
+<div class="panel-pad" style="padding-top:6px">
+<button class="btn primary" type="button" id="newPetition" style="width:100%">提出新陳情</button>
+</div>
+</div>
+</div>
+</section>
 
-            <div id="feed">
-              <article class="post" data-kind="photo">
-                <div class="post-head"><div class="avatar s a2" aria-hidden="true">哲</div>
-                  <div><b>陳哲宇</b><span class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>實名</span><small>台北 · 2 小時前</small></div>
-                  <span class="kind">圖文</span></div>
-                <p>清晨的河濱。城市還沒醒，河先醒了。只貼一次，圖文、長文、短句都在同一條牆上。</p>
-                <div class="post-img" role="img" aria-label="示範圖文：河濱清晨的插畫">
-                  <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#dcebe2"/><circle cx="316" cy="50" r="25" fill="#f0b429"/><path d="M0 112 Q90 74 190 104 T400 92 V200 H0 Z" fill="#14473d"/><path d="M0 146 Q120 118 240 142 T400 134 V200 H0 Z" fill="#0c2b26"/><path d="M0 170 Q140 152 400 166 V200 H0 Z" fill="#2e7d6b" opacity=".65"/></svg>
-                </div>
-                <div class="post-actions">
-                  <button class="act like" type="button">♥ <span>128</span></button>
-                  <button class="act comment-btn" type="button">留言 <span>1</span></button>
-                  <button class="act share" type="button">分享 <span>9</span></button>
-                  <button class="act save" type="button">收藏</button>
-                  <button class="act report" type="button">檢舉</button>
-                </div>
-                <div class="comments" hidden>
-                  <p class="comment"><b>王怡君（實名）</b>好美的清晨，我也去走走。</p>
-                  <div class="comment-row"><input type="text" placeholder="以真名留言……" aria-label="留言"><button class="btn primary comment-send" type="button">送出</button></div>
-                </div>
-                <p class="trace">發言紀錄已留存 · 身分可追溯</p>
-              </article>
+<!-- ===== 個人檔案 ===== -->
+<section class="view" id="view-profile" aria-label="個人檔案">
+<div class="panel profile-hero">
+<div class="cover" aria-hidden="true">
+<svg viewBox="0 0 900 220" preserveAspectRatio="none"><rect width="900" height="220" fill="#0c2b26"/><circle cx="740" cy="58" r="34" fill="#f0b429"/><path d="M0 128 Q200 82 430 118 T900 104 V220 H0 Z" fill="#14473d"/><path d="M0 168 Q280 132 560 160 T900 150 V220 H0 Z" fill="#2e7d6b" opacity=".75"/></svg>
+</div>
+<div class="body">
+<div class="name-row">
+<span class="avatar lg" aria-hidden="true">安</span>
+<div style="flex:1;min-width:200px">
+<h2>林小安<span class="verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>實名驗證</span></h2>
+<p class="handle">@xiaoan · 台北</p>
+</div>
+<button class="btn" type="button" id="editBioBtn">編輯簡介</button>
+</div>
+<p class="bio" id="bioText">相信話要說得出口，也要負得起。白天做設計，晚上讀公式、走河濱。真人，真表達，真責任。</p>
+<div class="meta">
+<span><b>486</b> 好友</span><span><b>1,204</b> 追蹤者</span><span><b>312</b> 追蹤中</span>
+<span>加入於 2026 年</span><span>身分驗證等級：公民</span>
+</div>
+</div>
+</div>
+<div class="feed-tabs" role="tablist" aria-label="個人檔案分頁">
+<button class="feed-tab active" type="button" id="profileMineTab">我的貼文</button>
+<button class="feed-tab" type="button" data-profile-tab="saved">收藏</button>
+<button class="feed-tab" type="button" data-profile-tab="media">影音與圖文</button>
+</div>
+<div id="profileFeed"></div>
+<div class="panel empty" id="profileEmpty" hidden><b>還沒有內容</b><span id="profileEmptyText">在動態牆發的第一則貼文會出現在這裡。</span></div>
+</section>
 
-              <article class="post" data-kind="short">
-                <div class="post-head"><div class="avatar s a3" aria-hidden="true">怡</div>
-                  <div><b>王怡君</b><span class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>實名</span><small>台中 · 4 小時前</small></div>
-                  <span class="kind short">短句</span></div>
-                <p>測不到，不等於不存在。講話之前，先確認自己知道什麼、不知道什麼。</p>
-                <div class="post-actions">
-                  <button class="act like" type="button">♥ <span>342</span></button>
-                  <button class="act comment-btn" type="button">留言 <span>0</span></button>
-                  <button class="act share" type="button">分享 <span>41</span></button>
-                  <button class="act save" type="button">收藏</button>
-                  <button class="act report" type="button">檢舉</button>
-                </div>
-                <div class="comments" hidden>
-                  <div class="comment-row"><input type="text" placeholder="以真名留言……" aria-label="留言"><button class="btn primary comment-send" type="button">送出</button></div>
-                </div>
-                <p class="trace">發言紀錄已留存 · 身分可追溯</p>
-              </article>
-
-              <article class="post" data-kind="video">
-                <div class="post-head"><div class="avatar s a2" aria-hidden="true">哲</div>
-                  <div><b>陳哲宇</b><span class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>實名</span><small>台北 · 昨天</small></div>
-                  <span class="kind">影音</span></div>
-                <p>河濱清晨 30 秒。影音也在同一個身分、同一條牆，不用跳平台。</p>
-                <div class="post-img" role="img" aria-label="示範影音：河濱清晨">
-                  <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#0c2b26"/><circle cx="200" cy="86" r="34" fill="#f0b429"/><path d="M0 140 Q120 112 240 136 T400 128 V200 H0 Z" fill="#2e7d6b"/></svg>
-                  <button class="play-btn" type="button" aria-label="播放示範影音">▶</button>
-                </div>
-                <div class="post-actions">
-                  <button class="act like" type="button">♥ <span>256</span></button>
-                  <button class="act comment-btn" type="button">留言 <span>0</span></button>
-                  <button class="act share" type="button">分享 <span>18</span></button>
-                  <button class="act save" type="button">收藏</button>
-                  <button class="act report" type="button">檢舉</button>
-                </div>
-                <div class="comments" hidden>
-                  <div class="comment-row"><input type="text" placeholder="以真名留言……" aria-label="留言"><button class="btn primary comment-send" type="button">送出</button></div>
-                </div>
-                <p class="trace">發言紀錄已留存 · 身分可追溯</p>
-              </article>
-
-              <article class="post" data-kind="long">
-                <div class="post-head"><div class="avatar s a4" aria-hidden="true">宏</div>
-                  <div><b>高志宏</b><span class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>實名</span><small>高雄 · 昨天</small></div>
-                  <span class="kind long">長文</span></div>
-                <p>為什麼我支持實名？不是為了限制誰說話，而是讓說話回到真人之間。<span class="long-more">假帳號的成本是零，所以圍攻的成本也是零；當每一句話都記在自己名下，人自然會想一想。這不是審查，是責任。言論自由與言論責任，本來就是同一枚硬幣的兩面。</span></p>
-                <button class="read-more" type="button">展開全文</button>
-                <div class="post-actions">
-                  <button class="act like" type="button">♥ <span>517</span></button>
-                  <button class="act comment-btn" type="button">留言 <span>0</span></button>
-                  <button class="act share" type="button">分享 <span>96</span></button>
-                  <button class="act save" type="button">收藏</button>
-                  <button class="act report" type="button">檢舉</button>
-                </div>
-                <div class="comments" hidden>
-                  <div class="comment-row"><input type="text" placeholder="以真名留言……" aria-label="留言"><button class="btn primary comment-send" type="button">送出</button></div>
-                </div>
-                <p class="trace">發言紀錄已留存 · 身分可追溯</p>
-              </article>
-            </div>
-            <p class="mini-note" id="feedEmpty" hidden>找不到符合的貼文。換個關鍵字試試。</p>
-          </div>
-
-          <!-- 社群 -->
-          <div class="screen" id="screen-community" role="tabpanel" hidden>
-            <div class="list" style="margin-top:0">
-              <h4>訊息（實名對話）</h4>
-              <div class="tx"><div class="ic">怡</div><div>王怡君（實名）<small>明天河濱見！</small></div><button class="btn open-chat" type="button">開啟</button></div>
-              <div class="chat-box" id="chatBox" hidden>
-                <p class="bubble">明天河濱見！我帶相機。</p>
-                <div id="chatLog"></div>
-                <div class="comment-row">
-                  <input id="chatInput" type="text" placeholder="以真名回覆……" aria-label="訊息內容">
-                  <button class="btn primary" id="chatSend" type="button">送出</button>
-                </div>
-              </div>
-              <div class="tx"><div class="ic">知</div><div>通知<small>陳哲宇回覆了你的留言 · 1 小時前</small></div></div>
-            </div>
-
-            <div class="list">
-              <h4>探索：真人熱度，不是假聲量</h4>
-              <div class="trend"><b>#讀公式</b><small>參與 8,214 位實名真人 · 無機器人灌水</small></div>
-              <div class="trend"><b>#河濱清晨</b><small>參與 2,306 位實名真人</small></div>
-            </div>
-
-            <div class="list">
-              <h4>社團</h4>
-              <div class="tx"><div class="ic">讀</div><div>讀公式同好會<small>實名成員 1,204 人</small></div><button class="btn join-btn" type="button">加入</button></div>
-              <div class="tx"><div class="ic">河</div><div>河濱晨跑團<small>實名成員 486 人</small></div><button class="btn join-btn" type="button">加入</button></div>
-            </div>
-
-            <div class="list">
-              <h4>活動與票務</h4>
-              <div class="tx"><div class="ic">活</div><div>河濱清晨攝影走讀<small>週六 06:00 · 實名報名</small></div><button class="btn rsvp-btn" type="button">報名</button></div>
-              <div class="tx"><div class="ic">票</div><div>城市講座：語言的責任<small>實名票券 · 不可轉賣炒作</small></div><button class="btn rsvp-btn" type="button">取票</button></div>
-            </div>
-
-            <div class="list">
-              <h4>市集與教育（實名交易）</h4>
-              <div class="tx"><div class="ic">市</div><div>二手相機（陳哲宇，實名）<small>NT$ 8,500 · 金流綁身分</small></div><button class="btn reserve-btn" type="button">預訂</button></div>
-              <div class="tx"><div class="ic">課</div><div>幾何入門課程<small>實名修課紀錄 · 進度可追溯</small></div><button class="btn reserve-btn" type="button">報名</button></div>
-            </div>
-          </div>
-
-          <!-- 金融 -->
-          <div class="screen" id="screen-finance" role="tabpanel" hidden>
-            <div class="balance">
-              <small>REALME 錢包 · 實名帳戶（示範）</small>
-              <p class="amt" id="balanceAmt">NT$ 24,860</p>
-              <div class="row"><span>身分：林小安（已驗證）</span><span>金流全程實名</span></div>
-            </div>
-            <div class="field">
-              <label for="payTo">轉給（實名收款人）</label>
-              <select id="payTo">
-                <option>陳哲宇（實名驗證）</option>
-                <option>王怡君（實名驗證）</option>
-                <option>高志宏（實名驗證）</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="payAmt">金額（新台幣）</label>
-              <input id="payAmt" type="number" min="1" inputmode="numeric" placeholder="例如 500">
-            </div>
-            <button class="btn primary" id="payBtn" type="button" style="width:100%;margin-top:16px;padding:12px">實名轉帳</button>
-            <p class="resp-hint" style="margin-top:12px">⚠ 每一筆金流都綁定真實身分，可追溯。詐騙帳號在這裡活不下去。</p>
-
-            <article class="card">
-              <h3>收款碼（示範）</h3>
-              <div class="qr" role="img" aria-label="示範收款碼圖案"></div>
-              <p style="text-align:center">林小安 · 實名收款</p>
-            </article>
-
-            <div class="list">
-              <h4>帳單與票券</h4>
-              <div class="tx"><div class="ic">帳</div><div>水電費帳單<small>實名繳費 · 本月</small></div><span class="v out">−860</span></div>
-              <div class="tx"><div class="ic">票</div><div>城市講座票券<small>實名票券 · 已存入</small></div><span class="v">1 張</span></div>
-            </div>
-
-            <div class="list">
-              <h4>最近紀錄（示範）</h4>
-              <div id="txList">
-                <div class="tx"><div class="ic">收</div><div>王怡君<small>實名轉入 · 今天</small></div><span class="v">+1,200</span></div>
-                <div class="tx"><div class="ic">付</div><div>城市交通卡<small>實名扣款 · 昨天</small></div><span class="v out">−320</span></div>
-                <div class="tx"><div class="ic">付</div><div>社區市集<small>實名付款 · 昨天</small></div><span class="v out">−450</span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 公民 -->
-          <div class="screen" id="screen-civic" role="tabpanel" hidden>
-            <article class="card" style="margin-top:0">
-              <h3>公共諮詢：河濱公園夜間照明</h3>
-              <p>你居住的行政區正在徵詢意見。意見以實名送出，計入正式紀錄，不被假帳號灌水。</p>
-              <div class="progress" aria-hidden="true"><i id="consultBar" style="width:62%"></i></div>
-              <p class="meta" id="consultMeta">已參與 3,102 位實名公民 · 剩 6 天</p>
-              <div class="composer-row" style="margin-top:12px">
-                <button class="btn" id="voteYes" type="button">支持增設</button>
-                <button class="btn" id="voteNo" type="button">維持現況</button>
-              </div>
-            </article>
-            <article class="card">
-              <h3>投票資格：實名驗證，一人一票</h3>
-              <p>真實身分確認你有投票資格、防止重複投票；投票時身分與選票分離，秘密投票不受影響。</p>
-              <p class="meta">帳號數量 ≠ 人類數量 · 社群聲量 ≠ 真實民意</p>
-            </article>
-            <article class="card">
-              <h3>陳情追蹤</h3>
-              <p>你上週反映的路燈故障，承辦單位已回覆，進度全程可查。</p>
-              <p class="meta">狀態：已派工 · 預計本週修復（示範）</p>
-            </article>
-            <article class="card">
-              <h3>權利查詢</h3>
-              <p>投票資格、補助、公共服務——與你的公民身分對得起來，不用在五個網站重複證明你是你。</p>
-              <p class="meta">身分已綁定 · 資料最小揭露</p>
-            </article>
-          </div>
-
-          <!-- 身分 -->
-          <div class="screen" id="screen-identity" role="tabpanel" hidden>
-            <article class="card" style="margin-top:0">
-              <h3>真實身分</h3>
-              <p>林小安 · 公民身分驗證完成。一人一帳號，假帳號無法註冊；發言、金流、公民參與都記在同一個名下。</p>
-              <p class="meta">驗證等級：最高 · 資訊可追溯</p>
-            </article>
-            <div class="list">
-              <h4>我的紀錄（資訊不散落）</h4>
-              <div class="tx"><div class="ic">言</div><div>發言紀錄<small>圖文／長文／短句／影音，全部在這裡</small></div><span class="v" id="myPostCount">0 則新增</span></div>
-              <div class="tx"><div class="ic">金</div><div>金流紀錄<small>實名轉帳與繳費，可追溯</small></div><span class="v">已留存</span></div>
-              <div class="tx"><div class="ic">公</div><div>公民參與<small>諮詢、陳情、權利查詢</small></div><span class="v" id="myCivicState">尚未參與</span></div>
-              <div class="tx"><div class="ic">訴</div><div>檢舉與申訴<small>證據留存，依法處理，進度可查</small></div><span class="v" id="myReportState">無案件</span></div>
-            </div>
-            <div class="list">
-              <h4>隱私分層：別人看見什麼，由你決定</h4>
-              <div class="toggle-row">
-                <div><b>公開真實姓名</b><small>發言與金流一律實名，這是責任的根</small></div>
-                <button class="switch" type="button" role="switch" aria-checked="true" data-preview="姓名：林小安（實名）" aria-label="公開真實姓名"></button>
-              </div>
-              <div class="toggle-row">
-                <div><b>公開所在城市</b><small>位置可以隱藏，身分不能造假</small></div>
-                <button class="switch" type="button" role="switch" aria-checked="false" data-preview="城市：台北" aria-label="公開所在城市"></button>
-              </div>
-              <div class="toggle-row">
-                <div><b>公開即時位置</b><small>預設關閉，永遠由你開啟</small></div>
-                <button class="switch" type="button" role="switch" aria-checked="false" data-preview="即時位置：河濱公園附近" aria-label="公開即時位置"></button>
-              </div>
-              <div class="toggle-row">
-                <div><b>AI 陪伴提醒</b><small>發布前陪你看語氣，不代替你發言</small></div>
-                <button class="switch" type="button" role="switch" aria-checked="true" data-preview="AI 陪伴：開啟（不取代本人）" aria-label="AI 陪伴提醒"></button>
-              </div>
-            </div>
-            <div class="preview">
-              <h4>別人眼中的你</h4>
-              <ul id="previewList"></ul>
-            </div>
-          </div>
-
-          <nav class="tabbar" role="tablist" aria-label="REALME 分頁">
-            <button class="tab" type="button" role="tab" aria-selected="true" data-screen="feed">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>動態</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-screen="community">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.8-5 6.5-5s5.5 1.5 6.5 5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.5c1.6.7 2.7 2.2 3.2 4.5"/></svg>社群</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-screen="finance">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>金融</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-screen="civic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21h16M6 21V10m4 11V10m4 11V10m4 11V10M3 10l9-6 9 6z"/></svg>公民</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-screen="identity">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>身分</button>
-          </nav>
-        </div>
-        <div class="col-notes">
-          <h3>REALME：臉書的完整 + X 的速度 + 責任</h3>
-          <p><b>整合：</b>圖文、長文、短句、影音、社團、活動、市集、訊息、金融、公民、票務、教育，一個身分全串起來，資訊不散落。</p>
-          <p><b>試試看：</b>發一則帶攻擊字眼的句子，按「AI 陪我看語氣」；切到金融轉一筆；到公民投一票；到身分調整別人看見什麼。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 功能對照表 ===== -->
-  <section id="matrix">
-    <div class="sec-head">
-      <p class="no">五 · 功能對照表</p>
-      <h2>功能要完整，一項一項對</h2>
-      <p>✓ 有　△ 部分有／受限　✕ 沒有或做不到。臉書與 X 欄為一般使用情境概括，實際功能依地區與版本而異；REALME 欄為設計目標與本頁原型示範，尚未上線。</p>
-    </div>
-    <div class="matrix" role="table" aria-label="臉書、X 與 REALME 功能對照">
-      <div class="mrow head"><div>功能</div><div>臉書</div><div>X</div><div>REALME 整合版（設計目標）</div></div>
-      <div class="mrow"><div class="feat">實名身分</div><div class="cell" data-label="臉書"><span class="mark p">△</span>可用本名，假帳號難絕</div><div class="cell" data-label="X"><span class="mark n">✕</span>可匿名、可多帳號</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>公民身分驗證，一人一帳號</div></div>
-      <div class="mrow"><div class="feat">圖文動態</div><div class="cell" data-label="臉書"><span class="mark y">✓</span>完整</div><div class="cell" data-label="X"><span class="mark y">✓</span>圖片貼文</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>與長文、短句、影音同一條牆</div></div>
-      <div class="mrow"><div class="feat">長文</div><div class="cell" data-label="臉書"><span class="mark y">✓</span>貼文與專欄</div><div class="cell" data-label="X"><span class="mark p">△</span>串文拼接，脈絡易碎</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>原生長文，展開閱讀</div></div>
-      <div class="mrow"><div class="feat">短句即時對話</div><div class="cell" data-label="臉書"><span class="mark p">△</span>速度與擴散較慢</div><div class="cell" data-label="X"><span class="mark y">✓</span>最快，趨勢擴散強</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>短句同牆，實名對話</div></div>
-      <div class="mrow"><div class="feat">影音／直播</div><div class="cell" data-label="臉書"><span class="mark y">✓</span>影片與直播</div><div class="cell" data-label="X"><span class="mark p">△</span>影片為輔</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>影音整合，不跳平台</div></div>
-      <div class="mrow"><div class="feat">社團／社群</div><div class="cell" data-label="臉書"><span class="mark y">✓</span>社團成熟</div><div class="cell" data-label="X"><span class="mark p">△</span>社群功能較弱</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>實名成員社團</div></div>
-      <div class="mrow"><div class="feat">活動</div><div class="cell" data-label="臉書"><span class="mark y">✓</span>活動邀請</div><div class="cell" data-label="X"><span class="mark n">✕</span>無原生活動</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>實名報名，與票券整合</div></div>
-      <div class="mrow"><div class="feat">市集／商業</div><div class="cell" data-label="臉書"><span class="mark y">✓</span>市集買賣</div><div class="cell" data-label="X"><span class="mark p">△</span>以廣告與導流為主</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>實名交易，金流綁身分</div></div>
-      <div class="mrow"><div class="feat">訊息</div><div class="cell" data-label="臉書"><span class="mark y">✓</span>Messenger</div><div class="cell" data-label="X"><span class="mark y">✓</span>私訊</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>實名對話，詐騙私訊無處躲</div></div>
-      <div class="mrow"><div class="feat">搜尋／探索</div><div class="cell" data-label="臉書"><span class="mark y">✓</span>搜尋完整</div><div class="cell" data-label="X"><span class="mark y">✓</span>趨勢與搜尋</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>真人計數，熱度不灌水</div></div>
-      <div class="mrow"><div class="feat">通知／收藏</div><div class="cell" data-label="臉書"><span class="mark y">✓</span>完整</div><div class="cell" data-label="X"><span class="mark y">✓</span>完整</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>收藏進整合空間，不散落</div></div>
-      <div class="mrow"><div class="feat">金融支付</div><div class="cell" data-label="臉書"><span class="mark p">△</span>地區限定，多跳外部</div><div class="cell" data-label="X"><span class="mark n">✕</span>無完整支付</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>實名錢包、轉帳、繳費</div></div>
-      <div class="mrow"><div class="feat">公民諮詢／投票</div><div class="cell" data-label="臉書"><span class="mark n">✕</span>社團投票可灌水</div><div class="cell" data-label="X"><span class="mark n">✕</span>聲量不等於民意</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>實名資格，一人一票，秘密分離</div></div>
-      <div class="mrow"><div class="feat">陳情／權利查詢</div><div class="cell" data-label="臉書"><span class="mark n">✕</span>不在平台內</div><div class="cell" data-label="X"><span class="mark n">✕</span>不在平台內</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>陳情追蹤與權利查詢整合</div></div>
-      <div class="mrow"><div class="feat">票務／教育</div><div class="cell" data-label="臉書"><span class="mark p">△</span>多為外部連結</div><div class="cell" data-label="X"><span class="mark n">✕</span>無</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>實名票券與修課紀錄</div></div>
-      <div class="mrow"><div class="feat">AI 陪伴</div><div class="cell" data-label="臉書"><span class="mark p">△</span>助手可能代寫</div><div class="cell" data-label="X"><span class="mark p">△</span>助手問答</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>陪看語氣、提醒風險，不取代本人</div></div>
-      <div class="mrow"><div class="feat">資訊追溯</div><div class="cell" data-label="臉書"><span class="mark p">△</span>刪文後痕跡難查</div><div class="cell" data-label="X"><span class="mark p">△</span>刪文後痕跡難查</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>來源、修改、傳播全紀錄</div></div>
-      <div class="mrow"><div class="feat">隱私分層</div><div class="cell" data-label="臉書"><span class="mark p">△</span>設定複雜</div><div class="cell" data-label="X"><span class="mark p">△</span>以匿名換隱私</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>位置可隱藏，身分不造假</div></div>
-      <div class="mrow"><div class="feat">檢舉／申訴</div><div class="cell" data-label="臉書"><span class="mark p">△</span>平台審核，進度不透明</div><div class="cell" data-label="X"><span class="mark p">△</span>平台審核，進度不透明</div><div class="cell realme-cell" data-label="REALME"><span class="mark y">✓</span>證據留存，依法追責，進度可查</div></div>
-    </div>
-    <p class="matrix-note">讀法：臉書贏在功能齊全，X 贏在對話速度；兩邊共同的缺口是身分與責任。REALME 的設計目標，是把兩邊的完整與速度收進同一個實名身分，再補上金融、公民與追溯。</p>
-  </section>
-
-  <!-- ===== 實名與投票 ===== -->
-  <section id="voting">
-    <div class="sec-head">
-      <p class="no">六 · 實名為什麼重要</p>
-      <h2>投票的例子：一人一票，秘密不破</h2>
-      <p>實名制不是要看你投給誰，而是先確認「你是真人、你有資格、你只投一次」。身分驗證與選票內容分離，責任與秘密可以同時成立。</p>
-    </div>
-    <div class="vote-box">
-      <h3>從驗證到計票，五步分開走</h3>
-      <p>現在的社群投票，帳號可以無限開，聲量可以買、可以灌。REALME 把「誰有資格」與「投了什麼」拆成兩條線：前者實名，後者秘密。</p>
-      <div class="vote-steps">
-        <div class="vstep"><span class="n">STEP 1</span><b>實名驗證</b><span>真實身分確認投票資格</span></div>
-        <div class="vstep"><span class="n">STEP 2</span><b>一人一票</b><span>同一身分不能重複領票</span></div>
-        <div class="vstep"><span class="n">STEP 3</span><b>身分與選票分離</b><span>領票紀錄不連到選票內容</span></div>
-        <div class="vstep"><span class="n">STEP 4</span><b>秘密投票</b><span>沒人知道你投給誰</span></div>
-        <div class="vstep"><span class="n">STEP 5</span><b>總數可稽核</b><span>票數對得上真人數，灌不了水</span></div>
-      </div>
-      <div class="vote-eq">
-        <div><b>帳號數量 ≠ 人類數量</b><br>假帳號再多，也不是民意。</div>
-        <div><b>社群聲量 ≠ 真實民意</b><br>跟風與灌水放大的是噪音，不是共識。</div>
-      </div>
-    </div>
-    <div class="two-col" style="margin-top:26px">
-      <div class="prose">
-        <p>這個例子有一個真實的起點：<b>維持社會運作的人，常常正是投票最困難的人。</b>餐飲、零售、旅宿、物流、輪班者，週末是工作尖峰；自營商與許多工作型態沒有有薪投票假；交通、照護與生計，都可能在投票日變成障礙。</p>
-        <p>所以方向不是「把投票搬上網就好」，而是<b>實體與數位雙軌</b>：保留實體投票，同時研究遠端數位、提前與不在籍投票。REALME 在這裡的角色只有一個——身分驗證。驗證你是真人、你有資格、你只領一票；選票內容與身分隔離，代理人不得替公民決定或投票。</p>
-        <p>說清楚：REALME 不是已部署、也不是通過安全驗證的選務系統。這是規範性的設計提案，條件不到，就不該上路。</p>
-      </div>
-      <div>
-        <p class="pull">維持社會運作的人，不應因維持社會運作而承受不必要的參政障礙。</p>
-        <div class="cond">
-          <div><b>秘密投票</b><span>身分與選票隔離</span></div>
-          <div><b>防脅迫買票</b><span>不能證明自己投了誰</span></div>
-          <div><b>端到端可驗證</b><span>票數對得上真人數</span></div>
-          <div><b>獨立稽核</b><span>第三方查得到</span></div>
-          <div><b>資安復原</b><span>出事有備援與紙本</span></div>
-          <div><b>無障礙</b><span>每個人都投得了</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 大綱 ===== -->
-  <section id="outline">
-    <div class="sec-head">
-      <p class="no">七 · 原則與架構</p>
-      <h2>五條原則，一個身分</h2>
-      <p>REALME 不是再多一個 App，而是把分散的人生收回來：一個真人，一個身分，所有功能整合，講的話算數。</p>
-    </div>
-    <div class="principles">
-      <article class="principle"><p class="n">壹</p><h3>實名制</h3><p>真實身分驗證，一人一帳號。打假帳號、網路詐騙、虛假資訊無法追責——從源頭解決。</p></article>
-      <article class="principle"><p class="n">貳</p><h3>整合不分散</h3><p>圖文、長文、短句、影音、社群、金融、公民權利在同一平台。資訊不散落、不遺失、不重複。</p></article>
-      <article class="principle"><p class="n">參</p><h3>發言負責</h3><p>發言受法律管束，紀錄可追溯。不是限制說話，是讓說話回到真人之間。</p></article>
-      <article class="principle"><p class="n">肆</p><h3>反霸凌、反跟風</h3><p>語言是隱形的刀。拿刀的人有名有姓，揮之前會想；跟風的人也會想。</p></article>
-      <article class="principle"><p class="n">伍</p><h3>AI 陪伴不取代</h3><p>個人 AI 跨設備持續存在，陪伴引導、檢查語氣，但不代替本人發言與思考。</p></article>
-    </div>
-  </section>
-
-  <section>
-    <div class="arch">
-      <h3>架構：一身分，托起全部</h3>
-      <p>所有模組共用同一個實名身分與同一份可追溯紀錄。資訊殘餘被追蹤、被清理，而不是散落在五個平台各自腐爛。</p>
-      <div class="arch-core">
-        <div class="seal" aria-hidden="true">真</div>
-        <div><b>真實身分核心</b><small>公民身分驗證 · 一人一帳號 · 資料最小揭露 · 位置可隱藏</small></div>
-      </div>
-      <div class="arch-mods">
-        <div><b>整合動態牆</b><span>圖文／長文／短句／影音，一條牆</span></div>
-        <div><b>社群生活</b><span>社團、活動、市集、訊息、票務、教育</span></div>
-        <div><b>實名金融</b><span>金流綁身分，詐騙無處躲</span></div>
-        <div><b>公民權利</b><span>諮詢、投票、陳情、權利查詢</span></div>
-        <div><b>責任與法律</b><span>發言留痕，依法追責</span></div>
-        <div><b>資訊追溯</b><span>來源、修改、傳播全紀錄</span></div>
-      </div>
-      <p class="arch-ai"><b>AI 陪伴層</b>　跨設備持續存在的個人 Agent：提醒、整理、陪讀。陪伴你成為真正的自己，永遠不冒充你。</p>
-    </div>
-  </section>
-
-  <section id="risks">
-    <div class="sec-head">
-      <p class="no">八 · 風險與未解</p>
-      <h2>先把最難的問題擺上桌</h2>
-      <p>概念要站得住，就要先承認它最脆弱的地方。以下是已知的最大阻力，以及設計上的回應方向——都還需要驗證。</p>
-    </div>
-    <div class="risks">
-      <article class="risk">
-        <h3>隱私集中風險</h3>
-        <p>身分、金融、公民資料集中一處，一旦外洩，傷害也集中。</p>
-        <p class="ans"><b>回應方向：</b>資料最小揭露、隱私分層、位置可隱藏；身分驗證與日常使用資料分離保存。</p>
-      </article>
-      <article class="risk">
-        <h3>實名門檻與冷啟動</h3>
-        <p>實名驗證門檻高，一開始沒人來，平台就活不起來。</p>
-        <p class="ans"><b>回應方向：</b>先從高信任場景切入（公民服務、實名金流），讓「真」本身成為來的理由。</p>
-      </article>
-      <article class="risk">
-        <h3>言論自由的邊界</h3>
-        <p>責任會不會變成寒蟬效應？誰來決定什麼叫不當發言？</p>
-        <p class="ans"><b>回應方向：</b>平台不做思想審查，責任回歸法律本身；規則透明、申訴有門、紀錄可查。</p>
-      </article>
-      <article class="risk">
-        <h3>權力濫用</h3>
-        <p>實名資料若被平台或公權力濫用，追溯就從保護變成監控。這是實名制最嚴肅的反對理由，必須正面回答。</p>
-        <p class="ans"><b>回應方向：</b>資料最小揭露、用途法定、調閱留痕且可稽核；身分驗證與內容、選票、金流明細分層隔離。</p>
-      </article>
-      <article class="risk">
-        <h3>監管與資本</h3>
-        <p>金融與公民模組都是受監管領域，沒有法遵、合作機構與資本，概念走不到產品。這也是它先停在概念的原因。</p>
-        <p class="ans"><b>回應方向：</b>逐模組接入、不搶快；先跑通身分與動態的核心迴圈，再談金融與公民。</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="roadmap">
-    <div class="sec-head">
-      <p class="no">九 · 路線圖</p>
-      <h2>從原型到真實</h2>
-    </div>
-    <div class="road">
-      <div class="phase"><p class="when">現在</p><div><h3>概念專頁與對照版原型</h3><p>本頁：問題、七模組、情境對照、臉書與 X 示範機、REALME 五大分頁原型、功能對照、實名投票、風險與路線。先把差別講清楚，讓人看見、摸得到、挑得出毛病。</p></div></div>
-      <div class="phase"><p class="when">下一步</p><div><h3>網頁專案</h3><p>把原型做成可登入的網頁版：實名驗證流程、整合動態牆、責任提示與追溯紀錄，先跑通核心迴圈。</p></div></div>
-      <div class="phase"><p class="when">之後</p><div><h3>金融與公民模組</h3><p>實名金流與公民服務涉及受監管領域，需要法遵、合作機構與資本，逐模組接入，不搶快。</p></div></div>
-      <div class="phase"><p class="when">遠方</p><div><h3>App 與虛擬城市</h3><p>社群、商業、教育、票務整合進同一個真人身分；一人一 Agent，跨設備持續陪伴。</p></div></div>
-    </div>
-  </section>
-
-  <section id="join">
-    <div class="join">
-      <h3>先做概念，把話講清楚</h3>
-      <p>REALME 目前是概念與原型，不是產品，也還沒有開放註冊。它和 PCS 研究是同一個脈絡：科技越發達，責任越要回到真人身上。下一步的決策——專頁給誰看、英文版、參與入口、獨立網域——會逐一定案；在此之前，最有用的參與方式是挑毛病：哪一條站不住、哪個風險被低估、哪個條件還缺。</p>
-      <div class="row">
-        <a class="go" href="#phones">再操作一次示範機</a>
-        <a class="ghost" href="#risks">看風險與未解</a>
-        <a class="ghost" href="#top">回到開頭</a>
-      </div>
-    </div>
-  </section>
+<!-- ===== 身分與隱私 ===== -->
+<section class="view" id="view-identity" aria-label="身分與隱私">
+<div class="view-head"><div><h2>身分與隱私</h2><p>位置可以隱藏，身分不能造假。別人看見什麼，由你決定。</p></div></div>
+<div class="id-card">
+<span class="avatar" style="width:64px;height:64px;font-size:28px" aria-hidden="true">安</span>
+<div><b>林小安</b><small>公民身分已綁定 · 一人一帳號</small><small>驗證完成於 2026 年 · 等級：公民</small></div>
+<span class="stamp">實名驗證</span>
+</div>
+<div class="grid2">
+<div class="panel panel-pad">
+<h3>隱私分層</h3>
+<p class="sub">實名的是「你是真人」，不是把生活攤開。</p>
+<div class="toggle-row"><div><b>真實姓名</b><small>發言與交易以真名顯示，不可關閉</small></div>
+<button class="switch" type="button" role="switch" aria-checked="true" disabled aria-label="真實姓名（不可關閉）"></button></div>
+<div class="toggle-row"><div><b>所在城市</b><small>顯示「台北」於個人檔案</small></div>
+<button class="switch priv" type="button" role="switch" aria-checked="true" data-priv="city" aria-label="顯示所在城市"></button></div>
+<div class="toggle-row"><div><b>即時位置</b><small>預設關閉，開啟才會分享當下位置</small></div>
+<button class="switch priv" type="button" role="switch" aria-checked="false" data-priv="loc" aria-label="分享即時位置"></button></div>
+<div class="toggle-row"><div><b>好友名單</b><small>其他人可查看你的好友</small></div>
+<button class="switch priv" type="button" role="switch" aria-checked="false" data-priv="friends" aria-label="公開好友名單"></button></div>
+<div class="toggle-row"><div><b>AI 陪伴</b><small>發布前陪你看語氣；永不代替你發言</small></div>
+<button class="switch priv" type="button" role="switch" aria-checked="true" data-priv="ai" aria-label="AI 陪伴"></button></div>
+</div>
+<div class="panel panel-pad">
+<h3>別人現在看見的你</h3>
+<p class="sub">即時預覽，開關一動，這裡跟著變。</p>
+<ul class="preview-list" id="privPreview" style="margin-top:14px"></ul>
+<p class="notice warn" style="margin-top:16px">身分驗證資料與日常使用資料分離保管。平台不做思想審查，責任回歸法律本身；規則透明、申訴有門。</p>
+</div>
+</div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p class="big">刀越利，拿刀的人越要知道自己在做什麼。</p>
-    <p>REALME 新社群媒體概念。臉書功能最全、X 對話最快，REALME 把兩者整合進一個實名身分：真人、真表達、真責任——AI 陪伴不取代，資訊不散落，發言必須負責。</p>
-  </div>
-</footer>
-
-<div class="overlay" id="publishOverlay" role="dialog" aria-modal="true" aria-labelledby="publishTitle">
-  <div class="modal">
-    <div class="seal" aria-hidden="true">真</div>
-    <h3 id="publishTitle">以你的真名發布？</h3>
-    <div class="quote" id="publishQuote"></div>
-    <ul>
-      <li>這句話將記在「林小安」名下，受法律管束</li>
-      <li>發布紀錄可追溯，刪除不抹除痕跡</li>
-      <li>語言是隱形的刀——你願意為這句話負責嗎？</li>
-    </ul>
-    <div class="row">
-      <button class="btn" id="publishCancel" type="button">再想想</button>
-      <button class="btn seal" id="publishConfirm" type="button">我負責，發布</button>
-    </div>
-  </div>
+<!-- ===================== right rail ===================== -->
+<aside class="col-right">
+<div class="panel panel-pad">
+<h3>正在發生</h3>
+<p class="sub">熱度來自真人——帳號數量就是人類數量。</p>
+<div id="trendList"></div>
+</div>
+<div class="mini-balance">
+<small>REALME 錢包</small>
+<p class="amt" id="railBalance">NT$ 24,860</p>
+<div class="row"><span>票券 2 張</span><span>待繳費 1 筆</span></div>
+<button type="button" data-goto="finance">開啟金融</button>
+</div>
+<div class="panel panel-pad civic-mini">
+<h3>公民諮詢</h3>
+<p class="sub">河濱公園夜間照明方案</p>
+<div class="progress"><i id="railVoteBar" style="width:68%"></i></div>
+<p class="sub"><span id="railVoteCount">12,483</span> 位公民已參與 · <span class="deadline">剩 6 天</span></p>
+<button class="btn primary" type="button" data-goto="civic" style="width:100%;margin-top:12px">前往投票</button>
+</div>
+<div class="panel panel-pad">
+<h3>你可能認識的真人</h3>
+<p class="sub">全部通過實名驗證。</p>
+<div id="followList"></div>
+</div>
+<p class="rail-foot">REALME 原型介面 · 人名、金額與貼文皆為示範資料<br>真人。真表達。真責任。</p>
+</aside>
 </div>
 
-<div class="overlay" id="payOverlay" role="dialog" aria-modal="true" aria-labelledby="payTitle">
-  <div class="modal">
-    <div class="seal" aria-hidden="true">真</div>
-    <h3 id="payTitle">確認實名轉帳</h3>
-    <div class="quote" id="payQuote"></div>
-    <ul>
-      <li>轉出與收款雙方皆為實名身分</li>
-      <li>交易紀錄留存，可追溯</li>
-    </ul>
-    <div class="row">
-      <button class="btn" id="payCancel" type="button">取消</button>
-      <button class="btn seal" id="payConfirm" type="button">確認轉帳</button>
-    </div>
-  </div>
-</div>
+<!-- mobile bottom nav -->
+<nav class="bottom-nav" aria-label="手機導覽">
+<button type="button" data-goto="home" class="active"><svg class="ic"><use href="#i-home"/></svg>動態</button>
+<button type="button" data-goto="community"><svg class="ic"><use href="#i-users"/></svg>社群</button>
+<button type="button" id="fabPost" aria-label="發文"><span class="fab"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+<button type="button" data-goto="notifications"><svg class="ic"><use href="#i-bell"/></svg>通知<span class="badge" data-badge="notif">3</span></button>
+<button type="button" data-goto="profile"><svg class="ic"><use href="#i-user"/></svg>我</button>
+</nav>
 
+<!-- confirm modal -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal">
+<div class="seal" aria-hidden="true">真</div>
+<h3 id="modalTitle">確認</h3>
+<div id="modalBody"></div>
+<div class="row">
+<button class="btn" type="button" id="modalCancel">取消</button>
+<button class="btn seal" type="button" id="modalOk">確認</button>
+</div>
+</div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-(function(){
-  "use strict";
-  var toast=document.getElementById('toast'),toastTimer=null;
-  function showToast(msg){
-    toast.textContent=msg;toast.classList.add('show');
-    clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},3400);
-  }
-  function bump(btn,delta){
-    var n=btn.querySelector('span');if(n)n.textContent=parseInt(n.textContent,10)+delta;
-  }
+"use strict";
+var $ = function(s, r){ return (r||document).querySelector(s);};
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmt(n){ return n.toLocaleString("zh-TW");}
 
-  /* ---------- 情境對照 ---------- */
-  var scenarios=[
-    {cards:[
-      {cls:'fb',plat:'臉書',title:'貼三次，人生切三份',points:['長文貼個人檔案，照片再貼社團','IG、脆還要各貼一次，資訊散落','觸及靠演算法，誰看見說不準'],result:'結果：功能全，但累、散、重複'},
-      {cls:'x',plat:'X',title:'一句話，世界看見',points:['短句串文，對話與轉推最快','同行敲門有效，擴散強','脈絡被切碎，轉推易斷章取義'],result:'結果：速度贏，脈絡輸'},
-      {cls:'realme',plat:'REALME 整合版',title:'貼一次，全部都在',points:['圖文、長文、短句、影音同一條牆','實名發布，AI 陪看語氣不取代','來源與修改全追溯，資訊不散落'],result:'結果：完整 + 速度 + 責任'}]},
-    {cards:[
-      {cls:'fb',plat:'臉書',title:'假帳號留言，刪不完',points:['圍攻留言來自查不到人的帳號','檢舉等平台審核，刪了再開一個','受害者一人承受全部'],result:'結果：刀揮了，拿刀的人不存在'},
-      {cls:'x',plat:'X',title:'匿名跟風，聲量放大',points:['匿名與多帳號跟風圍攻，成本是零','轉推放大傷害，脈絡沒人看','講完就走，無法追責'],result:'結果：跟風越快，傷口越深'},
-      {cls:'realme',plat:'REALME 整合版',title:'每句話，有名有姓',points:['發言實名、受法律管束、紀錄留存','AI 發布前提醒語氣，先想再揮','檢舉證據完整，申訴進度可查'],result:'結果：揮刀之前，會先想'}]},
-    {cards:[
-      {cls:'fb',plat:'臉書',title:'假名人廣告與私訊',points:['假帳號冒充名人推投資','金流跳到外部，查不到人','刪帳號跑路，受害者求償無門'],result:'結果：詐騙的成本最低'},
-      {cls:'x',plat:'X',title:'假帳號私訊連結',points:['匿名私訊丟詐騙連結','帳號可棄，換一個再來','聲量與追蹤數都能造假'],result:'結果：信任被假聲量騙走'},
-      {cls:'realme',plat:'REALME 整合版',title:'金流綁身分，躲不掉',points:['收款人實名驗證，交易全追溯','異常金流即時警示','詐騙帳號在註冊那一關就活不下去'],result:'結果：騙得到錢，跑不掉人'}]},
-    {cards:[
-      {cls:'fb',plat:'臉書',title:'社團投票，可灌水',points:['一人多帳號，票數灌得出來','誰有資格投，沒人驗證','結果只能當參考，不能當民意'],result:'結果：帳號數量 ≠ 人類數量'},
-      {cls:'x',plat:'X',title:'投票聲量，噪音放大',points:['機器人與跟風灌爆投票','趨勢熱度不等於真實共識','匿名投票，資格無從確認'],result:'結果：社群聲量 ≠ 真實民意'},
-      {cls:'realme',plat:'REALME 整合版',title:'實名資格，秘密選票',points:['真實身分確認資格，一人一票','身分與選票分離，秘密不受影響','總數可稽核，灌不了水'],result:'結果：責任與秘密同時成立'}]}
-  ];
-  var scenGrid=document.getElementById('scenGrid');
-  function renderScen(i){
-    scenGrid.innerHTML='';
-    scenarios[i].cards.forEach(function(c){
-      var el=document.createElement('article');
-      el.className='scen-card '+c.cls;
-      var h='<p class="plat">'+c.plat+'</p><h3>'+c.title+'</h3><ul>';
-      c.points.forEach(function(p){h+='<li>'+p+'</li>';});
-      h+='</ul><p class="result">'+c.result+'</p>';
-      el.innerHTML=h;scenGrid.appendChild(el);
-    });
-  }
-  document.querySelectorAll('.scen-tab').forEach(function(tab){
-    tab.addEventListener('click',function(){
-      document.querySelectorAll('.scen-tab').forEach(function(t){t.setAttribute('aria-pressed','false');});
-      tab.setAttribute('aria-pressed','true');
-      renderScen(parseInt(tab.dataset.scen,10));
-    });
-  });
-  renderScen(0);
+var toastTimer = null;
+function toast(msg){
+var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show");}, 3200);
+}
 
-  /* ---------- 臉書示範 ---------- */
-  document.querySelectorAll('.fb-short-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){document.getElementById('fbNote').textContent=btn.dataset.note;});
-  });
-  var fbLike=document.querySelector('.fb-like');
-  fbLike.addEventListener('click',function(){
-    var on=fbLike.classList.toggle('fb-on');bump(fbLike,on?1:-1);
-  });
-  document.querySelector('.fb-share').addEventListener('click',function(){
-    bump(this,1);showToast('已分享（示範）。同一則內容，你還要在其他平台再貼一次。');
-  });
-  document.querySelector('.fb-comment-btn').addEventListener('click',function(){
-    var box=document.getElementById('fbComments');
-    box.style.display=box.style.display==='none'?'':'none';
-  });
-  function fbAddComment(){
-    var input=document.getElementById('fbCommentInput'),v=input.value.trim();
-    if(!v)return;
-    var p=document.createElement('p');p.className='comment';
-    var b=document.createElement('b');b.textContent='林小安';
-    p.appendChild(b);p.appendChild(document.createTextNode(v));
-    var box=document.getElementById('fbComments');
-    box.insertBefore(p,box.querySelector('.comment-row'));
-    input.value='';bump(document.querySelector('.fb-comment-btn'),1);
-  }
-  document.getElementById('fbCommentSend').addEventListener('click',fbAddComment);
-  document.getElementById('fbCommentInput').addEventListener('keydown',function(e){if(e.key==='Enter')fbAddComment();});
+/* ---------- modal ---------- */
+var modalCb = null;
+function openModal(title, bodyHTML, okLabel, cb){
+$("#modalTitle").textContent = title;
+$("#modalBody").innerHTML = bodyHTML;
+$("#modalOk").textContent = okLabel || "確認";
+modalCb = cb || null;
+$("#overlay").classList.add("show");
+$("#modalOk").focus();
+}
+function closeModal(){ $("#overlay").classList.remove("show"); modalCb = null;}
+$("#modalCancel").addEventListener("click", closeModal);
+$("#overlay").addEventListener("click", function(e){ if(e.target === this) closeModal();});
+$("#modalOk").addEventListener("click", function(){ var cb = modalCb; closeModal(); if(cb) cb();});
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeModal();});
 
-  /* ---------- X 示範 ---------- */
-  var xText=document.getElementById('xText'),xCount=document.getElementById('xCount');
-  xText.addEventListener('input',function(){xCount.textContent=xText.value.length+' / 280';});
-  document.getElementById('xPost').addEventListener('click',function(){
-    var v=xText.value.trim();
-    if(!v){showToast('先寫一句話（X 示範）。');xText.focus();return;}
-    var post=document.createElement('article');post.className='post';
-    post.innerHTML='<div class="post-head"><div class="avatar s" style="background:var(--x)" aria-hidden="true">安</div>'+
-      '<div><b>林小安</b><small>@xiaoan_demo · 剛剛</small></div>'+
-      '<span class="kind" style="background:var(--x-soft);color:var(--ink)">短句</span></div><p></p>'+
-      '<div class="post-actions"><button class="act x-reply" type="button">回覆 <span>0</span></button>'+
-      '<button class="act x-repost" type="button">轉推 <span>0</span></button>'+
-      '<button class="act x-like" type="button">♥ <span>0</span></button></div>';
-    post.querySelector('p').textContent=v;
-    var feed=document.getElementById('xFeed');
-    feed.insertBefore(post,feed.firstChild);
-    xText.value='';xCount.textContent='0 / 280';
-    showToast('已發文（X 示範）。快，但脈絡只有這一句。');
-  });
-  document.getElementById('xFeed').addEventListener('click',function(e){
-    var like=e.target.closest('.x-like'),repost=e.target.closest('.x-repost'),reply=e.target.closest('.x-reply');
-    if(like){var on=like.classList.toggle('on');bump(like,on?1:-1);}
-    if(repost){var on2=repost.classList.toggle('on');bump(repost,on2?1:-1);
-      if(on2)showToast('已轉推（示範）。擴散很快，脈絡也一起被切碎。');}
-    if(reply){bump(reply,1);showToast('已回覆（示範）。');}
-  });
+/* ---------- navigation ---------- */
+var currentView = "home";
+function goto(view){
+currentView = view;
+$$(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + view);});
+$$(".nav-item").forEach(function(b){ b.classList.toggle("active", b.dataset.goto === view);});
+$$(".bottom-nav button[data-goto]").forEach(function(b){ b.classList.toggle("active", b.dataset.goto === view);});
+window.scrollTo({top:0, behavior:"smooth"});
+if(view === "profile") renderProfile();
+}
+document.addEventListener("click", function(e){
+var g = e.target.closest("[data-goto]");
+if(g) goto(g.dataset.goto);
+});
+function focusComposer(){
+goto("home");
+setTimeout(function(){ $("#composerText").focus(); $("#composer").scrollIntoView({behavior:"smooth", block:"center"});}, 60);
+}
+$("#ctaPost").addEventListener("click", focusComposer);
+$("#fabPost").addEventListener("click", focusComposer);
 
-  /* ---------- REALME 分頁 ---------- */
-  var tabs=document.querySelectorAll('.tab');
-  function switchTab(name){
-    tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.screen===name?'true':'false');});
-    ['feed','community','finance','civic','identity'].forEach(function(n){
-      document.getElementById('screen-'+n).hidden=n!==name;
-    });
-  }
-  tabs.forEach(function(tab){
-    tab.addEventListener('click',function(){switchTab(tab.dataset.screen);});
-  });
-  document.querySelectorAll('.goto').forEach(function(btn){
-    btn.addEventListener('click',function(){switchTab(btn.dataset.goto);});
-  });
+/* ---------- data ---------- */
+var ME = { name:"林小安", initial:"安", cls:""};
+var KIND = { short:"短句", photo:"圖文", long:"長文", video:"影音"};
+var mediaRiver = '<svg viewBox="0 0 640 320" aria-hidden="true"><rect width="640" height="320" fill="#dcebe2"/><circle cx="500" cy="76" r="40" fill="#f0b429"/><path d="M0 178 Q150 116 310 162 T640 146 V320 H0 Z" fill="#14473d"/><path d="M0 232 Q200 192 400 224 T640 214 V320 H0 Z" fill="#0c2b26"/><path d="M0 272 Q240 248 640 264 V320 H0 Z" fill="#2e7d6b" opacity=".65"/></svg>';
+var mediaCity = '<svg viewBox="0 0 640 320" aria-hidden="true"><rect width="640" height="320" fill="#0c2b26"/><circle cx="110" cy="66" r="26" fill="#f3e3bd"/><g fill="#14473d"><rect x="40" y="150" width="70" height="170"/><rect x="130" y="110" width="84" height="210"/><rect x="234" y="170" width="62" height="150"/><rect x="316" y="92" width="90" height="228"/><rect x="426" y="140" width="72" height="180"/><rect x="518" y="180" width="82" height="140"/></g><g fill="#f0b429"><rect x="150" y="140" width="12" height="12"/><rect x="180" y="180" width="12" height="12"/><rect x="340" y="130" width="12" height="12"/><rect x="370" y="190" width="12" height="12"/><rect x="450" y="180" width="12" height="12"/><rect x="60" y="190" width="12" height="12"/><rect x="545" y="215" width="12" height="12"/></g><path d="M0 292 Q320 268 640 288 V320 H0 Z" fill="#2e7d6b" opacity=".8"/></svg>';
+var mediaStars = '<svg viewBox="0 0 640 320" aria-hidden="true"><rect width="640" height="320" fill="#101a2e"/><g fill="#f3e3bd"><circle cx="80" cy="60" r="3"/><circle cx="190" cy="110" r="2.4"/><circle cx="300" cy="48" r="3.4"/><circle cx="420" cy="96" r="2.4"/><circle cx="530" cy="56" r="3"/><circle cx="590" cy="140" r="2.2"/><circle cx="140" cy="170" r="2.2"/><circle cx="470" cy="170" r="2.6"/></g><path d="M60 240 Q320 90 600 200" stroke="#f0b429" stroke-width="3" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="600" cy="200" r="9" fill="#f0b429"/><path d="M0 268 Q220 232 440 258 T640 250 V320 H0 Z" fill="#0c2b26"/></svg>';
 
-  /* ---------- REALME 動態 ---------- */
-  var chips=document.querySelectorAll('.chip'),currentFilter='all';
-  function applyFeedFilter(){
-    var q=document.getElementById('feedSearch').value.trim();
-    var visible=0;
-    document.querySelectorAll('#feed .post').forEach(function(post){
-      var okKind=currentFilter==='all'||post.dataset.kind===currentFilter;
-      var okQ=!q||post.textContent.indexOf(q)>-1;
-      post.hidden=!(okKind&&okQ);
-      if(!post.hidden)visible++;
-    });
-    document.getElementById('feedEmpty').hidden=visible>0;
-  }
-  chips.forEach(function(chip){
-    chip.addEventListener('click',function(){
-      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
-      chip.setAttribute('aria-pressed','true');
-      currentFilter=chip.dataset.filter;applyFeedFilter();
-    });
-  });
-  document.getElementById('feedSearch').addEventListener('input',applyFeedFilter);
+var posts = [
+{ id:1, author:"陳哲宇", initial:"哲", cls:"a2", meta:"台北 · 2 小時前", kind:"photo",
+text:"清晨的河濱。城市還沒醒，河先醒了。\n只貼一次——圖文、長文、短句都在同一條牆上，不用再去五個地方重複證明我是誰。",
+media:mediaRiver, mediaCap:"河濱清晨 · 陳哲宇攝", likes:128, shares:9, liked:false, saved:false,
+comments:[{author:"王怡君", initial:"怡", cls:"a3", text:"好美的清晨，我也去走走。", meta:"1 小時前 · 實名"}],
+trace:"來源：陳哲宇本人發布 · 未經修改 · 轉傳 9 次皆可追溯"},
+{ id:2, author:"王怡君", initial:"怡", cls:"a3", meta:"新北 · 1 小時前", kind:"short",
+text:"測不到，不等於不存在。講話之前，先確認自己知道什麼、不知道什麼。",
+likes:342, shares:96, liked:false, saved:false,
+comments:[{author:"高志豪", initial:"豪", cls:"a5", text:"這句話適用於所有討論。", meta:"42 分鐘前 · 實名"}],
+trace:"來源：王怡君本人發布 · 未經修改"},
+{ id:3, author:"高志豪", initial:"豪", cls:"a5", meta:"台中 · 3 小時前", kind:"long",
+text:"我們在學校學公式，學的是把數字代進去。可是公式不會平白出現——每一個符號背後，都有一個人站在他的時代裡，看著雨、看著鐘、看著星星，把規律寫下來。",
+more:"數學是計算、可以求解的；物理的公式是一種規律和節奏，是對生活乃至萬物的觀察描寫。先從現象讀到規律，定為模型，後面才抽離出可計算的公式。讀公式，就是讀一個時代怎麼看世界。這篇長文我寫了三天，留言區歡迎指教——有名有姓的指教，我都回。",
+likes:517, shares:143, liked:false, saved:false,
+comments:[{author:"劉美玲", initial:"玲", cls:"a4", text:"「先有現象，才有公式」——這順序學校從來沒教。", meta:"2 小時前 · 實名"}],
+trace:"來源：高志豪本人發布 · 修改 1 次（錯字更正，紀錄可查）"},
+{ id:4, author:"劉美玲", initial:"玲", cls:"a4", meta:"台北 · 5 小時前", kind:"video",
+text:"微光城市的夜晚：燈不是越亮越好，是剛剛好。河道、熱耗、人的安全，一起被看見。",
+media:mediaCity, mediaCap:"影音 · 1:24 · 微光城市夜景", video:true,
+likes:264, shares:58, liked:false, saved:false, comments:[],
+trace:"來源：劉美玲本人發布 · 未經修改"},
+{ id:5, author:"張文彬", initial:"彬", cls:"a6", meta:"高雄 · 昨天", kind:"photo",
+text:"社區淨灘，來了 83 位真人。名單、照片、成果都在同一個活動頁，不用再截圖證明我們真的有來。",
+media:mediaStars, mediaCap:"淨灘前一晚的星空 · 張文彬攝", likes:189, shares:31, liked:false, saved:false,
+comments:[{author:"陳哲宇", initial:"哲", cls:"a2", text:"下次揪我，票券直接在活動頁領。", meta:"昨天 · 實名"}],
+trace:"來源：張文彬本人發布 · 活動頁連動"},
+{ id:6, author:"林小安", initial:"安", cls:"", meta:"台北 · 昨天", kind:"short", mine:true,
+text:"沒有數學之前，雨沒有消失過。幾何好收斂，自然現象的物理無法收斂——因為每一場雨都不一樣。",
+likes:96, shares:17, liked:false, saved:false, comments:[],
+trace:"來源：你本人發布 · 未經修改"}
+];
+var nextPostId = 100;
+var feedFilter = "all", searchQuery = "";
 
-  var myPosts=0,myReports=0;
-  document.getElementById('feed').addEventListener('click',function(e){
-    var like=e.target.closest('.like'),save=e.target.closest('.save'),more=e.target.closest('.read-more'),
-        share=e.target.closest('.share'),report=e.target.closest('.report'),
-        cbtn=e.target.closest('.comment-btn'),csend=e.target.closest('.comment-send'),
-        play=e.target.closest('.play-btn');
-    if(like){var on=like.classList.toggle('on');bump(like,on?1:-1);}
-    if(save){var on2=save.classList.toggle('on');save.textContent=on2?'已收藏':'收藏';
-      if(on2)showToast('已收藏到你的整合空間，資訊不散落。');}
-    if(share){bump(share,1);showToast('已分享，來源與傳播紀錄同步留存。');}
-    if(report){myReports++;document.getElementById('myReportState').textContent=myReports+' 件處理中';
-      showToast('檢舉已送出，證據留存，依法處理，進度可在「身分」查看。');}
-    if(more){var post=more.closest('.post'),open=post.classList.toggle('expanded');
-      more.textContent=open?'收合':'展開全文';}
-    if(cbtn){var box=cbtn.closest('.post').querySelector('.comments');box.hidden=!box.hidden;}
-    if(play){var playing=play.textContent==='❚❚';play.textContent=playing?'▶':'❚❚';
-      play.setAttribute('aria-label',playing?'播放示範影音':'暫停示範影音');
-      if(!playing)showToast('影音播放中（示範）。同一個身分，同一條牆。');}
-    if(csend)sendComment(csend);
-  });
-  document.getElementById('feed').addEventListener('keydown',function(e){
-    if(e.key==='Enter'&&e.target.matches('.comment-row input')){
-      sendComment(e.target.closest('.comment-row').querySelector('.comment-send'));
-    }
-  });
-  function sendComment(btn){
-    var row=btn.closest('.comment-row'),input=row.querySelector('input'),v=input.value.trim();
-    if(!v)return;
-    var p=document.createElement('p');p.className='comment';
-    var b=document.createElement('b');b.textContent='林小安（實名）';
-    p.appendChild(b);p.appendChild(document.createTextNode(v));
-    row.parentNode.insertBefore(p,row);
-    input.value='';
-    bump(btn.closest('.post').querySelector('.comment-btn'),1);
-    showToast('留言已以真名送出，記在你名下。');
-  }
+function verifiedBadge(){ return '<span class="verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>實名</span>';}
 
-  /* composer */
-  var text=document.getElementById('composerText'),aiBox=document.getElementById('aiBox'),postType='short';
-  var typeLabels={short:'短句',photo:'圖文',long:'長文',video:'影音'};
-  document.querySelectorAll('.type-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      document.querySelectorAll('.type-btn').forEach(function(b){b.setAttribute('aria-pressed','false');});
-      btn.setAttribute('aria-pressed','true');postType=btn.dataset.type;
-    });
-  });
-  var harsh=['白痴','笨蛋','廢物','去死','垃圾','智障','腦殘','滾','爛透','噁心'];
-  document.getElementById('aiCheck').addEventListener('click',function(){
-    var v=text.value.trim();
-    aiBox.classList.add('show');
-    if(!v){aiBox.innerHTML='<b>AI 陪伴：</b>先寫一句吧。我陪你看語氣，但話要由你自己說——我不代替你發言。';return;}
-    var hit=harsh.filter(function(w){return v.indexOf(w)>-1;});
-    if(hit.length){
-      aiBox.innerHTML='<b>AI 陪伴提醒：</b>這句話裡有「'+hit.join('、')+'」。語言是隱形的刀，這句話會以你的真名留下。你想表達的是不滿——要不要換個說法，把事實講清楚，刀收起來？改不改，由你決定。';
-    }else if(v.length<8){
-      aiBox.innerHTML='<b>AI 陪伴：</b>語氣沒問題。句子很短，讀的人可能誤解你的意思——要不要多補一句背景？';
-    }else{
-      aiBox.innerHTML='<b>AI 陪伴：</b>語氣平穩，沒有攻擊字眼。這句話以你的真名發布，你站得住。';
-    }
-  });
+function postHTML(p){
+var media = p.media? '<div class="post-media" role="img" aria-label="' + esc(p.mediaCap || "貼文媒體") + '">' + p.media +
+(p.video? '<button class="play-btn" type="button" data-act="play" aria-label="播放影音"><svg class="ic fill"><use href="#i-play"/></svg></button>': "") +
+(p.mediaCap? '<span class="media-cap">' + esc(p.mediaCap) + '</span>': "") + '</div>': "";
+var text = esc(p.text);
+if(p.more) text += '<span class="long-more"> ' + esc(p.more) + '</span> <button class="read-more" type="button" data-act="expand">繼續閱讀</button>';
+var comments = p.comments.map(function(c){
+return '<div class="comment"><span class="avatar s ' + c.cls + '" aria-hidden="true">' + esc(c.initial) + '</span>' +
+'<div><b>' + esc(c.author) + '</b>' + esc(c.text) + '<small>' + esc(c.meta) + '</small></div></div>';
+}).join("");
+return '<article class="panel post" data-id="' + p.id + '" data-kind="' + p.kind + '">' +
+'<div class="post-head"><span class="avatar ' + p.cls + '" aria-hidden="true">' + esc(p.initial) + '</span>' +
+'<div class="who"><b>' + esc(p.author) + '</b>' + verifiedBadge() + '<small>' + esc(p.meta) + '</small></div>' +
+'<span class="kind ' + p.kind + '">' + KIND[p.kind] + '</span></div>' +
+'<p class="post-text">' + text + '</p>' + media +
+'<div class="post-stats"><span><b data-stat="likes">' + fmt(p.likes) + '</b> 個讚</span>' +
+'<span><b data-stat="comments">' + p.comments.length + '</b> 則留言</span>' +
+'<span><b data-stat="shares">' + fmt(p.shares) + '</b> 次分享</span></div>' +
+'<div class="post-actions">' +
+'<button class="act' + (p.liked? " on": "") + '" type="button" data-act="like"><svg class="ic"><use href="#i-heart"/></svg>讚</button>' +
+'<button class="act" type="button" data-act="comment"><svg class="ic"><use href="#i-comment"/></svg>留言</button>' +
+'<button class="act" type="button" data-act="share"><svg class="ic"><use href="#i-share"/></svg>分享</button>' +
+'<button class="act' + (p.saved? " saved": "") + '" type="button" data-act="save"><svg class="ic"><use href="#i-bookmark"/></svg>' + (p.saved? "已收藏": "收藏") + '</button>' +
+'<button class="act" type="button" data-act="report"><svg class="ic"><use href="#i-flag"/></svg>檢舉</button></div>' +
+'<p class="trace"><svg class="ic"><use href="#i-shield"/></svg>' + esc(p.trace) + '</p>' +
+'<div class="comments" hidden>' + comments +
+'<form class="comment-row" data-comment-form><span class="avatar s" aria-hidden="true">安</span>' +
+'<input type="text" placeholder="以林小安的真名留言……" aria-label="留言內容" autocomplete="off">' +
+'<button class="btn primary" type="submit">送出</button></form></div></article>';
+}
 
-  var pubOverlay=document.getElementById('publishOverlay');
-  document.getElementById('publishBtn').addEventListener('click',function(){
-    var v=text.value.trim();
-    if(!v){showToast('先寫一句話，再以真名發布。');text.focus();return;}
-    document.getElementById('publishQuote').textContent='「'+v+'」';
-    pubOverlay.classList.add('show');
-  });
-  document.getElementById('publishCancel').addEventListener('click',function(){pubOverlay.classList.remove('show');});
-  document.getElementById('publishConfirm').addEventListener('click',function(){
-    var v=text.value.trim();
-    pubOverlay.classList.remove('show');
-    var post=document.createElement('article');
-    post.className='post';post.dataset.kind=postType;
-    post.innerHTML='<div class="post-head"><div class="avatar s" aria-hidden="true">安</div>'+
-      '<div><b>林小安</b><span class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>實名</span><small>剛剛</small></div>'+
-      '<span class="kind '+(postType==='short'?'short':postType==='long'?'long':'')+'">'+typeLabels[postType]+'</span></div>'+
-      '<p></p>'+
-      '<div class="post-actions"><button class="act like" type="button">♥ <span>0</span></button>'+
-      '<button class="act comment-btn" type="button">留言 <span>0</span></button>'+
-      '<button class="act share" type="button">分享 <span>0</span></button>'+
-      '<button class="act save" type="button">收藏</button>'+
-      '<button class="act report" type="button">檢舉</button></div>'+
-      '<div class="comments" hidden><div class="comment-row"><input type="text" placeholder="以真名留言……" aria-label="留言">'+
-      '<button class="btn primary comment-send" type="button">送出</button></div></div>'+
-      '<p class="trace">發言紀錄已留存 · 身分可追溯</p>';
-    post.querySelector('p').textContent=v;
-    var feed=document.getElementById('feed');
-    feed.insertBefore(post,feed.firstChild);
-    chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.filter==='all'?'true':'false');});
-    currentFilter='all';document.getElementById('feedSearch').value='';applyFeedFilter();
-    text.value='';aiBox.classList.remove('show');
-    myPosts++;document.getElementById('myPostCount').textContent=myPosts+' 則新增';
-    showToast('已以真名發布（'+typeLabels[postType]+'）。這句話，記在你名下。');
-  });
+function visiblePosts(){
+return posts.filter(function(p){
+if(feedFilter!== "all" && p.kind!== feedFilter) return false;
+if(searchQuery && (p.author + p.text).indexOf(searchQuery) === -1) return false;
+return true;
+});
+}
+function renderFeed(){
+var list = visiblePosts();
+$("#feed").innerHTML = list.map(postHTML).join("");
+$("#feedEmpty").hidden = list.length > 0;
+}
+renderFeed();
+function findPost(id){ return posts.filter(function(p){ return p.id === id;})[0];}
 
-  /* ---------- 社群 ---------- */
-  document.querySelector('.open-chat').addEventListener('click',function(){
-    var box=document.getElementById('chatBox');box.hidden=!box.hidden;
-    this.textContent=box.hidden?'開啟':'收合';
-  });
-  function sendChat(){
-    var input=document.getElementById('chatInput'),v=input.value.trim();
-    if(!v)return;
-    var b=document.createElement('p');b.className='bubble mine';b.textContent=v;
-    document.getElementById('chatLog').appendChild(b);
-    input.value='';
-  }
-  document.getElementById('chatSend').addEventListener('click',sendChat);
-  document.getElementById('chatInput').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat();});
-  document.querySelectorAll('.join-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var joined=btn.textContent==='已加入';
-      btn.textContent=joined?'加入':'已加入';
-      showToast(joined?'已退出社團。':'已以實名加入社團，成員都是真人。');
-    });
-  });
-  document.querySelectorAll('.rsvp-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      if(btn.dataset.done){showToast('你已實名報名／取票，票券存在你的整合空間。');return;}
-      btn.dataset.done='1';btn.textContent='已完成';
-      showToast('實名報名完成，票券已存入「金融」分頁。');
-    });
-  });
-  document.querySelectorAll('.reserve-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      if(btn.dataset.done){showToast('已預訂／報名，交易雙方實名，紀錄可追溯。');return;}
-      btn.dataset.done='1';btn.textContent='已完成';
-      showToast('完成。實名交易，金流與紀錄綁同一個身分。');
-    });
-  });
+document.addEventListener("click", function(e){
+var btn = e.target.closest("[data-act]");
+if(!btn) return;
+var card = btn.closest(".post"); if(!card) return;
+var p = findPost(Number(card.dataset.id)); if(!p) return;
+var act = btn.dataset.act;
+if(act === "like"){
+p.liked =!p.liked; p.likes += p.liked? 1: -1;
+btn.classList.toggle("on", p.liked);
+card.querySelector('[data-stat="likes"]').textContent = fmt(p.likes);
+} else if(act === "comment"){
+var box = card.querySelector(".comments");
+box.hidden =!box.hidden;
+if(!box.hidden) box.querySelector("input").focus();
+} else if(act === "share"){
+p.shares += 1;
+card.querySelector('[data-stat="shares"]').textContent = fmt(p.shares);
+toast("已以你的真名分享，轉傳紀錄可追溯。");
+} else if(act === "save"){
+p.saved =!p.saved;
+btn.classList.toggle("saved", p.saved);
+btn.innerHTML = '<svg class="ic"><use href="#i-bookmark"/></svg>' + (p.saved? "已收藏": "收藏");
+toast(p.saved? "已收藏到你的個人檔案。": "已取消收藏。");
+} else if(act === "report"){
+openModal("檢舉這則貼文",
+"<p>檢舉將附上完整證據（原文、時間、傳播紀錄）送交審查，進度可在通知中追蹤。被檢舉者是實名真人，審查結果會通知雙方。</p>" +
+'<div class="quote">' + esc(p.author) + "：" + esc(p.text.slice(0, 80)) + "</div>",
+"送出檢舉", function(){ toast("檢舉已送出，證據完整、進度可查。");});
+} else if(act === "expand"){
+card.classList.toggle("expanded");
+btn.textContent = card.classList.contains("expanded")? "收起": "繼續閱讀";
+} else if(act === "play"){
+toast("影音播放（原型示範）：來源與修改紀錄皆可追溯。");
+}
+});
+document.addEventListener("submit", function(e){
+var form = e.target.closest("[data-comment-form]");
+if(!form) return;
+e.preventDefault();
+var card = form.closest(".post");
+var p = findPost(Number(card.dataset.id));
+var input = form.querySelector("input");
+var text = input.value.trim();
+if(!text){ toast("留言不能是空的。"); return;}
+p.comments.push({ author:ME.name, initial:ME.initial, cls:"", text:text, meta:"剛剛 · 實名"});
+var row = document.createElement("div");
+row.className = "comment";
+row.innerHTML = '<span class="avatar s" aria-hidden="true">安</span><div><b>林小安</b>' + esc(text) + "<small>剛剛 · 實名</small></div>";
+form.parentNode.insertBefore(row, form);
+card.querySelector('[data-stat="comments"]').textContent = p.comments.length;
+input.value = "";
+toast("留言已以真名發布。");
+});
 
-  /* ---------- 金融 ---------- */
-  var balance=24860,payOverlay=document.getElementById('payOverlay'),pendingPay=null;
-  function fmt(n){return 'NT$ '+n.toLocaleString('zh-Hant-TW');}
-  document.getElementById('payBtn').addEventListener('click',function(){
-    var amt=parseInt(document.getElementById('payAmt').value,10);
-    var to=document.getElementById('payTo').value;
-    if(!amt||amt<1){showToast('請輸入轉帳金額。');return;}
-    if(amt>balance){showToast('餘額不足（示範帳戶）。');return;}
-    pendingPay={amt:amt,to:to};
-    document.getElementById('payQuote').textContent='林小安 → '+to+'，'+fmt(amt);
-    payOverlay.classList.add('show');
-  });
-  document.getElementById('payCancel').addEventListener('click',function(){payOverlay.classList.remove('show');});
-  document.getElementById('payConfirm').addEventListener('click',function(){
-    if(!pendingPay)return;
-    balance-=pendingPay.amt;
-    document.getElementById('balanceAmt').textContent=fmt(balance);
-    var name=pendingPay.to.split('（')[0];
-    var tx=document.createElement('div');tx.className='tx';
-    tx.innerHTML='<div class="ic">付</div><div></div><span class="v out">−'+pendingPay.amt.toLocaleString('zh-Hant-TW')+'</span>';
-    var label=document.createElement('span');label.textContent=name;
-    var small=document.createElement('small');small.textContent='實名轉出 · 剛剛';
-    tx.children[1].appendChild(label);tx.children[1].appendChild(small);
-    var list=document.getElementById('txList');
-    list.insertBefore(tx,list.firstChild);
-    document.getElementById('payAmt').value='';
-    payOverlay.classList.remove('show');pendingPay=null;
-    showToast('轉帳完成，紀錄已留存可追溯。');
-  });
+/* feed tabs + search */
+$$(".feed-tab[data-filter]").forEach(function(tab){
+tab.addEventListener("click", function(){
+$$(".feed-tab[data-filter]").forEach(function(t){ t.classList.toggle("active", t === tab);});
+feedFilter = tab.dataset.filter; renderFeed();
+});
+});
+$("#globalSearch").addEventListener("input", function(){
+searchQuery = this.value.trim();
+if(searchQuery && currentView!== "home") goto("home");
+renderFeed();
+});
 
-  /* ---------- 公民 ---------- */
-  var voted=false;
-  function vote(choice){
-    if(voted){showToast('你已以實名參與這次諮詢，一人一票。');return;}
-    voted=true;
-    document.getElementById('consultBar').style.width='63%';
-    document.getElementById('consultMeta').textContent='已參與 3,103 位實名公民 · 你選擇「'+choice+'」· 剩 6 天';
-    document.getElementById('myCivicState').textContent='已參與諮詢';
-    showToast('意見已以實名送出，計入正式紀錄。');
-  }
-  document.getElementById('voteYes').addEventListener('click',function(){vote('支持增設');});
-  document.getElementById('voteNo').addEventListener('click',function(){vote('維持現況');});
+/* ---------- stories ---------- */
+var stories = [
+{ name:"你的限時", initial:"+", cls:"", add:true},
+{ name:"陳哲宇", initial:"哲", cls:"a2"},
+{ name:"王怡君", initial:"怡", cls:"a3"},
+{ name:"劉美玲", initial:"玲", cls:"a4"},
+{ name:"高志豪", initial:"豪", cls:"a5"}
+];
+$("#stories").innerHTML = stories.map(function(s, i){
+return '<button class="story' + (s.add? " add": "") + '" type="button" data-story="' + i + '">' +
+'<span class="ring"><span class="avatar ' + s.cls + '">' + esc(s.initial) + '</span></span><span>' + esc(s.name) + "</span></button>";
+}).join("");
+$("#stories").addEventListener("click", function(e){
+var b = e.target.closest("[data-story]"); if(!b) return;
+var s = stories[Number(b.dataset.story)];
+if(s.add){ focusComposer(); toast("發布你的第一則真名限時動態。");}
+else toast(s.name + " 的限時動態（實名發布，24 小時後封存紀錄）。");
+});
 
-  /* ---------- 身分 ---------- */
-  var switches=document.querySelectorAll('.switch'),preview=document.getElementById('previewList');
-  function renderPreview(){
-    preview.innerHTML='';var any=false;
-    switches.forEach(function(sw){
-      if(sw.getAttribute('aria-checked')==='true'){
-        var li=document.createElement('li');li.textContent=sw.dataset.preview;preview.appendChild(li);any=true;
-      }
-    });
-    if(!any){var li=document.createElement('li');li.textContent='（僅顯示實名驗證標記）';preview.appendChild(li);}
-  }
-  switches.forEach(function(sw){
-    sw.addEventListener('click',function(){
-      sw.setAttribute('aria-checked',sw.getAttribute('aria-checked')==='true'?'false':'true');
-      renderPreview();
-    });
-  });
-  renderPreview();
+/* ---------- composer ---------- */
+var composerType = "short";
+$$(".type-btn").forEach(function(b){
+b.addEventListener("click", function(){
+$$(".type-btn").forEach(function(x){ x.setAttribute("aria-pressed", x === b? "true": "false");});
+composerType = b.dataset.type;
+});
+});
+$$(".tool-btn[data-tool]").forEach(function(b){
+b.addEventListener("click", function(){
+var map = { photo:"photo", video:"video", event:null};
+var t = map[b.dataset.tool];
+if(t){ $$(".type-btn").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.type === t? "true": "false");}); composerType = t; $("#composerText").focus();}
+else goto("community");
+});
+});
+$("#composerText").addEventListener("input", function(){
+$("#charCount").textContent = this.value.length + " 字";
+});
+$("#aiCheck").addEventListener("click", function(){
+var text = $("#composerText").value.trim();
+var box = $("#aiBox");
+box.classList.add("show");
+if(!text){ box.innerHTML = "<b>AI 陪伴：</b>先寫一句話，我陪你一起看語氣。話還是你說的，我不代替你發言。"; return;}
+var hot = ["笨", "廢物", "去死", "垃圾", "白癡"].some(function(w){ return text.indexOf(w)!== -1;});
+if(hot) box.innerHTML = "<b>AI 陪伴：</b>這句話裡有比較重的字眼。以真名發布、受法律管束——要不要換個說法，把意思留住、把傷人的部分拿掉？改不改由你決定。";
+else if(text.length < 12) box.innerHTML = "<b>AI 陪伴：</b>短句很有力。補一句脈絡，別人比較不會斷章取義——這正是短句最容易被切碎的地方。";
+else box.innerHTML = "<b>AI 陪伴：</b>語氣平穩、意思清楚，沒有傷人字眼。可以發布了——這句話會以你的真名留下來。";
+});
+$("#publishBtn").addEventListener("click", function(){
+var text = $("#composerText").value.trim();
+if(!text){ toast("先寫一句話再發布。"); $("#composerText").focus(); return;}
+openModal("以真名發布",
+"<p>發布前最後確認一次。這則" + KIND[composerType] + "將以你的真實身分公開：</p>" +
+'<div class="quote">' + esc(text) + "</div>" +
+"<ul><li>發布者：林小安（實名驗證）</li><li>受法律管束，紀錄留存、可追溯</li><li>修改會留下紀錄，刪文不抹除痕跡</li></ul>",
+"我負責，發布", function(){
+posts.unshift({ id:nextPostId++, author:ME.name, initial:ME.initial, cls:"", meta:"台北 · 剛剛",
+kind:composerType, text:text, mine:true, likes:0, shares:0, liked:false, saved:false, comments:[],
+trace:"來源：你本人發布 · 未經修改"});
+$("#composerText").value = ""; $("#charCount").textContent = "0 字";
+$("#aiBox").classList.remove("show");
+$("#myPostCount").textContent = Number($("#myPostCount").textContent) + 1;
+feedFilter = "all";
+$$(".feed-tab[data-filter]").forEach(function(t){ t.classList.toggle("active", t.dataset.filter === "all");});
+renderFeed();
+toast("已以真名發布，紀錄留存。");
+window.scrollTo({top:0, behavior:"smooth"});
+});
+});
 
-  [pubOverlay,payOverlay].forEach(function(ov){
-    ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('show');});
-  });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'){pubOverlay.classList.remove('show');payOverlay.classList.remove('show');}
-  });
-})();
+/* ---------- right rail ---------- */
+var trends = [
+{ cat:"熱門話題 · 科學", tag:"#讀公式", n:"12,483 則貼文", real:"全部真人"},
+{ cat:"熱門話題 · 城市", tag:"#微光城市", n:"8,210 則貼文", real:"全部真人"},
+{ cat:"公共諮詢", tag:"#河濱夜間照明", n:"12,483 位公民參與", real:"一人一票"},
+{ cat:"熱門話題 · 生活", tag:"#河濱清晨", n:"3,102 則貼文", real:"全部真人"}
+];
+$("#trendList").innerHTML = trends.map(function(t){
+return '<div class="trend" data-trend="' + esc(t.tag) + '"><small>' + esc(t.cat) + "</small><b>" + esc(t.tag) +
+'</b><small>' + esc(t.n) + ' · <span class="real">' + esc(t.real) + "</span></small></div>";
+}).join("");
+$("#trendList").addEventListener("click", function(e){
+var t = e.target.closest("[data-trend]"); if(!t) return;
+toast(t.dataset.trend + "：熱度來自真人，沒有灌水空間。");
+});
+var follows = [
+{ name:"劉美玲", initial:"玲", cls:"a4", desc:"城市規劃 · 微光城市"},
+{ name:"張文彬", initial:"彬", cls:"a6", desc:"社區營造 · 淨灘主辦人"},
+{ name:"周子晴", initial:"晴", cls:"a3", desc:"天文教育 · 深空探索"}
+];
+$("#followList").innerHTML = follows.map(function(f, i){
+return '<div class="follow-row"><span class="avatar s ' + f.cls + '" aria-hidden="true">' + esc(f.initial) + '</span>' +
+'<div class="who"><b>' + esc(f.name) + '</b><small>' + esc(f.desc) + '</small></div>' +
+'<button class="follow-btn" type="button" data-follow="' + i + '">追蹤</button></div>';
+}).join("");
+$("#followList").addEventListener("click", function(e){
+var b = e.target.closest("[data-follow]"); if(!b) return;
+var on = b.classList.toggle("following");
+b.textContent = on? "追蹤中": "追蹤";
+toast(on? "已追蹤 " + follows[Number(b.dataset.follow)].name + "（實名真人）。": "已取消追蹤。");
+});
+
+/* ---------- community ---------- */
+var groups = [
+{ name:"讀公式 · 幾何與演化", desc:"公式在做什麼、規律如何形成。從現象讀到規律，再抽離出可計算的公式。", members:"4,208 位真人", posts:"本週 96 則", joined:true, hue:["#0c2b26","#2e7d6b"]},
+{ name:"河濱生活圈", desc:"清晨跑步、夜間照明、淨灘活動。住在河邊的人，一起決定河邊的事。", members:"2,764 位真人", posts:"本週 58 則", joined:false, hue:["#14473d","#f0b429"]},
+{ name:"深空探索同好", desc:"地球觀測到深空探索，數據與理解之間，慢慢走。", members:"1,930 位真人", posts:"本週 41 則", joined:false, hue:["#101a2e","#5b4a8a"]},
+{ name:"社區市集 · 台北", desc:"二手交換與在地小店。賣家實名、金流可追溯，交易找得到人。", members:"6,512 位真人", posts:"本週 203 則", joined:false, hue:["#7a3b21","#c23b2a"]}
+];
+function renderGroups(){
+$("#groupGrid").innerHTML = groups.map(function(g, i){
+return '<div class="panel group-card"><div class="group-cover" aria-hidden="true">' +
+'<svg viewBox="0 0 400 92" preserveAspectRatio="none"><defs><linearGradient id="gg' + i + '" x1="0" x2="1"><stop offset="0" stop-color="' + g.hue[0] + '"/><stop offset="1" stop-color="' + g.hue[1] + '"/></linearGradient></defs><rect width="400" height="92" fill="url(#gg' + i + ')"/></svg></div>' +
+'<div class="group-body"><h3>' + esc(g.name) + "</h3><p>" + esc(g.desc) + "</p>" +
+'<div class="group-meta"><span>' + esc(g.members) + "</span><span>" + esc(g.posts) + "</span><span>成員全實名</span></div>" +
+'<button class="btn ' + (g.joined? "": "primary") + '" type="button" data-group="' + i + '">' + (g.joined? "已加入 · 進入社團": "加入社團") + "</button></div></div>";
+}).join("");
+}
+renderGroups();
+$("#groupGrid").addEventListener("click", function(e){
+var b = e.target.closest("[data-group]"); if(!b) return;
+var g = groups[Number(b.dataset.group)];
+if(g.joined){ toast("進入「" + g.name + "」：成員全實名，發言算數。"); return;}
+g.joined = true; renderGroups();
+toast("已以真名加入「" + g.name + "」。");
+});
+var events = [
+{ d:"21", m:"12 月", name:"河濱清晨走讀 · 公式與河流", meta:"週六 06:30 · 大稻埕碼頭 · 已報名 64 位真人", joined:false},
+{ d:"28", m:"12 月", name:"微光城市公民座談", meta:"週六 19:00 · 社區活動中心 · 已報名 112 位真人", joined:false},
+{ d:"04", m:"1 月", name:"新年淨灘 · 實名志工隊", meta:"週日 08:00 · 北海岸 · 已報名 83 位真人", joined:true}
+];
+function renderEvents(){
+$("#eventList").innerHTML = events.map(function(ev, i){
+return '<div class="event-row"><div class="date-box"><b>' + ev.d + "</b><span>" + ev.m + '</span></div>' +
+'<div class="who"><b>' + esc(ev.name) + "</b><small>" + esc(ev.meta) + "</small></div>" +
+'<button class="btn ' + (ev.joined? "": "primary") + '" type="button" data-event="' + i + '">' + (ev.joined? "已報名": "報名") + "</button></div>";
+}).join("");
+}
+renderEvents();
+$("#eventList").addEventListener("click", function(e){
+var b = e.target.closest("[data-event]"); if(!b) return;
+var ev = events[Number(b.dataset.event)];
+ev.joined =!ev.joined; renderEvents();
+toast(ev.joined? "已實名報名「" + ev.name + "」，票券綁定你的身分。": "已取消報名。");
+});
+var market = [
+{ icon:"i-store", name:"手工木作書架", meta:"賣家：張文彬（實名）· 台北面交", price:"NT$ 1,800"},
+{ icon:"i-ticket", name:"天文館特展票券 ×2", meta:"賣家：周子晴（實名）· 票券實名轉讓", price:"NT$ 640"},
+{ icon:"i-image", name:"河濱清晨攝影集", meta:"賣家：陳哲宇（實名）· 限量簽名版", price:"NT$ 980"}
+];
+$("#marketList").innerHTML = market.map(function(m, i){
+return '<div class="tx"><span class="ic-box"><svg class="ic"><use href="#' + m.icon + '"/></svg></span>' +
+"<div><b>" + esc(m.name) + "</b><small>" + esc(m.meta) + '</small></div><span class="v">' + esc(m.price) + "</span>" +
+'<button class="btn" type="button" data-buy="' + i + '" style="margin-left:12px">購買</button></div>';
+}).join("");
+$("#marketList").addEventListener("click", function(e){
+var b = e.target.closest("[data-buy]"); if(!b) return;
+var m = market[Number(b.dataset.buy)];
+openModal("確認購買", "<p>賣家與買家皆實名，金流可追溯。交易糾紛找得到人。</p>" +
+'<div class="quote">' + esc(m.name) + " · " + esc(m.price) + "<br>" + esc(m.meta) + "</div>",
+"以錢包付款", function(){ toast("購買完成，紀錄已留存於你的錢包。");});
+});
+
+/* ---------- messages ---------- */
+var chats = [
+{ name:"陳哲宇", initial:"哲", cls:"a2", meta:"實名驗證 · 線上", unread:1,
+msgs:[{ from:"them", text:"清晨河濱那張照片，原始檔傳給你了。", time:"09:12"},
+{ from:"me", text:"收到，謝謝。週六走讀見。", time:"09:15"},
+{ from:"them", text:"好，我帶咖啡。記得實名報名，票券綁身分。", time:"09:16"}]},
+{ name:"王怡君", initial:"怡", cls:"a3", meta:"實名驗證 · 1 小時前上線", unread:1,
+msgs:[{ from:"them", text:"你那句「每一場雨都不一樣」寫得真好。", time:"昨天"},
+{ from:"me", text:"謝謝，是看雨看久了的心得。", time:"昨天"}]},
+{ name:"劉美玲", initial:"玲", cls:"a4", meta:"實名驗證 · 線上", unread:0,
+msgs:[{ from:"them", text:"微光城市座談的簡報好了，你幫我看一下？", time:"週一"}]},
+{ name:"高志豪", initial:"豪", cls:"a5", meta:"實名驗證 · 昨天上線", unread:0,
+msgs:[{ from:"them", text:"長文留言區有人問公式的來源，我回了。", time:"週日"}]}
+];
+var activeChat = 0;
+function renderChatList(){
+$("#chatList").innerHTML = chats.map(function(c, i){
+var last = c.msgs[c.msgs.length - 1];
+return '<button class="chat-item' + (i === activeChat? " active": "") + '" type="button" data-chat="' + i + '">' +
+'<span class="avatar ' + c.cls + '" aria-hidden="true">' + esc(c.initial) + (c.meta.indexOf("線上")!== -1? '<span class="dot"></span>': "") + "</span>" +
+'<span class="who"><b>' + esc(c.name) + "</b><small>" + esc(last.text) + "</small></span>" +
+(c.unread? '<span class="badge" style="background:var(--seal);color:#fff;font-size:11px;font-weight:900;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center">' + c.unread + "</span>": "") +
+"</button>";
+}).join("");
+}
+function renderChat(){
+var c = chats[activeChat];
+$("#chatAvatar").textContent = c.initial;
+$("#chatAvatar").className = "avatar s " + c.cls;
+$("#chatName").innerHTML = esc(c.name) + verifiedBadge();
+$("#chatMeta").textContent = c.meta;
+$("#chatText").placeholder = "傳送訊息給" + c.name + "……";
+$("#chatBody").innerHTML = c.msgs.map(function(m){
+return '<div class="bubble' + (m.from === "me"? " mine": "") + '">' + esc(m.text) + "<small>" + esc(m.time) + "</small></div>";
+}).join("");
+var body = $("#chatBody"); body.scrollTop = body.scrollHeight;
+renderChatList();
+}
+function updateMsgBadge(){
+var n = chats.reduce(function(s, c){ return s + c.unread;}, 0);
+$("#msgBadge").textContent = n; $("#msgBadge").style.display = n? "": "none";
+$$('[data-badge="msg"]').forEach(function(b){ b.textContent = n; b.style.display = n? "": "none";});
+}
+$("#chatList").addEventListener("click", function(e){
+var b = e.target.closest("[data-chat]"); if(!b) return;
+activeChat = Number(b.dataset.chat);
+chats[activeChat].unread = 0;
+updateMsgBadge(); renderChat();
+$("#chatLayout").classList.add("open");
+});
+$("#chatBack").addEventListener("click", function(){ $("#chatLayout").classList.remove("open");});
+$("#chatForm").addEventListener("submit", function(e){
+e.preventDefault();
+var input = $("#chatText"), text = input.value.trim();
+if(!text) return;
+chats[activeChat].msgs.push({ from:"me", text:text, time:"剛剛"});
+input.value = ""; renderChat();
+var idx = activeChat;
+setTimeout(function(){
+chats[idx].msgs.push({ from:"them", text:"收到，我是" + chats[idx].name + "本人回覆。實名聊天，就是不用猜對面是誰。", time:"剛剛"});
+if(currentView === "messages" && activeChat === idx) renderChat();
+else { chats[idx].unread += 1; updateMsgBadge(); renderChatList();}
+}, 1400);
+});
+renderChat(); updateMsgBadge();
+
+/* ---------- notifications ---------- */
+var notifs = [
+{ initial:"哲", cls:"a2", html:"<b>陳哲宇</b> 回覆了你的貼文：「下次揪我，票券直接在活動頁領。」", time:"12 分鐘前", unread:true},
+{ initial:"怡", cls:"a3", html:"<b>王怡君</b> 收藏了你的短句「每一場雨都不一樣」。", time:"1 小時前", unread:true},
+{ initial:"公", cls:"", html:"<b>公民諮詢</b>「河濱公園夜間照明」進行中，剩 6 天，你尚未投票。", time:"3 小時前", unread:true},
+{ initial:"玲", cls:"a4", html:"<b>劉美玲</b> 邀請你參加「微光城市公民座談」。", time:"昨天", unread:false},
+{ initial:"盾", cls:"a5", html:"<b>身分中心</b>：你的實名驗證狀態正常，一人一帳號。", time:"昨天", unread:false}
+];
+function renderNotifs(){
+$("#notifList").innerHTML = notifs.map(function(n, i){
+return '<button class="notif" type="button" data-notif="' + i + '">' +
+'<span class="avatar ' + n.cls + '" aria-hidden="true">' + esc(n.initial) + "</span>" +
+"<span>" + n.html + "<small>" + esc(n.time) + "</small></span>" +
+(n.unread? '<span class="unread" aria-label="未讀"></span>': "") + "</button>";
+}).join("");
+var count = notifs.filter(function(n){ return n.unread;}).length;
+$("#notifBadge").textContent = count; $("#notifBadge").style.display = count? "": "none";
+$$('[data-badge="notif"]').forEach(function(b){ b.textContent = count; b.style.display = count? "": "none";});
+}
+renderNotifs();
+$("#notifList").addEventListener("click", function(e){
+var b = e.target.closest("[data-notif]"); if(!b) return;
+notifs[Number(b.dataset.notif)].unread = false; renderNotifs();
+});
+$("#markAllRead").addEventListener("click", function(){
+notifs.forEach(function(n){ n.unread = false;}); renderNotifs();
+toast("全部通知已標為已讀。");
+});
+
+/* ---------- finance ---------- */
+var balance = 24860;
+var txs = [
+{ icon:"i-ticket", name:"天文館特展票券 ×2", meta:"賣家周子晴（實名）· 今天 10:24", v:-640},
+{ icon:"i-wallet", name:"薪資入帳", meta:"設計工作室 · 12 月 5 日", v:38000},
+{ icon:"i-store", name:"社區市集 · 手工木作", meta:"賣家張文彬（實名）· 12 月 3 日", v:-1800},
+{ icon:"i-calendar", name:"河濱走讀活動費", meta:"主辦陳哲宇（實名）· 12 月 1 日", v:-300}
+];
+function renderFinance(){
+var label = "NT$ " + fmt(balance);
+$("#balanceAmt").textContent = label;
+$("#railBalance").textContent = label;
+$("#txList").innerHTML = txs.map(function(t){
+return '<div class="tx"><span class="ic-box"><svg class="ic"><use href="#' + t.icon + '"/></svg></span>' +
+"<div><b>" + esc(t.name) + "</b><small>" + esc(t.meta) + '</small></div>' +
+'<span class="v' + (t.v < 0? " out": "") + '">' + (t.v < 0? "−": "+") + "NT$ " + fmt(Math.abs(t.v)) + "</span></div>";
+}).join("");
+}
+renderFinance();
+$("#payBtn").addEventListener("click", function(){
+var payee = $("#payee").value;
+var amount = Number($("#payAmount").value);
+var note = $("#payNote").value.trim();
+if(!amount || amount <= 0){ toast("請輸入正確的轉帳金額。"); $("#payAmount").focus(); return;}
+if(amount > balance){ toast("餘額不足，錢包餘額 NT$ " + fmt(balance) + "。"); return;}
+openModal("確認轉帳",
+"<p>收款人實名與金額如下，轉出後金流紀錄留存、可追溯：</p>" +
+'<div class="quote">收款人：' + esc(payee) + "（實名驗證）<br>金額：NT$ " + fmt(amount) +
+(note? "<br>備註：" + esc(note): "") + "</div>" +
+"<p>騙得到錢的人，在這裡跑不掉——每一筆都記在真名下。</p>",
+"確認轉出", function(){
+balance -= amount;
+txs.unshift({ icon:"i-send", name:"轉帳給" + payee, meta:(note || "實名轉帳") + " · 剛剛", v:-amount});
+$("#payAmount").value = ""; $("#payNote").value = "";
+renderFinance();
+toast("已轉帳 NT$ " + fmt(amount) + " 給" + payee + "（實名）。");
+});
+});
+
+/* ---------- civic ---------- */
+var voteOptions = [
+{ label:"方案 A：低照度暖光，保留生態廊道", votes:6420},
+{ label:"方案 B：全區明亮照明，優先夜間安全", votes:3980},
+{ label:"方案 C：感應式照明，人來才亮", votes:2083}
+];
+var myVote = -1;
+function renderVote(){
+var total = voteOptions.reduce(function(s, o){ return s + o.votes;}, 0);
+$("#voteBox").innerHTML = voteOptions.map(function(o, i){
+var pct = Math.round(o.votes / total * 100);
+return '<button class="vote-opt' + (myVote === i? " picked": "") + '" type="button" data-vote="' + i + '">' +
+'<span class="bar" style="width:' + (myVote >= 0? pct: 0) + '%"></span>' +
+"<span>" + esc(o.label) + (myVote === i? ' <span class="check">✓ 你的一票</span>': "") + "</span>" +
+'<span class="pct">' + (myVote >= 0? pct + "%": fmt(o.votes) + " 票") + "</span></button>";
+}).join("");
+$("#railVoteCount").textContent = fmt(total);
+$("#railVoteBar").style.width = Math.min(100, Math.round(total / 18300 * 100)) + "%";
+$("#voteNotice").innerHTML = myVote >= 0
+? "你已投票，計入正式諮詢紀錄。身分與選票分離——系統知道你投過，不知道你選了什麼。可更改一次。"
+: "尚未投票。投下後即計入正式諮詢紀錄，可更改一次。";
+}
+renderVote();
+$("#voteBox").addEventListener("click", function(e){
+var b = e.target.closest("[data-vote]"); if(!b) return;
+var i = Number(b.dataset.vote);
+if(myVote === i){ toast("這已經是你的一票了。"); return;}
+if(myVote >= 0) voteOptions[myVote].votes -= 1;
+myVote = i; voteOptions[i].votes += 1;
+renderVote();
+toast("投票完成：一人一票，身分與選票分離。");
+});
+var petitions = [
+{ name:"河濱步道積水改善", meta:"編號 R-2026-1842 · 承辦單位已回覆 · 處理中", state:"處理中"},
+{ name:"社區夜間照明增設", meta:"編號 R-2026-1790 · 已納入公共諮詢", state:"已納入"}
+];
+function renderPetitions(){
+$("#petitionList").innerHTML = petitions.map(function(p){
+return '<div class="tx"><span class="ic-box"><svg class="ic"><use href="#i-vote"/></svg></span>' +
+"<div><b>" + esc(p.name) + "</b><small>" + esc(p.meta) + '</small></div>' +
+'<span class="kind">' + esc(p.state) + "</span></div>";
+}).join("");
+}
+renderPetitions();
+$("#newPetition").addEventListener("click", function(){
+openModal("提出新陳情",
+"<p>陳情以你的公民身分送出，有編號、有進度、有回覆。意見計入正式紀錄，不被假帳號灌水。</p>" +
+'<div class="field"><label for="petitionTitle">陳情標題</label><input id="petitionTitle" type="text" placeholder="例如：公園飲水機維修"></div>',
+"送出陳情", function(){
+var title = ($("#petitionTitle") && $("#petitionTitle").value.trim()) || "未命名陳情";
+petitions.unshift({ name:title, meta:"編號 R-2026-" + (1843 + petitions.length) + " · 剛剛送出 · 待承辦", state:"待承辦"});
+renderPetitions();
+toast("陳情已送出，進度可在這裡追蹤。");
+});
+setTimeout(function(){ var el = $("#petitionTitle"); if(el) el.focus();}, 60);
+});
+
+/* ---------- profile ---------- */
+var profileTab = "mine";
+$$("[data-profile-tab]").forEach(function(tab){
+tab.addEventListener("click", function(){
+$$("#view-profile .feed-tab").forEach(function(t){ t.classList.toggle("active", t === tab);});
+profileTab = tab.dataset.profileTab; renderProfile();
+});
+});
+$("#profileMineTab").addEventListener("click", function(){
+$$("#view-profile .feed-tab").forEach(function(t){ t.classList.toggle("active", t === this);}.bind(this));
+profileTab = "mine"; renderProfile();
+});
+function renderProfile(){
+var list;
+if(profileTab === "saved") list = posts.filter(function(p){ return p.saved;});
+else if(profileTab === "media") list = posts.filter(function(p){ return p.mine && (p.kind === "photo" || p.kind === "video");});
+else list = posts.filter(function(p){ return p.mine;});
+$("#profileFeed").innerHTML = list.map(postHTML).join("");
+$("#profileEmpty").hidden = list.length > 0;
+$("#profileEmptyText").textContent =
+profileTab === "saved"? "在動態牆收藏的貼文會出現在這裡。":
+profileTab === "media"? "你發布的圖文與影音會出現在這裡。":
+"在動態牆發的貼文會出現在這裡。";
+}
+$("#editBioBtn").addEventListener("click", function(){
+openModal("編輯簡介",
+'<div class="field"><label for="bioInput">個人簡介（以真名公開）</label>' +
+'<input id="bioInput" type="text" value="' + esc($("#bioText").textContent) + '"></div>',
+"儲存", function(){
+var v = $("#bioInput").value.trim();
+if(v){ $("#bioText").textContent = v; toast("簡介已更新。");}
+});
+setTimeout(function(){ var el = $("#bioInput"); if(el) el.focus();}, 60);
+});
+
+/* ---------- identity / privacy ---------- */
+var priv = { city:true, loc:false, friends:false, ai:true};
+function renderPriv(){
+var items = ["真實姓名：林小安（實名驗證）"];
+items.push(priv.city? "所在城市：台北": "所在城市：已隱藏");
+items.push(priv.loc? "即時位置：分享中": "即時位置：已隱藏");
+items.push(priv.friends? "好友名單：公開": "好友名單：僅自己可見");
+items.push(priv.ai? "AI 陪伴：開啟（不代替發言）": "AI 陪伴：關閉");
+$("#privPreview").innerHTML = items.map(function(i){ return "<li>" + esc(i) + "</li>";}).join("");
+$("#locState").textContent = priv.loc? "分享中": "已隱藏";
+}
+renderPriv();
+$$(".switch.priv").forEach(function(sw){
+sw.addEventListener("click", function(){
+var key = sw.dataset.priv;
+priv[key] =!priv[key];
+sw.setAttribute("aria-checked", priv[key]? "true": "false");
+renderPriv();
+toast("隱私設定已更新，預覽同步變化。");
+});
+});
+
+renderFeed();
 </script>
 </body>
 </html>
