@@ -249,6 +249,87 @@ border-radius:14px;padding:14px 16px;margin-top:10px;font-size:15px;position:rel
 .notice{font-size:13.5px;background:var(--surface2);border-radius:12px;padding:12px 15px;margin-top:14px;color:var(--muted)}
 .notice b{color:var(--ink)}
 .notice.warn{background:var(--seal-soft);color:var(--seal)}
+/* civic: real-time public voice */
+.live-board{overflow:hidden;margin-bottom:16px}
+.live-head{background:var(--pine);color:#eef5f0;padding:20px 22px}
+.live-head .live-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.live-head h3{font-family:"Noto Serif TC",serif;font-size:21px;font-weight:900}
+.live-dot{width:11px;height:11px;border-radius:50%;background:#f0b429;flex:none;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,180,41,.55)}55%{box-shadow:0 0 0 8px rgba(240,180,41,0)}}
+.live-badge{font-size:11px;font-weight:900;letter-spacing:.14em;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:2px 10px}
+.live-head p{color:#c9dbd1;font-size:14px;margin-top:7px;max-width:38em}
+.live-head .pause-btn{margin-left:auto;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:7px 15px;font-weight:700;font-size:13px;min-height:38px}
+.live-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.live-stat{padding:15px 16px;border-right:1px solid var(--line)}
+.live-stat:last-child{border-right:0}
+.live-stat b{display:block;font-family:"Noto Serif TC",serif;font-size:23px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.live-stat span{font-size:12.5px;color:var(--muted)}
+.live-stat .up{color:var(--seal);font-weight:900}
+@media(max-width:640px){.live-stats{grid-template-columns:1fr 1fr}.live-stat{border-bottom:1px solid var(--line)}.live-stat:nth-child(2){border-right:0}.live-stat:nth-child(3),.live-stat:nth-child(4){border-bottom:0}}
+.seg{display:flex;background:var(--surface2);border-radius:999px;padding:4px;margin:16px 18px 4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:10px 6px;font-weight:700;font-size:14.5px;color:var(--muted);min-height:44px}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(12,43,38,.14)}
+.live-pane{padding:8px 18px 18px}
+.live-pane[hidden]{display:none}
+.live-pane>h4{font-size:15px;margin:12px 0 2px}
+.live-pane>.sub{color:var(--muted);font-size:13px}
+.topic{padding:14px 0;border-bottom:1px solid var(--line)}
+.topic:last-child{border-bottom:0}
+.topic-top{display:flex;align-items:flex-start;gap:10px}
+.topic-top .who{flex:1;min-width:0}
+.topic-top b{font-size:15.5px}
+.topic-top small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.topic .count{text-align:right;flex:none}
+.topic .count b{font-size:19px;font-variant-numeric:tabular-nums}
+.topic .count span{display:block;font-size:11.5px;color:var(--muted)}
+.topic .count .delta{color:var(--seal);font-weight:900;font-size:12.5px}
+.topic-bar{height:7px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:10px 0}
+.topic-bar i{display:block;height:100%;background:var(--pine2);border-radius:99px;transition:width .5s}
+.topic-foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.gov-state{font-size:12px;font-weight:700;border-radius:99px;padding:3px 11px;background:var(--teal-soft);color:var(--pine2)}
+.gov-state.read{background:var(--gold-soft);color:var(--gold)}
+.gov-state.replied{background:var(--pine);color:#fff}
+.gov-state.urgent{background:var(--seal-soft);color:var(--seal)}
+.me-too{margin-left:auto;border:1.5px solid var(--pine2);background:transparent;color:var(--pine2);font-weight:900;font-size:13.5px;border-radius:999px;padding:8px 16px;min-height:40px}
+.me-too[aria-pressed="true"]{background:var(--pine2);color:#fff}
+.voice-form{margin-top:16px;background:var(--surface2);border-radius:16px;padding:16px}
+.voice-form h4{font-size:16px}
+.voice-form .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.voice-grid{grid-template-columns:1fr}}
+.voice-form .field{margin-top:12px}
+.voice-form textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);font-size:15px;min-height:76px;resize:vertical;outline:none}
+.voice-form textarea:focus{border-color:var(--pine2)}
+.voice-send{width:100%;margin-top:14px}
+.route-track{display:none;margin-top:16px;border:1.5px solid var(--pine2);border-radius:16px;padding:16px}
+.route-track.show{display:block}
+.route-track h4{font-size:15.5px}
+.route-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.route-step{text-align:center;font-size:12px;color:var(--muted);position:relative;padding-top:20px}
+.route-step::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--line);z-index:1}
+.route-step::after{content:"";position:absolute;top:10px;left:calc(-50% + 8px);right:calc(50% + 8px);height:3px;background:var(--line)}
+.route-step:first-child::after{display:none}
+.route-step.done{color:var(--pine2);font-weight:900}
+.route-step.done::before{background:var(--pine2);border-color:var(--pine2)}
+.route-step.done::after{background:var(--pine2)}
+.route-step small{display:block;font-weight:400;color:var(--muted)}
+.voice-item{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.voice-item:last-child{border-bottom:0}
+.voice-item .who{flex:1;min-width:0}
+.voice-item small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.voice-item .gov-state{flex:none;align-self:flex-start}
+.voice-item.fresh{animation:fade .4s ease}
+.district{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:14px}
+.district b{width:52px;flex:none}
+.district .bar-wrap{flex:1;height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.district .bar-wrap i{display:block;height:100%;background:var(--pine2);border-radius:99px;transition:width .5s}
+.district .n{flex:none;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;min-width:86px;text-align:right}
+.agency-row{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;flex-wrap:wrap}
+.agency-row:last-child{border-bottom:0}
+.agency-row .who{flex:1;min-width:170px}
+.agency-row small{display:block;color:var(--muted);font-size:12.5px}
+.alert-line{display:flex;gap:10px;align-items:flex-start;background:var(--seal-soft);color:var(--seal);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+.alert-line .ic{margin-top:2px;flex:none}
 .notif{display:flex;gap:13px;padding:15px 18px;border-bottom:1px solid var(--line);align-items:flex-start;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
 .notif:last-child{border-bottom:0}
 .notif:hover{background:var(--surface2)}
@@ -426,7 +507,7 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 <button class="nav-item" type="button" data-goto="messages"><svg class="ic"><use href="#i-mail"/></svg>訊息<span class="badge" data-badge="msg">2</span></button>
 <button class="nav-item" type="button" data-goto="notifications"><svg class="ic"><use href="#i-bell"/></svg>通知<span class="badge" data-badge="notif">3</span></button>
 <button class="nav-item" type="button" data-goto="finance"><svg class="ic"><use href="#i-wallet"/></svg>金融</button>
-<button class="nav-item" type="button" data-goto="civic"><svg class="ic"><use href="#i-vote"/></svg>公民<span class="tag">諮詢進行中</span></button>
+<button class="nav-item" type="button" data-goto="civic"><svg class="ic"><use href="#i-vote"/></svg>公民<span class="tag">民意即時中</span></button>
 <button class="nav-item" type="button" data-goto="profile"><svg class="ic"><use href="#i-user"/></svg>個人檔案</button>
 <button class="nav-item" type="button" data-goto="identity"><svg class="ic"><use href="#i-shield"/></svg>身分與隱私</button>
 <button class="post-cta" type="button" id="ctaPost">發文</button>
@@ -565,7 +646,88 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 
 <!-- ===== 公民 ===== -->
 <section class="view" id="view-civic" aria-label="公民">
-<div class="view-head"><div><h2>公民</h2><p>公共諮詢、投票資格、陳情追蹤——意見計入正式紀錄，不被假帳號灌水。</p></div></div>
+<div class="view-head"><div><h2>公民</h2><p>民意不必等陳情排隊——事情發生的當下，政府就聽得到、看得到。</p></div></div>
+
+<div class="panel live-board">
+<div class="live-head">
+<div class="live-row">
+<span class="live-dot" aria-hidden="true"></span>
+<h3>民意即時看板</h3>
+<span class="live-badge">LIVE</span>
+<button class="pause-btn" type="button" id="livePause" aria-pressed="false">暫停即時更新</button>
+</div>
+<p>每一位公民的聲音以實名送出、即時彙整、直接送達承辦機關。不用等新聞報、不用等民調——哪裡出事、多少真人在意、政府讀了沒、回了沒，全部即時公開。原型示範串流，尚未連接政府系統。</p>
+</div>
+<div class="live-stats">
+<div class="live-stat"><b id="statToday">18,426</b><span>今日已送達政府的真人意見</span></div>
+<div class="live-stat"><b>8 秒</b><span>平均送達承辦機關</span></div>
+<div class="live-stat"><b id="statRead">92%</b><span>機關已讀率</span></div>
+<div class="live-stat"><b>3.2 小時</b><span>平均首次回覆</span></div>
+</div>
+<div class="seg" role="group" aria-label="看板視角">
+<button type="button" class="active" data-live-pane="citizen" aria-pressed="true">公民看到的</button>
+<button type="button" data-live-pane="gov" aria-pressed="false">政府看到的</button>
+</div>
+
+<div class="live-pane" id="pane-citizen">
+<h4>此刻的民意脈動</h4>
+<p class="sub">依真人數即時排序。按「我也有同感」，你的一份立刻計入，政府那端同步跳動。</p>
+<div id="topicList"></div>
+
+<form class="voice-form" id="voiceForm">
+<h4>現在就發聲，即時送達政府</h4>
+<p class="sub">以「林小安」的公民身分送出，系統依類別與地區自動路由到承辦機關，不用自己找窗口。</p>
+<div class="voice-grid">
+<div class="field"><label for="voiceCat">類別（決定送到哪個機關）</label>
+<select id="voiceCat">
+<option value="交通|交通局">交通</option>
+<option value="治安|警察局">治安</option>
+<option value="環境|環保局">環境</option>
+<option value="市政建設|工務局">市政建設</option>
+<option value="教育|教育局">教育</option>
+<option value="醫療|衛生局">醫療</option>
+</select></div>
+<div class="field"><label for="voiceDistrict">發生地區</label>
+<select id="voiceDistrict">
+<option>北投區</option><option>士林區</option><option>大安區</option>
+<option>信義區</option><option>萬華區</option><option>內湖區</option>
+</select></div>
+</div>
+<div class="field"><label for="voiceText">你看到什麼、希望政府做什麼？</label>
+<textarea id="voiceText" placeholder="例如：新北投站前路口號誌故障，尖峰時間車流打結，請儘快派人處理。"></textarea></div>
+<button class="btn seal voice-send" type="submit">即時送達政府</button>
+</form>
+
+<div class="route-track" id="routeTrack" role="status">
+<h4 id="routeTitle">你的聲音正在送達</h4>
+<div class="route-steps">
+<div class="route-step" data-step="0">已送達<small id="routeAgency">承辦機關</small></div>
+<div class="route-step" data-step="1">機關已讀<small>不再石沉大海</small></div>
+<div class="route-step" data-step="2">承辦分派<small>有編號、有負責人</small></div>
+<div class="route-step" data-step="3">回覆你<small>處理結果公開</small></div>
+</div>
+<p class="notice" id="routeNotice">送出後，進度會在這裡即時更新；機關逾時未讀、未回覆，全民都看得到。</p>
+</div>
+
+<h4 style="margin-top:20px">即時送達動態</h4>
+<p class="sub">最新送達政府的真人聲音，以及機關讀到哪一步。</p>
+<div id="voiceFeed"></div>
+</div>
+
+<div class="live-pane" id="pane-gov" hidden>
+<h4>政府那端看到的畫面</h4>
+<p class="sub">不是一封封陳情信，是一張即時民意地圖：哪裡、多少真人、漲多快。先看到彙整趨勢與真人數；需要個別回覆時，經公民同意才揭露聯絡方式。</p>
+<div class="alert-line"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>
+<span><b>自動通報：</b>「捷運站前路口號誌故障」1 小時內新增 <span id="alertDelta">312</span> 位真人反映，已即時通報交通局值班主管。</span></div>
+<h4 style="margin-top:18px">各區即時聲量（今日）</h4>
+<div id="districtList"></div>
+<h4 style="margin-top:18px">各機關待處理與回覆速度</h4>
+<p class="sub">讀了沒、回多快，公開排名——回應速度本身就是政績。</p>
+<div id="agencyList"></div>
+<p class="notice">一人一帳號、實名驗證，聲量就是真人數：灌水灌不動，民意也不必靠聲量造假。政府聽見的是民意本身，不是誰喊得大聲。</p>
+</div>
+</div>
+
 <div class="panel panel-pad" style="margin-bottom:16px">
 <p class="sub" style="color:var(--seal);font-weight:900">公共諮詢進行中 · 剩 6 天</p>
 <h3 style="font-size:19px;margin:6px 0">河濱公園夜間照明與生態平衡，你支持哪個方案？</h3>
@@ -669,11 +831,12 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 <button type="button" data-goto="finance">開啟金融</button>
 </div>
 <div class="panel panel-pad civic-mini">
-<h3>公民諮詢</h3>
-<p class="sub">河濱公園夜間照明方案</p>
+<h3>公民 · 民意即時</h3>
+<p class="sub">今日 <b id="railToday">18,426</b> 件真人意見已送達政府，平均 8 秒送到承辦機關。</p>
+<p class="sub" style="margin-top:10px">河濱公園夜間照明諮詢</p>
 <div class="progress"><i id="railVoteBar" style="width:68%"></i></div>
 <p class="sub"><span id="railVoteCount">12,483</span> 位公民已參與 · <span class="deadline">剩 6 天</span></p>
-<button class="btn primary" type="button" data-goto="civic" style="width:100%;margin-top:12px">前往投票</button>
+<button class="btn primary" type="button" data-goto="civic" style="width:100%;margin-top:12px">看即時民意 · 發聲</button>
 </div>
 <div class="panel panel-pad">
 <h3>你可能認識的真人</h3>
@@ -689,7 +852,7 @@ font-size:14.5px;box-shadow:var(--shadow);transition:transform 0.35s,opacity 0.3
 <button type="button" data-goto="home" class="active"><svg class="ic"><use href="#i-home"/></svg>動態</button>
 <button type="button" data-goto="community"><svg class="ic"><use href="#i-users"/></svg>社群</button>
 <button type="button" id="fabPost" aria-label="發文"><span class="fab"><svg class="ic"><use href="#i-plus"/></svg></span></button>
-<button type="button" data-goto="notifications"><svg class="ic"><use href="#i-bell"/></svg>通知<span class="badge" data-badge="notif">3</span></button>
+<button type="button" data-goto="civic"><svg class="ic"><use href="#i-vote"/></svg>公民</button>
 <button type="button" data-goto="profile"><svg class="ic"><use href="#i-user"/></svg>我</button>
 </nav>
 
@@ -1211,7 +1374,179 @@ toast("已轉帳 NT$ " + fmt(amount) + " 給" + payee + "（實名）。");
 });
 });
 
-/* ---------- civic ---------- */
+/* ---------- civic: real-time public voice ---------- */
+var livePaused = false;
+var todayCount = 18426;
+var STATE_LABEL = { sent:"已送達", read:"機關已讀", handling:"處理中", replied:"已回覆" };
+var topics = [
+{ title:"捷運站前路口號誌故障，尖峰車流打結", cat:"交通", agency:"交通局", district:"北投區", count:3842, delta:312, state:"handling", mine:false },
+{ title:"河濱步道夜間照明不足，跑者看不清路面", cat:"市政建設", agency:"工務局", district:"士林區", count:2917, delta:186, state:"read", mine:false },
+{ title:"夜市周邊機車違停，行人被迫走上車道", cat:"治安", agency:"警察局", district:"萬華區", count:2204, delta:121, state:"handling", mine:false },
+{ title:"社區公園飲水機故障兩週，無人維修", cat:"環境", agency:"環保局", district:"大安區", count:1356, delta:64, state:"replied", mine:false }
+];
+var voices = [
+{ name:"陳哲宇", initial:"哲", cls:"a5", district:"北投區", cat:"交通", agency:"交通局", text:"新北投站前號誌全暗，已經塞到大業路了。", time:"1 分鐘前", state:"read" },
+{ name:"王怡君", initial:"怡", cls:"a4", district:"士林區", cat:"市政建設", agency:"工務局", text:"河濱步道第三盞燈不亮，晚上跑步很危險。", time:"3 分鐘前", state:"handling" },
+{ name:"劉美玲", initial:"玲", cls:"a3", district:"大安區", cat:"環境", agency:"環保局", text:"公園飲水機修好了，謝謝即時回覆。", time:"9 分鐘前", state:"replied" },
+{ name:"高志豪", initial:"豪", cls:"a2", district:"萬華區", cat:"治安", agency:"警察局", text:"夜市口違停把人行道堵死，輪椅過不去。", time:"14 分鐘前", state:"sent" }
+];
+var voicePool = [
+{ name:"張雅婷", initial:"婷", cls:"a6", district:"信義區", cat:"交通", agency:"交通局", text:"公車站牌資訊看板黑屏，等車的人全在猜。", state:"sent" },
+{ name:"林建宏", initial:"宏", cls:"a5", district:"內湖區", cat:"市政建設", agency:"工務局", text:"人行道地磚隆起，老人家差點跌倒。", state:"sent" },
+{ name:"吳佳玲", initial:"佳", cls:"a4", district:"北投區", cat:"環境", agency:"環保局", text:"溫泉路邊水溝有異味，已經第三天了。", state:"sent" },
+{ name:"周子翔", initial:"翔", cls:"a3", district:"大安區", cat:"教育", agency:"教育局", text:"學校周邊施工圍籬佔了半條人行道。", state:"sent" },
+{ name:"蔡宜蓁", initial:"蓁", cls:"a2", district:"士林區", cat:"醫療", agency:"衛生局", text:"社區篩檢站排隊動線混亂，希望加開窗口。", state:"sent" },
+{ name:"鄭文凱", initial:"凱", cls:"a6", district:"萬華區", cat:"治安", agency:"警察局", text:"巷口監視器角度歪了，拍不到路口。", state:"sent" }
+];
+var poolIdx = 0;
+var districts = [
+{ name:"北投區", n:4218 }, { name:"士林區", n:3604 }, { name:"大安區", n:2987 },
+{ name:"信義區", n:2641 }, { name:"萬華區", n:2310 }, { name:"內湖區", n:1975 }
+];
+var agencies = [
+{ name:"交通局", pending:1284, readRate:"96%", reply:"1.8 小時" },
+{ name:"工務局", pending:962, readRate:"93%", reply:"2.6 小時" },
+{ name:"警察局", pending:741, readRate:"98%", reply:"0.9 小時" },
+{ name:"環保局", pending:518, readRate:"89%", reply:"4.1 小時" },
+{ name:"教育局", pending:296, readRate:"91%", reply:"3.4 小時" },
+{ name:"衛生局", pending:233, readRate:"90%", reply:"3.9 小時" }
+];
+function stateChip(state){
+return '<span class="gov-state ' + state + '">' + STATE_LABEL[state] + "</span>";
+}
+function renderToday(){
+$("#statToday").textContent = fmt(todayCount);
+$("#railToday").textContent = fmt(todayCount);
+}
+function renderTopics(){
+var max = topics[0].count;
+$("#topicList").innerHTML = topics.map(function(t, i){
+return '<div class="topic"><div class="topic-top"><div class="who"><b>' + esc(t.title) + "</b>" +
+"<small>" + esc(t.district) + " · " + esc(t.cat) + " · 承辦：" + esc(t.agency) + "</small></div>" +
+'<div class="count"><b>' + fmt(t.count) + '</b><span>位真人反映</span><span class="delta">▲ 1 小時 +' + fmt(t.delta) + "</span></div></div>" +
+'<div class="topic-bar"><i style="width:' + Math.round(t.count / max * 100) + '%"></i></div>' +
+'<div class="topic-foot">' + stateChip(t.state) +
+'<button class="me-too" type="button" data-me-too="' + i + '" aria-pressed="' + t.mine + '">' +
+(t.mine ? "✓ 已計入你的一份" : "我也有同感 +1") + "</button></div></div>";
+}).join("");
+$("#alertDelta").textContent = fmt(topics[0].delta);
+}
+function renderVoices(freshFirst){
+$("#voiceFeed").innerHTML = voices.map(function(v, i){
+return '<div class="voice-item' + (freshFirst && i === 0 ? " fresh" : "") + '">' +
+'<span class="avatar s ' + v.cls + '" aria-hidden="true">' + esc(v.initial) + "</span>" +
+'<div class="who"><b>' + esc(v.name) + '</b><span class="verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>實名</span> ' + esc(v.text) +
+"<small>" + esc(v.district) + " · " + esc(v.cat) + " · 已送達" + esc(v.agency) + " · " + esc(v.time) + "</small></div>" +
+stateChip(v.state) + "</div>";
+}).join("");
+}
+function renderGov(){
+var max = districts[0].n;
+$("#districtList").innerHTML = districts.map(function(d){
+return '<div class="district"><b>' + esc(d.name) + '</b><span class="bar-wrap"><i style="width:' +
+Math.round(d.n / max * 100) + '%"></i></span><span class="n">' + fmt(d.n) + " 件</span></div>";
+}).join("");
+$("#agencyList").innerHTML = agencies.map(function(a){
+return '<div class="agency-row"><div class="who"><b>' + esc(a.name) + "</b><small>待處理 " + fmt(a.pending) +
+" 件 · 已讀率 " + a.readRate + "</small></div>" +
+'<span class="gov-state">平均首次回覆 ' + a.reply + "</span></div>";
+}).join("");
+}
+renderToday(); renderTopics(); renderVoices(false); renderGov();
+
+$("#topicList").addEventListener("click", function(e){
+var b = e.target.closest("[data-me-too]"); if(!b) return;
+var t = topics[Number(b.dataset.meToo)];
+t.mine = !t.mine;
+t.count += t.mine ? 1 : -1;
+if(t.mine){ t.delta += 1; todayCount += 1; }
+renderTopics(); renderToday();
+toast(t.mine ? "已計入：你的一份即時送達" + t.agency + "，政府那端同步 +1。" : "已收回你的一份。");
+});
+
+$$("[data-live-pane]").forEach(function(btn){
+btn.addEventListener("click", function(){
+$$("[data-live-pane]").forEach(function(x){
+var on = x === btn;
+x.classList.toggle("active", on);
+x.setAttribute("aria-pressed", on);
+});
+$("#pane-citizen").hidden = btn.dataset.livePane !== "citizen";
+$("#pane-gov").hidden = btn.dataset.livePane !== "gov";
+});
+});
+
+$("#livePause").addEventListener("click", function(){
+livePaused = !livePaused;
+this.textContent = livePaused ? "繼續即時更新" : "暫停即時更新";
+this.setAttribute("aria-pressed", livePaused);
+toast(livePaused ? "即時更新已暫停。" : "即時更新繼續——民意持續送達中。");
+});
+
+var routeTimers = [];
+$("#voiceForm").addEventListener("submit", function(e){
+e.preventDefault();
+var text = $("#voiceText").value.trim();
+if(!text){ toast("先寫下你看到什麼，政府才聽得到。"); $("#voiceText").focus(); return; }
+var parts = $("#voiceCat").value.split("|");
+var cat = parts[0], agency = parts[1], district = $("#voiceDistrict").value;
+voices.unshift({ name:"林小安", initial:"安", cls:"", district:district, cat:cat, agency:agency,
+text:text, time:"剛剛", state:"sent" });
+voices = voices.slice(0, 6);
+todayCount += 1;
+topics.forEach(function(t){ if(t.cat === cat){ t.count += 1; t.delta += 1; } });
+renderVoices(true); renderTopics(); renderToday();
+$("#voiceText").value = "";
+var track = $("#routeTrack");
+track.classList.add("show");
+$("#routeTitle").textContent = "你的聲音已送達" + agency;
+$("#routeAgency").textContent = agency + " · " + district;
+$("#routeNotice").textContent = "已即時送達，不用等公文旅行。機關讀了沒、誰承辦、回了沒，下面即時更新；逾時未回，全民都看得到。";
+routeTimers.forEach(clearTimeout); routeTimers = [];
+var steps = $$(".route-step", track);
+steps.forEach(function(s){ s.classList.remove("done"); });
+steps[0].classList.add("done");
+routeTimers.push(setTimeout(function(){
+steps[1].classList.add("done");
+if(voices[0] && voices[0].name === "林小安"){ voices[0].state = "read"; renderVoices(false); }
+$("#routeNotice").textContent = agency + "已讀你的聲音。下一步是分派承辦人，有編號、有負責人。";
+toast(agency + "已讀你的聲音。");
+}, 2200));
+routeTimers.push(setTimeout(function(){
+steps[2].classList.add("done");
+if(voices[0] && voices[0].name === "林小安"){ voices[0].state = "handling"; renderVoices(false); }
+$("#routeNotice").textContent = "已分派承辦，編號 R-2026-" + (1900 + todayCount % 90) + "。處理結果會回覆你並公開在這裡。";
+toast("已分派承辦，進度公開追蹤中。");
+}, 5200));
+track.scrollIntoView({ behavior:"smooth", block:"center" });
+toast("已即時送達" + agency + "——民意不用等。");
+});
+
+/* demo stream: new voices arrive, counts move, agencies read */
+setInterval(function(){
+if(livePaused || currentView !== "civic") return;
+var t = topics[Math.floor(Math.random() * topics.length)];
+var add = 3 + Math.floor(Math.random() * 16);
+t.count += add; t.delta += add; todayCount += add;
+topics.sort(function(a, b){ return b.count - a.count; });
+if(Math.random() < 0.55){
+var v = voicePool[poolIdx % voicePool.length]; poolIdx += 1;
+voices.unshift({ name:v.name, initial:v.initial, cls:v.cls, district:v.district, cat:v.cat,
+agency:v.agency, text:v.text, time:"剛剛", state:"sent" });
+voices = voices.slice(0, 6);
+renderVoices(true);
+} else {
+var pending = voices.filter(function(x){ return x.state === "sent" || x.state === "read"; });
+if(pending.length){
+var target = pending[pending.length - 1];
+target.state = target.state === "sent" ? "read" : "handling";
+renderVoices(false);
+}
+}
+renderTopics(); renderToday();
+}, 7000);
+
+/* ---------- civic: consultation & petitions ---------- */
 var voteOptions = [
 { label:"方案 A：低照度暖光，保留生態廊道", votes:6420},
 { label:"方案 B：全區明亮照明，優先夜間安全", votes:3980},
